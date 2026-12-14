@@ -72,7 +72,7 @@ const slides = [
     highlight: "To Fulfilment.",
     description:
       "Bring freight forwarding, container unpacking and distribution together with one experienced logistics team.",
-    image: "/imagespat-express-freight-containers.jpg",
+    image: "/images/pat-express-freight-containers.jpg",
     featureImage: "/images/pat-express-air-freight.webp",
     featureImageAlt: "Air freight and logistics",
   },
