@@ -6,7 +6,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import Testimonial from "./component/testimonial";
 import Client from "./component/client";
-
 import {
   ArrowRight,
   ArrowUpRight,
@@ -832,7 +831,7 @@ export default function Home() {
           >
             <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[460px] lg:h-[540px]">
               <HomeImage
-                src="/images/home/cta.jpg"
+                src="/images/cta.jpg"
                 alt="Logistics and freight services"
                 className="h-full w-full object-cover"
               />
