@@ -518,7 +518,7 @@ export default function Home() {
             <div className="relative grid grid-cols-[1fr_0.75fr] items-end gap-4">
               <div className="relative h-[450px] overflow-hidden rounded-xl">
                 <Image
-                  src="/images/home/pat-express-warehouse.webp"
+                  src="/images/home/pat-express-air-freight.webp"
                   alt="Shipping and freight logistics"
                   fill
                   unoptimized
