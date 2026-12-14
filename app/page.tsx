@@ -62,8 +62,8 @@ const slides = [
     highlight: "Around You.",
     description:
       "Reliable 3PL, warehousing and freight services for importers, distributors and growing businesses across Brisbane and Sydney.",
-    image: "/images/home/pat-express-warehouse.webp",
-    featureImage: "/images/home/pat-express-warehouse-team.jpg",
+    image: "/images/pat-express-warehouse.webp",
+    featureImage: "/images/pat-express-warehouse-team.jpg",
     featureImageAlt: "Warehouse team moving freight",
   },
   {
@@ -72,8 +72,8 @@ const slides = [
     highlight: "To Fulfilment.",
     description:
       "Bring freight forwarding, container unpacking and distribution together with one experienced logistics team.",
-    image: "/images/home/pat-express-freight-containers.jpg",
-    featureImage: "/images/home/pat-express-air-freight.webp",
+    image: "/imagespat-express-freight-containers.jpg",
+    featureImage: "/images/pat-express-air-freight.webp",
     featureImageAlt: "Air freight and logistics",
   },
   {
@@ -82,8 +82,8 @@ const slides = [
     highlight: "Scale Up.",
     description:
       "Flexible warehouse storage and inventory support that adapts as your business and stock needs change.",
-    image: "/images/home/pat-express-warehouse-team.jpg",
-    featureImage: "/images/home/pat-express-warehouse.webp",
+    image: "/images/pat-express-warehouse-team.jpg",
+    featureImage: "/images/pat-express-warehouse.webp",
     featureImageAlt: "Warehouse storage",
   },
 ];
@@ -98,7 +98,7 @@ const services = [
     title: "Freight Forwarding",
     description:
       "Freight coordination and transport solutions shaped around your business requirements.",
-    image: "/images/home/service1.webp",
+    image: "/images/service1.webp",
     href: "/services/freight-forwarding-company",
     icon: Ship,
   },
@@ -107,7 +107,7 @@ const services = [
     title: "Third-Party Logistics",
     description:
       "Warehousing, handling and distribution support to help simplify your supply chain.",
-    image: "/images/home/about.webp",
+    image: "/images/about.webp",
     href: "/services/third-party-logistics-company",
     icon: Warehouse,
   },
@@ -116,7 +116,7 @@ const services = [
     title: "Project Logistics",
     description:
       "Coordinated logistics support for specialised and project-based requirements.",
-    image: "/images/home/service3.webp",
+    image: "/images/service3.webp",
     href: "/services/project-logistics-management-company",
     icon: Boxes,
   },
@@ -125,7 +125,7 @@ const services = [
     title: "Container Unpack",
     description:
       "Support for container unloading, cargo handling and goods movement.",
-    image: "/images/home/service4.webp",
+    image: "/images/service4.webp",
     href: "/services/container-unpacking-company",
     icon: Container,
   },
@@ -134,7 +134,7 @@ const services = [
     title: "Commercial Furniture Installation",
     description:
       "Delivery and installation coordination for commercial furniture and workplace equipment.",
-    image: "/images/home/service5.webp",
+    image: "/images/service5.webp",
     href: "/services/commercial-furniture-installations-company",
     icon: Truck,
   },
@@ -500,7 +500,7 @@ export default function Home() {
             <div className="relative grid grid-cols-[1fr_0.75fr] items-end gap-4">
               <div className="relative h-[450px] overflow-hidden rounded-xl">
                 <HomeImage
-                  src="/images/home/pat-express-air-freight.webp"
+                  src="/images/pat-express-air-freight.webp"
                   alt="Shipping and freight logistics"
                   className="h-full w-full object-cover"
                 />
@@ -509,7 +509,7 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="relative h-[220px] overflow-hidden rounded-xl">
                   <HomeImage
-                    src="/images/home/about.webp"
+                    src="/images/about.webp"
                     alt="Warehouse logistics"
                     className="h-full w-full object-cover"
                   />
@@ -867,7 +867,7 @@ export default function Home() {
               </p>
 
               <Link
-                href="https://patexpress.com.au/contact-us/"
+                href="https://pat-express.vercel.app/contact"
                 className="group mt-7 inline-flex w-full items-center justify-between rounded-md bg-[#FFD600] px-6 py-4 text-sm font-black transition-colors duration-300 hover:bg-black hover:text-white"
               >
                 Talk to Our Team
