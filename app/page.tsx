@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Testimonial from "./component/testimonial";
 import Client from "./component/client";
@@ -25,6 +24,33 @@ import {
   MoveRight,
   Container,
 } from "lucide-react";
+
+// ========================================
+// REUSABLE IMAGE COMPONENT
+// ========================================
+
+function HomeImage({
+  src,
+  alt,
+  className = "",
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+      className={className}
+    />
+  );
+}
 
 // ========================================
 // HERO SLIDER
@@ -49,7 +75,7 @@ const slides = [
       "Bring freight forwarding, container unpacking and distribution together with one experienced logistics team.",
     image: "/images/home/pat-express-freight-containers.jpg",
     featureImage: "/images/home/pat-express-air-freight.webp",
-    featureImageAlt: "Air freight moving between shipping containers",
+    featureImageAlt: "Air freight and logistics",
   },
   {
     eyebrow: "FLEXIBLE 3PL SERVICES",
@@ -59,7 +85,7 @@ const slides = [
       "Flexible warehouse storage and inventory support that adapts as your business and stock needs change.",
     image: "/images/home/pat-express-warehouse-team.jpg",
     featureImage: "/images/home/pat-express-warehouse.webp",
-    featureImageAlt: "Shelves and storage inside a logistics warehouse",
+    featureImageAlt: "Warehouse storage",
   },
 ];
 
@@ -72,7 +98,7 @@ const services = [
     number: "01",
     title: "Freight Forwarding",
     description:
-      "Freight coordination and transport solutions shaped around your business requirements. testttttttt",
+      "Freight coordination and transport solutions shaped around your business requirements.",
     image: "/images/home/service1.webp",
     href: "/services/freight-forwarding-company",
     icon: Ship,
@@ -247,9 +273,7 @@ export default function Home() {
   return (
     <main id="top" className="overflow-hidden bg-white text-black">
 
-      {/* ========================================
-          HERO SLIDER
-      ======================================== */}
+      {/* HERO SLIDER */}
 
       <section className="relative min-h-[700px] overflow-hidden bg-black lg:min-h-[790px]">
 
@@ -262,21 +286,16 @@ export default function Home() {
             transition={{ duration: 0.35 }}
             className="absolute inset-0"
           >
-            <Image
+            <HomeImage
               src={slide.image}
-              alt=""
-              fill
-              preload={currentSlide === 0}
-              unoptimized
-              sizes="100vw"
-              className="h-full w-full object-cover object-top"
+              alt="PAT Express logistics and warehouse"
+              priority={currentSlide === 0}
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
           </motion.div>
         </AnimatePresence>
 
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/10" />
-
-        {/* Decorative Graphics */}
 
         <div className="pointer-events-none absolute -right-32 top-20 hidden h-[600px] w-[600px] rounded-full border border-white/15 lg:block" />
 
@@ -314,19 +333,13 @@ export default function Home() {
               {slide.description}
             </motion.p>
 
-            <motion.div
-              variants={reveal}
-              className="mt-10 flex flex-wrap gap-4"
-            >
+            <motion.div variants={reveal} className="mt-10 flex flex-wrap gap-4">
               <Link
                 href="#contact"
                 className="group flex items-center gap-4 rounded-md bg-[#FFD600] px-7 py-4 text-sm font-extrabold text-black transition hover:bg-[#17B1E7]"
               >
                 Discuss Your Requirements
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
+                <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
 
               <Link
@@ -338,10 +351,7 @@ export default function Home() {
               </Link>
             </motion.div>
 
-            <motion.div
-              variants={reveal}
-              className="mt-14 flex items-center gap-6"
-            >
+            <motion.div variants={reveal} className="mt-14 flex items-center gap-6">
               <div className="flex -space-x-2">
                 {[1, 2, 3].map((item) => (
                   <div
@@ -363,7 +373,7 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          {/* HERO SIDE ELEMENT */}
+          {/* HERO SIDE IMAGE */}
 
           <motion.div
             initial={{ opacity: 0, x: 50 }}
@@ -373,21 +383,14 @@ export default function Home() {
           >
             <motion.div
               animate={{ y: [0, -15, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-0 top-12 w-[350px] rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-md"
             >
               <div className="relative h-[290px] overflow-hidden rounded-xl">
-                <Image
+                <HomeImage
                   src={slide.featureImage}
                   alt={slide.featureImageAlt}
-                  fill
-                  unoptimized
-                  sizes="450px"
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
 
@@ -409,11 +412,7 @@ export default function Home() {
 
             <motion.div
               animate={{ y: [0, 12, 0] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -left-0 top-0 flex items-center gap-3 bg-[#FFD600] p-4 shadow-xl"
             >
               <div className="flex h-11 w-11 items-center justify-center bg-black text-white">
@@ -422,9 +421,7 @@ export default function Home() {
 
               <div>
                 <p className="text-sm font-black">Connected Services</p>
-                <p className="text-xs text-black/65">
-                  One logistics partner
-                </p>
+                <p className="text-xs text-black/65">One logistics partner</p>
               </div>
             </motion.div>
           </motion.div>
@@ -458,18 +455,12 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 h-1 w-full bg-[#17B1E7]" />
       </section>
 
-      {/* ========================================
-          MOVING SERVICE MARQUEE
-      ======================================== */}
+      {/* MOVING SERVICE MARQUEE */}
 
       <section className="overflow-hidden bg-[#FFD600] py-5">
         <motion.div
           animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            duration: 30,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
           className="flex w-max"
         >
           {[0, 1].map((group) => (
@@ -481,10 +472,7 @@ export default function Home() {
                 "CONTAINER UNPACK",
                 "COMMERCIAL FURNITURE INSTALLATION",
               ].map((item) => (
-                <div
-                  key={`${group}-${item}`}
-                  className="flex items-center gap-8 px-8"
-                >
+                <div key={`${group}-${item}`} className="flex items-center gap-8 px-8">
                   <span className="whitespace-nowrap text-sm font-black tracking-[0.14em]">
                     {item}
                   </span>
@@ -496,14 +484,9 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ========================================
-          ABOUT SECTION
-      ======================================== */}
+      {/* ABOUT SECTION */}
 
-      <section
-        id="about"
-        className="overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
-      >
+      <section id="about" className="overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
 
           <motion.div
@@ -517,25 +500,19 @@ export default function Home() {
 
             <div className="relative grid grid-cols-[1fr_0.75fr] items-end gap-4">
               <div className="relative h-[450px] overflow-hidden rounded-xl">
-                <Image
+                <HomeImage
                   src="/images/home/pat-express-air-freight.webp"
                   alt="Shipping and freight logistics"
-                  fill
-                  unoptimized
-                  sizes="(max-width: 768px) 60vw, 400px"
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
 
               <div className="space-y-4">
                 <div className="relative h-[220px] overflow-hidden rounded-xl">
-                  <Image
+                  <HomeImage
                     src="/images/home/about.webp"
                     alt="Warehouse logistics"
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 40vw, 300px"
-                    className="object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
 
@@ -563,19 +540,13 @@ export default function Home() {
               ABOUT PAT EXPRESS
             </motion.span>
 
-            <motion.h2
-              variants={reveal}
-              className="mt-2 text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl"
-            >
+            <motion.h2 variants={reveal} className="mt-2 text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl">
               More Than Moving
               <span className="block text-[#17B1E7]">Freight.</span>
               We Move Business.
             </motion.h2>
 
-            <motion.p
-              variants={reveal}
-              className="mt-7 text-base leading-8 text-black/60"
-            >
+            <motion.p variants={reveal} className="mt-7 text-base leading-8 text-black/60">
               PAT Express provides reliable 3PL logistics services for
               businesses in Brisbane and Sydney. From warehouse storage and
               inventory management to container unpacking and distribution,
@@ -589,13 +560,8 @@ export default function Home() {
                 "Freight, project and furniture logistics",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2
-                    size={20}
-                    className="shrink-0 text-[#17B1E7]"
-                  />
-                  <span className="text-sm font-bold text-black/75">
-                    {item}
-                  </span>
+                  <CheckCircle2 size={20} className="shrink-0 text-[#17B1E7]" />
+                  <span className="text-sm font-bold text-black/75">{item}</span>
                 </div>
               ))}
             </motion.div>
@@ -613,27 +579,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========================================
-          WHY CHOOSE PAT
-      ======================================== */}
+      {/* WHY CHOOSE PAT */}
 
-      <section
-        id="why-pat"
-        className="relative overflow-hidden bg-black px-5 py-24 text-white sm:px-6 lg:py-32"
-      >
+      <section id="why-pat" className="relative overflow-hidden bg-black px-5 py-24 text-white sm:px-6 lg:py-32">
         <div className="pointer-events-none absolute -right-48 -top-48 h-[600px] w-[600px] rounded-full border-[80px] border-[#17B1E7]/10" />
-
         <div className="pointer-events-none absolute -bottom-60 -left-40 h-[500px] w-[500px] rounded-full border-[70px] border-[#FFD600]/10" />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
 
-            <motion.div
-              variants={reveal}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
+            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
                 WHY CHOOSE PAT EXPRESS
               </span>
@@ -675,13 +630,8 @@ export default function Home() {
                       <Icon size={26} />
                     </div>
 
-                    <h3 className="mt-7 text-xl font-black">
-                      {feature.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-7 text-white/55">
-                      {feature.description}
-                    </p>
+                    <h3 className="mt-7 text-xl font-black">{feature.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-white/55">{feature.description}</p>
                   </motion.div>
                 );
               })}
@@ -690,14 +640,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========================================
-          SERVICE IMAGE SHOWCASE
-      ======================================== */}
+      {/* SERVICE IMAGE SHOWCASE */}
 
-      <section
-        id="capabilities"
-        className="px-5 py-24 sm:px-6 lg:py-32"
-      >
+      <section id="capabilities" className="px-5 py-24 sm:px-6 lg:py-32">
         <div className="mx-auto max-w-7xl">
 
           <motion.div
@@ -709,7 +654,6 @@ export default function Home() {
           >
             <div>
               <span className="section-label">WHAT WE DO</span>
-
               <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
                 Our Logistics
                 <span className="block text-[#17B1E7]">Capabilities.</span>
@@ -737,14 +681,13 @@ export default function Home() {
                     index === 1 ? "lg:mt-10" : ""
                   } ${index === 4 ? "lg:mt-10" : ""}`}
                 >
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition duration-700 group-hover:scale-110"
-                  />
+                  <div className="absolute inset-0">
+                    <HomeImage
+                      src={service.image}
+                      alt={service.title}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                    />
+                  </div>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent transition group-hover:from-black/90" />
 
@@ -757,9 +700,7 @@ export default function Home() {
                   </span>
 
                   <div className="absolute bottom-0 left-0 right-0 p-7">
-                    <h3 className="text-2xl font-black text-white">
-                      {service.title}
-                    </h3>
+                    <h3 className="text-2xl font-black text-white">{service.title}</h3>
 
                     <p className="mt-3 max-w-sm text-sm leading-7 text-white/70">
                       {service.description}
@@ -770,10 +711,7 @@ export default function Home() {
                       className="mt-6 inline-flex items-center gap-3 text-sm font-extrabold text-[#FFD600]"
                     >
                       Explore Service
-                      <ArrowRight
-                        size={18}
-                        className="transition-transform group-hover:translate-x-2"
-                      />
+                      <ArrowRight size={18} className="transition-transform group-hover:translate-x-2" />
                     </Link>
                   </div>
                 </motion.div>
@@ -783,14 +721,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========================================
-          WORKING PROCESS
-      ======================================== */}
+      {/* WORKING PROCESS */}
 
-      <section
-        id="working-process"
-        className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
-      >
+      <section id="working-process" className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32">
         <div className="mx-auto max-w-7xl">
 
           <motion.div
@@ -800,15 +733,11 @@ export default function Home() {
             viewport={{ once: true }}
             className="mx-auto mb-16 max-w-2xl text-center"
           >
-            <span className="section-label justify-center">
-              OUR WORKING PROCESS
-            </span>
+            <span className="section-label justify-center">OUR WORKING PROCESS</span>
 
             <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
               Simple Steps.
-              <span className="block text-[#17B1E7]">
-                Connected Solutions.
-              </span>
+              <span className="block text-[#17B1E7]">Connected Solutions.</span>
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-black/60">
@@ -840,9 +769,7 @@ export default function Home() {
                     STEP {step.number}
                   </p>
 
-                  <h3 className="mt-3 text-xl font-black">
-                    {step.title}
-                  </h3>
+                  <h3 className="mt-3 text-xl font-black">{step.title}</h3>
 
                   <p className="mx-auto mt-4 max-w-xs text-sm leading-7 text-black/60">
                     {step.description}
@@ -854,29 +781,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========================================
-          TESTIMONIALS
-      ======================================== */}
+      {/* TESTIMONIALS */}
 
       <Testimonial />
 
-      {/* ========================================
-          CLIENTS
-      ======================================== */}
+      {/* CLIENTS */}
 
       <Client />
 
-      {/* ========================================
-          CTA SECTION
-      ======================================== */}
+      {/* CTA SECTION */}
 
-      <section
-        id="work-together"
-        className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28"
-      >
+      <section id="work-together" className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto max-w-7xl">
-
-          {/* SECTION INTRO */}
 
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -888,7 +804,6 @@ export default function Home() {
             <div className="max-w-3xl">
               <div className="mb-5 flex items-center gap-3">
                 <span className="h-[3px] w-10 bg-[#17B1E7]" />
-
                 <span className="text-xs font-black uppercase tracking-[0.2em] text-black">
                   LET&apos;S WORK TOGETHER
                 </span>
@@ -908,8 +823,6 @@ export default function Home() {
             </p>
           </motion.div>
 
-          {/* IMAGE AND CTA */}
-
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -917,21 +830,14 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            {/* Main Image */}
-
             <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[460px] lg:h-[540px]">
-              <Image
+              <HomeImage
                 src="/images/home/cta.jpg"
                 alt="Logistics and freight services"
-                fill
-                unoptimized
-                sizes="100vw"
-                className="object-cover"
+                className="h-full w-full object-cover"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-              {/* Image Label */}
 
               <div className="absolute bottom-6 left-6 flex items-center gap-3 text-white sm:bottom-9 sm:left-9">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFD600] text-black">
@@ -939,18 +845,13 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <p className="text-sm font-bold">
-                    Freight. Logistics. Delivery.
-                  </p>
-
+                  <p className="text-sm font-bold">Freight. Logistics. Delivery.</p>
                   <p className="mt-1 text-xs text-white/70">
                     Practical solutions for your operation
                   </p>
                 </div>
               </div>
             </div>
-
-            {/* Floating CTA Card */}
 
             <div className="relative mx-4 -mt-5 rounded-xl bg-[#17B1E7] p-7 text-black shadow-xl sm:mx-8 sm:p-10 lg:absolute lg:-bottom-8 lg:right-10 lg:mx-0 lg:mt-0 lg:w-[440px] lg:p-10">
               <span className="text-xs font-black uppercase tracking-[0.18em]">
@@ -979,8 +880,6 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* BOTTOM ACCENT */}
-
           <div className="mt-12 flex items-center justify-between border-t border-black/10 pt-6 lg:mt-16">
             <p className="text-xs font-bold uppercase tracking-widest text-black/45">
               PAT EXPRESS · LOGISTICS SOLUTIONS
@@ -994,9 +893,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========================================
-          FAQ SECTION
-      ======================================== */}
+      {/* FAQ SECTION */}
 
       <section className="bg-white px-5 py-24 sm:px-6 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.8fr_1.2fr]">
@@ -1007,15 +904,11 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <span className="section-label">
-              FREQUENTLY ASKED QUESTIONS test
-            </span>
+            <span className="section-label">FREQUENTLY ASKED QUESTIONS</span>
 
             <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
               Have Questions?
-              <span className="block text-[#17B1E7]">
-                We&apos;ve Got Answers.
-              </span>
+              <span className="block text-[#17B1E7]">We&apos;ve Got Answers.</span>
             </h2>
 
             <p className="mt-6 max-w-md text-sm leading-8 text-black/60">
@@ -1024,7 +917,7 @@ export default function Home() {
             </p>
 
             <Link
-              href="#contact"
+              href="/contact"
               className="mt-8 inline-flex items-center gap-3 text-sm font-black transition hover:text-[#17B1E7]"
             >
               Contact Our Team
@@ -1040,9 +933,7 @@ export default function Home() {
                 <div
                   key={faq.question}
                   className={`rounded-lg border bg-white transition ${
-                    isOpen
-                      ? "border-[#17B1E7]"
-                      : "border-black/10"
+                    isOpen ? "border-[#17B1E7]" : "border-black/10"
                   }`}
                 >
                   <button
@@ -1056,9 +947,7 @@ export default function Home() {
 
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition ${
-                        isOpen
-                          ? "rotate-45 bg-[#17B1E7]"
-                          : "bg-[#FFD600]"
+                        isOpen ? "rotate-45 bg-[#17B1E7]" : "bg-[#FFD600]"
                       }`}
                     >
                       <Plus size={19} />
