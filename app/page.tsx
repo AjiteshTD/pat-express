@@ -832,7 +832,7 @@ export default function Home() {
           >
             <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[460px] lg:h-[540px]">
               <HomeImage
-                src="/images/home/cta.jpg"
+                src="/images/services/third/banner.jpg"
                 alt="Logistics and freight services"
                 className="h-full w-full object-cover"
               />
