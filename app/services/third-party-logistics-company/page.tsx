@@ -176,7 +176,7 @@ export default function ThirdPartyLogisticsPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-36-7.webp')",
+              "url('/images/services/third/banner.jpg')",
           }}
         />
 
@@ -306,7 +306,7 @@ export default function ThirdPartyLogisticsPage() {
           >
             <div className="absolute -left-5 -top-5 h-28 w-28 border-l-4 border-t-4 border-[#FFD600]" />
             <img
-              src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=85"
+              src="/images/services/third/supply.jpg"
               alt="Modern warehouse storage and third-party logistics operations"
               className="relative z-10 h-[360px] w-full object-cover object-center sm:h-[480px]"
             />
@@ -598,7 +598,7 @@ export default function ThirdPartyLogisticsPage() {
 
             <div className="relative overflow-hidden">
               <img
-                src="https://www.brint.com.au/wp-content/uploads/2024/04/3PL-Warehousing-Featured.jpg"
+                src="/images/services/third/connecting.jpg"
                 alt="PAT Express logistics operations"
                 className="h-[420px] w-full object-cover sm:h-[540px]"
               />

@@ -194,7 +194,7 @@ export default function ProjectLogisticsPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-36-8.webp')",
+              "url('/images/services/project/banner.webp')",
           }}
         />
 
@@ -326,7 +326,7 @@ export default function ProjectLogisticsPage() {
             <div className="absolute -right-4 -top-4 h-24 w-24 border-[8px] border-[#FFD600]" />
 
             <img
-              src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-36-8.webp"
+              src="/images/services/project/expert.webp"
               alt="Shipping containers and coordinated freight movement"
               className="relative z-10 h-[380px] w-full object-cover sm:h-[490px]"
             />
@@ -645,7 +645,7 @@ export default function ProjectLogisticsPage() {
             className="relative"
           >
             <img
-              src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-36-8.webp"
+              src="/images/services/Freight/International.jpg"
               alt="Freight containers supporting project logistics"
               className="h-[400px] w-full object-cover sm:h-[520px]"
             />
