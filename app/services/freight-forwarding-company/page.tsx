@@ -139,7 +139,7 @@ export default function FreightForwardingPage() {
   className="absolute inset-0 bg-cover bg-center"
   style={{
     backgroundImage:
-      "url('/images/services/freight/banner.webp')",
+      "url('/images/services/project/banner.webp')",
   }}
   />
 
