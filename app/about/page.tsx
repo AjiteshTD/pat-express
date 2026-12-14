@@ -94,9 +94,9 @@ export default function AboutPage() {
       <section className="relative flex min-h-[620px] items-center overflow-hidden bg-black pt-28 sm:min-h-[680px]">
         <div className="absolute inset-0">
           <img
-            src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-90-2.webp"
+            src="images/about/aboutbanner.webp"
             alt="PAT Express logistics operations"
-            className="h-full w-full object-cover opacity-45"
+            className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
@@ -230,7 +230,7 @@ export default function AboutPage() {
           >
             <div className="relative overflow-hidden">
               <img
-                src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-121-2.webp"
+                src="images/about/whoweare.webp"
                 alt="PAT Express transport and logistics"
                 className="h-[420px] w-full object-cover sm:h-[540px]"
               />

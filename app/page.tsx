@@ -20,12 +20,9 @@ import {
   Headphones,
   Clock3,
   CheckCircle2,
-  Menu,
-  X,
   Plus,
   MoveRight,
   Container,
-  MapPin,
 } from "lucide-react";
 
 
@@ -36,8 +33,8 @@ const slides = [
     highlight: "Around You.",
     description:
       "Reliable 3PL, warehousing and freight services for importers, distributors and growing businesses across Brisbane and Sydney.",
-    image: "/images/pat-express-warehouse.webp",
-    featureImage: "/images/pat-express-warehouse-team.jpg",
+    image: "/images/home/pat-express-warehouse.webp",
+    featureImage: "/images/home/pat-express-warehouse-team.jpg",
     featureImageAlt: "Warehouse team moving freight",
   },
   {
@@ -46,8 +43,8 @@ const slides = [
     highlight: "To Fulfilment.",
     description:
       "Bring freight forwarding, container unpacking and distribution together with one experienced logistics team.",
-    image: "/images/pat-express-freight-containers.jpg",
-    featureImage: "/images/pat-express-air-freight.jpg",
+    image: "/images/home/pat-express-freight-containers.jpg",
+    featureImage: "/images/home/pat-express-air-freight.webp",
     featureImageAlt: "Air freight moving between shipping containers",
   },
   {
@@ -56,11 +53,12 @@ const slides = [
     highlight: "Scale Up.",
     description:
       "Flexible warehouse storage and inventory support that adapts as your business and stock needs change.",
-    image: "/images/pat-express-warehouse-team.jpg",
-    featureImage: "/images/pat-express-warehouse.webp",
+    image: "/images/home/pat-express-warehouse-team.jpg",
+    featureImage: "/images/home/pat-express-warehouse.webp",
     featureImageAlt: "Shelves and storage inside a logistics warehouse",
   },
 ];
+
 
 const services = [
   {
@@ -69,7 +67,8 @@ const services = [
     description:
       "Freight coordination and transport solutions shaped around your business requirements.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-88-4.webp",
+      "images/home/service1.webp",
+    href: "/services/freight-forwarding-company",
     icon: Ship,
   },
   {
@@ -77,8 +76,8 @@ const services = [
     title: "Third-Party Logistics",
     description:
       "Warehousing, handling and distribution support to help simplify your supply chain.",
-    image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-16-2.webp",
+    image: "/images/home/about.webp",
+    href: "/services/third-party-logistics-company",
     icon: Warehouse,
   },
   {
@@ -87,7 +86,8 @@ const services = [
     description:
       "Coordinated logistics support for specialised and project-based requirements.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-92-3.webp",
+      "images/home/service3.webp",
+    href: "/services/project-logistics-management-company",
     icon: Boxes,
   },
   {
@@ -96,7 +96,8 @@ const services = [
     description:
       "Support for container unloading, cargo handling and goods movement.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-90-2.webp",
+      "images/home/service4.webp",
+    href: "/services/container-unpacking-company",
     icon: Container,
   },
   {
@@ -105,10 +106,12 @@ const services = [
     description:
       "Delivery and installation coordination for commercial furniture and workplace equipment.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-91-2.webp",
+      "images/home/service5.webp",
+    href: "/services/commercial-furniture-installations-company",
     icon: Truck,
   },
 ];
+
 
 const features = [
   {
@@ -204,7 +207,6 @@ const stagger = {
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -473,23 +475,22 @@ export default function Home() {
             <div className="relative grid grid-cols-[1fr_0.75fr] items-end gap-4">
               <div className="relative h-[450px] overflow-hidden">
                 <Image
-                  src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-36-5-1024x482.webp"
-                  alt="Shipping and freight logistics"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition duration-700 hover:scale-105"
-                />
+  src="/images/home/pat-express-warehouse.webp"
+  alt="Shipping and freight logistics"
+  fill
+  className="object-cover"
+  priority
+/>
               </div>
 
               <div className="space-y-4">
                 <div className="relative h-[220px] overflow-hidden">
                   <Image
-                    src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-16-2.webp"
-                    alt="Warehouse logistics"
-                    fill
-                    sizes="(max-width: 1024px) 75vw, 38vw"
-                    className="object-cover"
-                  />
+  src="/images/home/about.webp"
+  alt="Warehouse logistics"
+  fill
+  className="object-cover"
+/>
                 </div>
 
                 <div className="flex min-h-[190px] flex-col justify-center bg-[#17B1E7] p-6">
@@ -678,13 +679,16 @@ export default function Home() {
                     index === 1 ? "lg:mt-10" : ""
                   } ${index === 4 ? "lg:mt-10" : ""}`}
                 >
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition duration-700 group-hover:scale-110"
-                  />
+                  
+<Image
+  src={service.image}
+  alt={service.title}
+  fill
+  unoptimized
+  sizes="(max-width: 768px) 100vw, 33vw"
+  className="object-cover transition duration-700 group-hover:scale-110"
+/>
+
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent transition group-hover:from-black/90" />
 
@@ -834,7 +838,7 @@ export default function Home() {
     >
       {/* Main image */}
       <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[460px] lg:h-[540px]">
-       <img src="images/cta.jpg" alt="Logistics and freight services" className="h-full w-full object-cover" />
+       <img src="images/home/cta.jpg" alt="Logistics and freight services" className="h-full w-full object-cover" />
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -860,7 +864,7 @@ export default function Home() {
         </span>
 
         <h3 className="mt-4 text-3xl font-black leading-tight sm:text-4xl">
-          Let's get your logistics moving.
+          Let&apos;s get your logistics moving.
         </h3>
 
         <p className="mt-4 text-sm leading-7 text-black/75">

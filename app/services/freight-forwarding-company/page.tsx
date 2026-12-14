@@ -32,7 +32,7 @@ const freightServices = [
     description:
       "We provide international ocean freight forwarding for a range of industries. Whether you require Full Container Load (FCL) or Less than Container Load (LCL), we can coordinate your cargo movement.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-92-2.webp",
+      "/images/services/Freight/sea.webp",
     icon: Ship,
     features: ["FCL shipments", "LCL shipments", "International cargo"],
   },
@@ -43,7 +43,7 @@ const freightServices = [
     description:
       "For shipments that need to reach their destination by air, we coordinate air freight solutions around your commercial requirements and delivery priorities.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-90-1.webp",
+      "/images/services/Freight/air.webp",
     icon: Plane,
     features: ["Time-sensitive freight", "International air cargo", "Flexible solutions"],
   },
@@ -54,7 +54,7 @@ const freightServices = [
     description:
       "Our road freight solutions support the movement of goods across Australian locations, helping businesses coordinate local and interstate deliveries.",
     image:
-      "https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-105.webp",
+      "/images/services/Freight/fast.png",
     icon: Truck,
     features: ["Domestic transport", "Distribution support", "Delivery coordination"],
   },
@@ -136,11 +136,11 @@ export default function FreightForwardingPage() {
 
   {/* Background Image */}
   <div
-    className="absolute inset-0 bg-cover bg-center"
-    style={{
-      backgroundImage:
-        "url('https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-105.webp')",
-    }}
+  className="absolute inset-0 bg-cover bg-center"
+  style={{
+    backgroundImage:
+      "url('/images/services/freight/banner.webp')",
+  }}
   />
 
   {/* Dark Overlay */}
@@ -284,7 +284,7 @@ export default function FreightForwardingPage() {
             className="relative"
           >
             <img
-              src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-36-6.webp"
+              src="/images/services/Freight/soluction.webp"
               alt="Freight being loaded for transportation"
               className="h-[390px] w-full object-cover sm:h-[500px]"
             />
@@ -315,7 +315,7 @@ export default function FreightForwardingPage() {
             className="relative order-2 lg:order-1"
           >
             <img
-              src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-105-1.png"
+              src="/images/services/Freight/fast.png"
               alt="Freight truck travelling at sunset"
               className="h-[360px] w-full object-cover sm:h-[470px]"
             />
@@ -579,7 +579,7 @@ export default function FreightForwardingPage() {
             className="relative"
           >
             <img
-              src="https://patexpress.com.au/wp-content/uploads/2026/01/Rectangle-91-1.webp"
+              src="/images/services/Freight/International.jpg"
               alt="International shipping port and container freight"
               className="h-[390px] w-full object-cover sm:h-[510px]"
             />
