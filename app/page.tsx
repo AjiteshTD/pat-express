@@ -72,7 +72,7 @@ const services = [
     number: "01",
     title: "Freight Forwarding",
     description:
-      "Freight coordination and transport solutions shaped around your business requirements.",
+      "Freight coordination and transport solutions shaped around your business requirements. testttttttt",
     image: "/images/home/service1.webp",
     href: "/services/freight-forwarding-company",
     icon: Ship,
