@@ -1008,7 +1008,7 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <span className="section-label">
-              FREQUENTLY ASKED QUESTIONS
+              FREQUENTLY ASKED QUESTIONS test
             </span>
 
             <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
