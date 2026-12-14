@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   Clock3,
   ShieldCheck,
   Warehouse,
@@ -17,9 +16,7 @@ import {
   MapPin,
   PackageCheck,
   Layers3,
-  Building2,
   ChevronDown,
-  Zap,
   CircleCheck,
   Phone,
 } from "lucide-react";
