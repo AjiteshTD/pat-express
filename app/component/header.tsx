@@ -135,7 +135,7 @@ export default function Header() {
           {/* DESKTOP CTA */}
           <Link
             href="/contact"
-            className="hidden items-center gap-2 bg-[#FFD600] px-6 py-3 text-sm font-bold text-black transition hover:bg-black hover:text-white lg:flex"
+            className="hidden items-center rounded-xl gap-2 bg-[#FFD600] px-6 py-3 text-sm font-bold text-black transition hover:bg-black hover:text-white lg:flex"
           >
             Request a Quote
             <ArrowUpRight size={17} />

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import Testimonial from "./component/testimonial";
 import Client from "./component/client";
+import Faq from "./component/faq"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -104,7 +105,7 @@ const services = [
   },
   {
     number: "02",
-    title: "Third-Party Logistics",
+    title: "Third Party Logistics",
     description:
       "Warehousing, handling and distribution support to help simplify your supply chain.",
     image: "/images/about.webp",
@@ -115,7 +116,7 @@ const services = [
     number: "03",
     title: "Project Logistics",
     description:
-      "Coordinated logistics support for specialised and project-based requirements.",
+      "Coordinated logistics support for specialised and project based requirements.",
     image: "/images/service3.webp",
     href: "/services/project-logistics-management-company",
     icon: Boxes,
@@ -212,10 +213,10 @@ const faqs = [
   {
     question: "What logistics services are available?",
     answer:
-      "Services include third-party logistics, warehouse storage, inventory management, container unpacking, freight forwarding, project logistics and commercial furniture installation.",
+      "Services include third party logistics, warehouse storage, inventory management, container unpacking, freight forwarding, project logistics and commercial furniture installation.",
   },
   {
-    question: "Can you support high-volume or seasonal inventory?",
+    question: "Can you support high volume or seasonal inventory?",
     answer:
       "Yes. PAT Express's 3PL services are designed to scale with changing inventory levels and seasonal demand.",
   },
@@ -310,7 +311,6 @@ export default function Home() {
           >
             <motion.div variants={reveal}>
               <span className="inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#FFD600]">
-                <span className="h-[2px] w-10 bg-[#17B1E7]" />
                 {slide.eyebrow}
               </span>
             </motion.div>
@@ -412,9 +412,9 @@ export default function Home() {
             <motion.div
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-0 top-0 flex items-center gap-3 bg-[#FFD600] p-4 shadow-xl"
+              className="absolute -left-0 top-0 flex items-center gap-3 rounded-xl bg-[#FFD600] p-4 shadow-xl"
             >
-              <div className="flex h-11 w-11 items-center justify-center bg-black text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-black text-white">
                 <Warehouse size={23} />
               </div>
 
@@ -466,7 +466,7 @@ export default function Home() {
             <div key={group} className="flex items-center">
               {[
                 "FREIGHT FORWARDING",
-                "THIRD-PARTY LOGISTICS",
+                "THIRD PARTY LOGISTICS",
                 "PROJECT LOGISTICS",
                 "CONTAINER UNPACK",
                 "COMMERCIAL FURNITURE INSTALLATION",
@@ -498,7 +498,7 @@ export default function Home() {
             <div className="absolute -left-8 -top-8 h-40 w-40 border-[18px] border-[#FFD600]" />
 
             <div className="relative grid grid-cols-[1fr_0.75fr] items-end gap-4">
-              <div className="relative h-[450px] overflow-hidden rounded-xl">
+              <div className="relative h-[450px] overflow-hidden rounded-2xl">
                 <HomeImage
                   src="/images/pat-express-air-freight.webp"
                   alt="Shipping and freight logistics"
@@ -507,7 +507,7 @@ export default function Home() {
               </div>
 
               <div className="space-y-4">
-                <div className="relative h-[220px] overflow-hidden rounded-xl">
+                <div className="relative h-[220px] overflow-hidden rounded-2xl">
                   <HomeImage
                     src="/images/about.webp"
                     alt="Warehouse logistics"
@@ -515,7 +515,7 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="flex min-h-[190px] flex-col justify-center rounded-xl bg-[#17B1E7] p-6">
+                <div className="flex min-h-[190px] flex-col justify-center rounded-2xl bg-[#17B1E7] p-6">
                   <Truck size={38} />
                   <p className="mt-5 text-2xl font-black leading-tight">
                     Moving goods.
@@ -535,11 +535,14 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <motion.span variants={reveal} className="section-label">
+            <motion.span
+              variants={reveal}
+              className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
               ABOUT PAT EXPRESS
             </motion.span>
 
-            <motion.h2 variants={reveal} className="mt-2 text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl">
+            <motion.h2 variants={reveal} className="mt-4 text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl">
               More Than Moving
               <span className="block text-[#17B1E7]">Freight.</span>
               We Move Business.
@@ -588,7 +591,7 @@ export default function Home() {
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
 
             <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
                 WHY CHOOSE PAT EXPRESS
               </span>
 
@@ -623,9 +626,9 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="group rounded-xl border border-white/15 bg-white/[0.04] p-7 transition duration-300 hover:border-[#17B1E7] hover:bg-white/[0.08]"
+                    className="group rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition duration-300 hover:border-[#17B1E7] hover:bg-white/[0.08]"
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[#FFD600] text-black transition duration-300 group-hover:rotate-6 group-hover:bg-[#17B1E7]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#FFD600] text-black transition duration-300 group-hover:rotate-6 group-hover:bg-[#17B1E7]">
                       <Icon size={26} />
                     </div>
 
@@ -652,7 +655,9 @@ export default function Home() {
             className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
           >
             <div>
-              <span className="section-label">WHAT WE DO</span>
+              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+                WHAT WE DO
+              </span>
               <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
                 Our Logistics
                 <span className="block text-[#17B1E7]">Capabilities.</span>
@@ -676,7 +681,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.65, delay: index * 0.08 }}
-                  className={`group relative min-h-[390px] overflow-hidden rounded-xl bg-black ${
+                  className={`group relative min-h-[390px] overflow-hidden rounded-2xl bg-black ${
                     index === 1 ? "lg:mt-10" : ""
                   } ${index === 4 ? "lg:mt-10" : ""}`}
                 >
@@ -690,7 +695,7 @@ export default function Home() {
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent transition group-hover:from-black/90" />
 
-                  <div className="absolute left-6 top-6 flex h-12 w-12 items-center justify-center rounded-lg bg-[#17B1E7] text-black">
+                  <div className="absolute left-6 top-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7] text-black">
                     <Icon size={23} />
                   </div>
 
@@ -732,7 +737,9 @@ export default function Home() {
             viewport={{ once: true }}
             className="mx-auto mb-16 max-w-2xl text-center"
           >
-            <span className="section-label justify-center">OUR WORKING PROCESS</span>
+            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+              OUR WORKING PROCESS
+            </span>
 
             <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
               Simple Steps.
@@ -801,8 +808,7 @@ export default function Home() {
             className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end"
           >
             <div className="max-w-3xl">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-[3px] w-10 bg-[#17B1E7]" />
+              <div className="mb-5">
                 <span className="text-xs font-black uppercase tracking-[0.2em] text-black">
                   LET&apos;S WORK TOGETHER
                 </span>
@@ -852,7 +858,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-4 -mt-5 rounded-xl bg-[#17B1E7] p-7 text-black shadow-xl sm:mx-8 sm:p-10 lg:absolute lg:-bottom-8 lg:right-10 lg:mx-0 lg:mt-0 lg:w-[440px] lg:p-10">
+            <div className="relative mx-4 -mt-5 rounded-2xl bg-[#17B1E7] p-7 text-black shadow-xl sm:mx-8 sm:p-10 lg:absolute lg:-bottom-8 lg:right-10 lg:mx-0 lg:mt-0 lg:w-[440px] lg:p-10">
               <span className="text-xs font-black uppercase tracking-[0.18em]">
                 YOUR NEXT MOVE STARTS HERE
               </span>
@@ -868,7 +874,7 @@ export default function Home() {
 
               <Link
                 href="https://pat-express.vercel.app/contact"
-                className="group mt-7 inline-flex w-full items-center justify-between rounded-md bg-[#FFD600] px-6 py-4 text-sm font-black transition-colors duration-300 hover:bg-black hover:text-white"
+                className="group mt-7 inline-flex w-full items-center justify-between rounded-xl bg-[#FFD600] px-6 py-4 text-sm font-black transition-colors duration-300 hover:bg-black hover:text-white"
               >
                 Talk to Our Team
 
@@ -903,7 +909,9 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <span className="section-label">FREQUENTLY ASKED QUESTIONS</span>
+            <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+              FREQUENTLY ASKED QUESTIONS
+            </span>
 
             <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
               Have Questions?
@@ -931,13 +939,13 @@ export default function Home() {
               return (
                 <div
                   key={faq.question}
-                  className={`rounded-lg border bg-white transition ${
+                  className={`rounded-2xl border bg-white transition ${
                     isOpen ? "border-[#17B1E7]" : "border-black/10"
                   }`}
                 >
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-5 p-6 text-left"
+                    className="flex w-full items-center justify-between gap-5 rounded-2xl p-6 text-left"
                     aria-expanded={isOpen}
                   >
                     <span className="text-sm font-extrabold sm:text-base">
@@ -945,7 +953,7 @@ export default function Home() {
                     </span>
 
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition ${
                         isOpen ? "rotate-45 bg-[#17B1E7]" : "bg-[#FFD600]"
                       }`}
                     >
@@ -974,6 +982,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
     </main>
   );
 }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -13,9 +12,7 @@ import {
   Truck,
   MapPin,
   Clock,
-  BriefcaseBusiness,
   CheckCircle2,
-  FileText,
   ChevronRight,
 } from "lucide-react";
 
@@ -74,13 +71,10 @@ export default function CareerPage() {
   return (
     <main className="overflow-hidden bg-white">
 
-      {/* ======================================
-          HERO SECTION
-      ====================================== */}
+      {/* HERO SECTION */}
 
       <section className="relative flex min-h-[570px] items-center overflow-hidden bg-[#05070C]">
 
-        {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -89,16 +83,12 @@ export default function CareerPage() {
           }}
         />
 
-        {/* Dark Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
 
-        {/* Blue Decorative Shape */}
         <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
 
-        {/* Yellow Accent */}
         <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
 
-        {/* Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
 
           <motion.div
@@ -108,9 +98,9 @@ export default function CareerPage() {
             className="max-w-3xl"
           >
 
-            {/* Breadcrumb */}
-            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
+            {/* BREADCRUMB */}
 
+            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
               <Link href="/" className="transition hover:text-[#17B1E7]">
                 Home
               </Link>
@@ -120,44 +110,29 @@ export default function CareerPage() {
               <span className="text-[#17B1E7]">
                 Careers
               </span>
-
             </div>
 
-            {/* Label */}
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
+            {/* MAIN HEADING */}
 
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                Build Your Future With Us
-              </span>
-            </div>
-
-            {/* Heading */}
             <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-
               Your Next Career
               <span className="block text-[#17B1E7]">
                 Starts With PAT.
               </span>
-
             </h1>
 
-            {/* Description */}
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
-
               Be part of a growing logistics team where your
               contribution matters. Discover opportunities to
               develop your skills, grow your career and make
               a difference with PAT Express.
-
             </p>
 
-            {/* Buttons */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
 
               <Link
                 href="#open-positions"
-                className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
               >
                 Explore Opportunities
 
@@ -169,29 +144,23 @@ export default function CareerPage() {
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 <Phone size={18} />
                 1300 492 798
               </a>
 
             </div>
-
           </motion.div>
-
         </div>
       </section>
 
-
-      {/* ======================================
-          INTRODUCTION SECTION
-      ====================================== */}
+      {/* INTRODUCTION SECTION */}
 
       <section className="bg-white py-24 md:py-28">
 
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
 
-          {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -25 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -199,21 +168,17 @@ export default function CareerPage() {
             transition={{ duration: 0.7 }}
           >
 
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
-
+            <div className="mb-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Life at PAT Express
               </span>
             </div>
 
             <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
-
               Great people
               <span className="block text-[#17B1E7]">
                 drive great success.
               </span>
-
             </h2>
 
             <p className="mt-7 text-base leading-8 text-gray-600">
@@ -232,7 +197,7 @@ export default function CareerPage() {
 
             <Link
               href="#open-positions"
-              className="group mt-9 inline-flex items-center gap-3 border-b-2 border-[#FFD600] pb-2 text-sm font-bold text-[#05070C] transition hover:text-[#17B1E7]"
+              className="group mt-9 inline-flex items-center gap-3 rounded-lg border-b-2 border-[#FFD600] pb-2 text-sm font-bold text-[#05070C] transition hover:text-[#17B1E7]"
             >
               Find Your Opportunity
 
@@ -244,7 +209,8 @@ export default function CareerPage() {
 
           </motion.div>
 
-          {/* Right Image */}
+          {/* RIGHT IMAGE */}
+
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -253,9 +219,9 @@ export default function CareerPage() {
             className="relative"
           >
 
-            <div className="absolute -right-4 -top-4 h-full w-full border-2 border-[#17B1E7]/30" />
+            <div className="absolute -right-4 -top-4 h-full w-full rounded-2xl border-2 border-[#17B1E7]/30" />
 
-            <div className="relative h-[350px] overflow-hidden sm:h-[440px]">
+            <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[440px]">
 
               <img
                 src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85"
@@ -276,32 +242,23 @@ export default function CareerPage() {
               </div>
 
             </div>
-
           </motion.div>
 
         </div>
       </section>
 
-
-      {/* ======================================
-          EMPLOYEE DEVELOPMENT
-      ====================================== */}
+      {/* EMPLOYEE DEVELOPMENT */}
 
       <section className="bg-[#F4F7FA] py-24 md:py-28">
 
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
 
-          {/* Heading */}
           <div className="mx-auto mb-16 max-w-3xl text-center">
 
-            <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-[2px] w-8 bg-[#FFD600]" />
-
+            <div className="mb-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Employee Development
               </span>
-
-              <span className="h-[2px] w-8 bg-[#FFD600]" />
             </div>
 
             <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
@@ -316,7 +273,6 @@ export default function CareerPage() {
 
           </div>
 
-          {/* Cards */}
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
 
             {benefits.map((item, index) => {
@@ -329,10 +285,10 @@ export default function CareerPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className="group border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
+                  className="group rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
                 >
 
-                  <div className="mb-8 flex h-16 w-16 items-center justify-center bg-[#17B1E7]/10 transition group-hover:bg-[#17B1E7]">
+                  <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-xl bg-[#17B1E7]/10 transition group-hover:bg-[#17B1E7]">
 
                     <Icon
                       size={30}
@@ -356,14 +312,10 @@ export default function CareerPage() {
             })}
 
           </div>
-
         </div>
       </section>
 
-
-      {/* ======================================
-          CAREER GROWTH SECTION
-      ====================================== */}
+      {/* CAREER GROWTH SECTION */}
 
       <section className="relative overflow-hidden bg-[#05070C] py-24 md:py-28">
 
@@ -371,12 +323,9 @@ export default function CareerPage() {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
 
-          {/* Left */}
           <div>
 
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
-
+            <div className="mb-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Your Career Journey
               </span>
@@ -398,8 +347,7 @@ export default function CareerPage() {
 
           </div>
 
-          {/* Right */}
-          <div className="border border-white/10 bg-white/[0.04] p-8 sm:p-10">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 sm:p-10">
 
             <h3 className="text-xl font-bold text-white">
               Potential Career Pathways
@@ -412,9 +360,12 @@ export default function CareerPage() {
             <div className="mt-8 space-y-5">
 
               {careerPaths.map((item) => (
-                <div key={item} className="flex items-center gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0">
+                <div
+                  key={item}
+                  className="flex items-center gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0"
+                >
 
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#17B1E7]/15">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#17B1E7]/15">
                     <CheckCircle2 size={21} className="text-[#17B1E7]" />
                   </div>
 
@@ -428,16 +379,11 @@ export default function CareerPage() {
               ))}
 
             </div>
-
           </div>
-
         </div>
       </section>
 
-
-      {/* ======================================
-          OPEN POSITIONS
-      ====================================== */}
+      {/* OPEN POSITIONS */}
 
       <section
         id="open-positions"
@@ -446,12 +392,9 @@ export default function CareerPage() {
 
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
 
-          {/* Heading */}
           <div className="mb-14 max-w-3xl">
 
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
-
+            <div className="mb-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Join Our Team
               </span>
@@ -470,7 +413,6 @@ export default function CareerPage() {
 
           </div>
 
-          {/* Job Cards */}
           <div className="space-y-7">
 
             {opportunities.map((job, index) => {
@@ -483,7 +425,7 @@ export default function CareerPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="group border border-gray-200 bg-white transition-all duration-300 hover:border-[#17B1E7] hover:shadow-xl"
+                  className="group rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:border-[#17B1E7] hover:shadow-xl"
                 >
 
                   <div className="grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
@@ -492,11 +434,11 @@ export default function CareerPage() {
 
                       <div className="flex flex-wrap items-center gap-3">
 
-                        <span className="bg-[#17B1E7]/10 px-3 py-1.5 text-[11px] font-extrabold tracking-[0.15em] text-[#17B1E7]">
+                        <span className="rounded-lg bg-[#17B1E7]/10 px-3 py-1.5 text-[11px] font-extrabold tracking-[0.15em] text-[#17B1E7]">
                           {job.category}
                         </span>
 
-                        <span className="bg-[#FFD600]/20 px-3 py-1.5 text-[11px] font-bold text-[#05070C]">
+                        <span className="rounded-lg bg-[#FFD600]/20 px-3 py-1.5 text-[11px] font-bold text-[#05070C]">
                           {job.type}
                         </span>
 
@@ -504,7 +446,7 @@ export default function CareerPage() {
 
                       <div className="mt-6 flex items-start gap-4">
 
-                        <div className="hidden h-14 w-14 shrink-0 items-center justify-center bg-[#17B1E7]/10 sm:flex">
+                        <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/10 sm:flex">
                           <Icon size={28} className="text-[#17B1E7]" />
                         </div>
 
@@ -519,7 +461,6 @@ export default function CareerPage() {
                           </p>
 
                         </div>
-
                       </div>
 
                       <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
@@ -535,14 +476,13 @@ export default function CareerPage() {
                         </div>
 
                       </div>
-
                     </div>
 
                     <div className="flex md:justify-end">
 
                       <Link
                         href={job.href}
-                        className="group/btn inline-flex w-full items-center justify-center gap-3 bg-[#05070C] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#17B1E7] md:w-auto"
+                        className="group/btn inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#05070C] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#17B1E7] md:w-auto"
                       >
                         View Position
 
@@ -550,37 +490,27 @@ export default function CareerPage() {
                           size={19}
                           className="transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1"
                         />
-
                       </Link>
 
                     </div>
-
                   </div>
-
                 </motion.div>
               );
             })}
 
           </div>
-
         </div>
       </section>
 
-
-      {/* ======================================
-          DRIVER REQUIREMENTS
-      ====================================== */}
+      {/* DRIVER REQUIREMENTS */}
 
       <section className="bg-[#F4F7FA] py-24 md:py-28">
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
 
-          {/* Left Content */}
           <div>
 
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
-
+            <div className="mb-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Driver Opportunities
               </span>
@@ -626,7 +556,7 @@ export default function CareerPage() {
 
             <Link
               href="/careers-details/"
-              className="mt-8 inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
             >
               Apply for This Position
               <ArrowUpRight size={19} />
@@ -634,12 +564,13 @@ export default function CareerPage() {
 
           </div>
 
-          {/* Right Image */}
+          {/* RIGHT IMAGE */}
+
           <div className="relative">
 
-            <div className="absolute -right-4 -top-4 h-full w-full border-2 border-[#17B1E7]/30" />
+            <div className="absolute -right-4 -top-4 h-full w-full rounded-2xl border-2 border-[#17B1E7]/30" />
 
-            <div className="relative h-[420px] overflow-hidden">
+            <div className="relative h-[420px] overflow-hidden rounded-2xl">
 
               <img
                 src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=85"
@@ -660,12 +591,10 @@ export default function CareerPage() {
               </div>
 
             </div>
-
           </div>
 
         </div>
       </section>
-
 
     </main>
   );

@@ -230,7 +230,7 @@ export default function FreightForwardingPage() {
             transition={{ duration: 0.7 }}
           >
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
+              
 
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                 Freight Solutions
@@ -338,8 +338,7 @@ export default function FreightForwardingPage() {
             className="order-1 lg:order-2"
           >
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
-
+              
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                 Fast & Flexible
               </span>
@@ -399,8 +398,7 @@ export default function FreightForwardingPage() {
             className="mb-16 max-w-3xl"
           >
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
-
+  
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                 Our Freight Services
               </span>
@@ -506,8 +504,7 @@ export default function FreightForwardingPage() {
               transition={{ duration: 0.7 }}
             >
               <div className="mb-6 flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-[#FFD600]" />
-
+              
                 <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#FFD600]">
                   The PAT Express Approach
                 </span>
@@ -600,7 +597,7 @@ export default function FreightForwardingPage() {
             transition={{ duration: 0.7 }}
           >
             <div className="mb-6 flex items-center gap-3 ">
-              <span className="h-[2px] w-10 bg-[#17B1E7] " />
+              
 
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7] ">
                 International Shipping
@@ -663,111 +660,7 @@ export default function FreightForwardingPage() {
         </div>
       </section>
 
-      {/* FAQ SECTION */}
-      <section className="bg-[#F5F8FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
-
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
-                FAQs
-              </span>
-            </div>
-
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Freight forwarding
-              <span className="text-[#17B1E7]">
-                {" "}questions.
-              </span>
-            </h2>
-
-            <p className="mt-6 text-base leading-8 text-black/60">
-              Find answers to common questions about our freight
-              forwarding services and transport solutions.
-            </p>
-
-            <div className="mt-9 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center bg-[#17B1E7]/10 text-[#17B1E7]">
-                <ShieldCheck size={23} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold">Need more information?</p>
-                <Link
-                  href="/contact"
-                  className="mt-1 text-xs font-semibold text-[#17B1E7] hover:underline"
-                >
-                  Contact our team
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-
-          <div className="border-t border-black/10">
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
-
-              return (
-                <div
-                  key={faq.question}
-                  className="border-b border-black/10"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenFaq(isOpen ? null : index)
-                    }
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                  >
-                    <span className="flex items-start gap-4">
-                      <span className="pt-1 text-xs font-bold text-[#17B1E7]">
-                        0{index + 1}
-                      </span>
-
-                      <span className="text-base font-bold leading-7 sm:text-lg">
-                        {faq.question}
-                      </span>
-                    </span>
-
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-black/10 transition-colors">
-                      {isOpen ? (
-                        <Minus size={17} />
-                      ) : (
-                        <Plus size={17} />
-                      )}
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="max-w-2xl pb-7 pl-9 text-sm leading-8 text-black/60 sm:text-base">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+  
 
     </main>
   );

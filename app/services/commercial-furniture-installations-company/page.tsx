@@ -20,7 +20,6 @@ import {
   Users,
   Ruler,
   Wrench,
-  Sofa,
   ChevronDown,
   Boxes,
   Sparkles,
@@ -222,7 +221,7 @@ export default function CommercialFurniturePage() {
 
         <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
 
-        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+        <div className="absolute bottom-0 left-0 h-2 w-40  bg-[#FFD600]" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
 
@@ -233,7 +232,7 @@ export default function CommercialFurniturePage() {
             className="max-w-3xl"
           >
 
-            <div className="mb-7 flex items-center gap-3 text-sm font-semibold text-white/65">
+            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
               <Link href="/" className="transition hover:text-[#17B1E7]">
                 Home
               </Link>
@@ -261,7 +260,7 @@ export default function CommercialFurniturePage() {
 
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
               >
                 Get a Quote
                 <ArrowUpRight
@@ -272,7 +271,7 @@ export default function CommercialFurniturePage() {
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 <Phone size={18} />
                 1300 492 798
@@ -297,15 +296,17 @@ export default function CommercialFurniturePage() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="absolute -right-5 -top-5 h-32 w-32 bg-[#FFD600]" />
+            <div className="absolute -right-5 -top-5 h-32 w-32 rounded-2xl bg-[#FFD600]" />
 
-            <img
-              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
-              alt="Modern commercial office furniture and workstations"
-              className="relative z-10 h-[430px] w-full object-cover md:h-[530px]"
-            />
+            <div className="relative z-10 overflow-hidden rounded-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern commercial office furniture and workstations"
+                className="h-[430px] w-full object-cover md:h-[530px]"
+              />
+            </div>
 
-            <div className="absolute -bottom-6 -left-5 z-20 bg-[#17B1E7] p-7 text-white md:-left-8 md:p-9">
+            <div className="absolute -bottom-6 -left-5 z-20  bg-[#17B1E7] p-7 text-white md:-left-8 md:p-9">
               <p className="text-3xl font-extrabold">PAT EXPRESS</p>
               <p className="mt-2 text-sm font-semibold">
                 Commercial Installation Solutions
@@ -322,7 +323,7 @@ export default function CommercialFurniturePage() {
           >
 
             <p className="mb-5 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
+             <span className="h-[2px] w-10 bg-[#FFD600]" />
               WHAT WE DO
             </p>
 
@@ -372,11 +373,11 @@ export default function CommercialFurniturePage() {
                 </div>
               ))}
 
-            </div>
+            </div><br></br>
 
             <Link
               href="/contact"
-              className="group mt-10 inline-flex items-center gap-3 border-b-2 border-[#FFD600] pb-2 font-bold transition hover:text-[#17B1E7]"
+              className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
             >
               Discuss Your Project
               <ArrowRight
@@ -402,8 +403,8 @@ export default function CommercialFurniturePage() {
             variants={fadeUp}
             className="mx-auto mb-16 max-w-3xl text-center"
           >
-
-            <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              
               WHAT WE OFFER
             </p>
 
@@ -435,10 +436,10 @@ export default function CommercialFurniturePage() {
                   viewport={{ once: true }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
+                  className="group rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
                 >
 
-                  <div className="mb-7 flex h-16 w-16 items-center justify-center bg-[#E7F7FC] text-[#17B1E7] transition group-hover:bg-[#17B1E7] group-hover:text-white">
+                  <div className="mb-7 flex h-16 w-16 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#17B1E7] transition group-hover:bg-[#17B1E7] group-hover:text-white">
                     <Icon size={29} strokeWidth={1.8} />
                   </div>
 
@@ -451,7 +452,7 @@ export default function CommercialFurniturePage() {
                   </p>
 
                   <div className="mt-7 flex items-center justify-between">
-                    <span className="h-1 w-12 bg-[#FFD600] transition-all group-hover:w-24" />
+                    <span className="h-1 w-12 rounded-full bg-[#FFD600] transition-all group-hover:w-24" />
                     <ArrowUpRight
                       size={21}
                       className="text-[#17B1E7] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -510,10 +511,10 @@ export default function CommercialFurniturePage() {
                   viewport={{ once: true }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group border border-white/15 bg-white/[0.04] p-8 transition hover:border-[#17B1E7] hover:bg-white/[0.08]"
+                  className="group rounded-2xl border border-white/15 bg-white/[0.04] p-8 transition hover:border-[#17B1E7] hover:bg-white/[0.08]"
                 >
 
-                  <div className="mb-7 flex h-14 w-14 items-center justify-center bg-[#17B1E7] text-white transition group-hover:bg-[#FFD600] group-hover:text-black">
+                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white transition group-hover:bg-[#FFD600] group-hover:text-black">
                     <Icon size={27} />
                   </div>
 
@@ -525,7 +526,7 @@ export default function CommercialFurniturePage() {
                     {item.description}
                   </p>
 
-                  <div className="mt-7 h-1 w-10 bg-[#FFD600] transition-all group-hover:w-full" />
+                  <div className="mt-7 h-1 w-10 rounded-full bg-[#FFD600] transition-all group-hover:w-full" />
 
                 </motion.div>
               );
@@ -574,7 +575,7 @@ export default function CommercialFurniturePage() {
                   viewport={{ once: true }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative border border-gray-200 bg-white p-7 transition hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-lg"
+                  className="relative rounded-2xl border border-gray-200 bg-white p-7 transition hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-lg"
                 >
 
                   <div className="mb-8 flex items-center justify-between">
@@ -583,7 +584,7 @@ export default function CommercialFurniturePage() {
                       {item.number}
                     </span>
 
-                    <div className="flex h-14 w-14 items-center justify-center bg-[#E7F7FC] text-[#17B1E7]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#17B1E7]">
                       <Icon size={26} />
                     </div>
 
@@ -597,7 +598,7 @@ export default function CommercialFurniturePage() {
                     {item.description}
                   </p>
 
-                  <div className="mt-8 h-1 w-12 bg-[#FFD600]" />
+                  <div className="mt-8 h-1 w-12 rounded-full bg-[#FFD600]" />
 
                 </motion.div>
               );
@@ -645,7 +646,7 @@ export default function CommercialFurniturePage() {
                 viewport={{ once: true }}
                 variants={fadeUp}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative h-[330px] overflow-hidden bg-black"
+                className="group relative h-[330px] overflow-hidden rounded-2xl bg-black"
               >
 
                 <img
@@ -666,7 +667,7 @@ export default function CommercialFurniturePage() {
                     {item.title}
                   </h3>
 
-                  <div className="mt-4 h-1 w-10 bg-[#17B1E7] transition-all group-hover:w-full" />
+                  <div className="mt-4 h-1 w-10 rounded-full bg-[#17B1E7] transition-all group-hover:w-full" />
 
                 </div>
 
@@ -721,7 +722,7 @@ export default function CommercialFurniturePage() {
 
               <div
                 key={item.city}
-                className="group relative h-[340px] overflow-hidden bg-black"
+                className="group relative h-[340px] overflow-hidden rounded-2xl bg-black"
               >
 
                 <img
@@ -755,108 +756,6 @@ export default function CommercialFurniturePage() {
           </div>
         </div>
       </section>
-
-
-      {/* FAQ */}
-      <section className="bg-[#F4F8FA] py-24 md:py-32">
-
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-
-          <div>
-
-            <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-              HAVE QUESTIONS?
-            </p>
-
-            <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
-              Frequently Asked
-              <span className="text-[#17B1E7]">
-                {" "}Questions.
-              </span>
-            </h2>
-
-            <p className="mt-6 leading-8 text-gray-600">
-              Learn more about our commercial furniture installation
-              services and how we can support your next workspace project.
-            </p>
-
-            <div className="mt-9 bg-white p-7">
-
-              <h3 className="font-extrabold">
-                Need help with your project?
-              </h3>
-
-              <p className="mt-3 text-sm leading-7 text-gray-600">
-                Speak with our team about your commercial furniture
-                installation requirements.
-              </p>
-
-              <Link
-                href="/contact"
-                className="mt-5 inline-flex items-center gap-2 font-extrabold text-[#17B1E7] transition hover:text-black"
-              >
-                Contact Our Team
-                <ArrowRight size={18} />
-              </Link>
-
-            </div>
-
-          </div>
-
-          <div className="space-y-4">
-
-            {faqs.map((faq, index) => (
-
-              <div
-                key={faq.question}
-                className={`border ${
-                  openFaq === index
-                    ? "border-[#17B1E7] bg-white"
-                    : "border-gray-200 bg-white"
-                }`}
-              >
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenFaq(openFaq === index ? -1 : index)
-                  }
-                  className="flex w-full items-center justify-between gap-5 p-6 text-left md:p-7"
-                >
-
-                  <span className="font-bold leading-7">
-                    {faq.question}
-                  </span>
-
-                  <ChevronDown
-                    size={21}
-                    className={`shrink-0 text-[#17B1E7] transition-transform ${
-                      openFaq === index ? "rotate-180" : ""
-                    }`}
-                  />
-
-                </button>
-
-                {openFaq === index && (
-                  <div className="px-6 pb-7 md:px-7">
-
-                    <div className="mb-4 h-[2px] w-12 bg-[#FFD600]" />
-
-                    <p className="text-sm leading-8 text-gray-600">
-                      {faq.answer}
-                    </p>
-
-                  </div>
-                )}
-
-              </div>
-
-            ))}
-
-          </div>
-        </div>
-      </section>
-
 
 
     </main>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -130,10 +131,8 @@ export default function ContainerUnpackingPage() {
 
   return (
     <main className="overflow-hidden bg-white text-black">
-      {/* hero section */}
-
+      {/* HERO SECTION */}
       <section className="relative flex min-h-[570px] items-center overflow-hidden bg-[#05070C]">
-        {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -141,16 +140,12 @@ export default function ContainerUnpackingPage() {
           }}
         />
 
-        {/* Dark Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
 
-        {/* Blue Decorative Shape */}
         <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
 
-        {/* Bottom Yellow Accent */}
-        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+        <div className="absolute bottom-0 left-0 h-2 w-40 rounded-r-full bg-[#FFD600]" />
 
-        {/* Hero Content */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -158,7 +153,6 @@ export default function ContainerUnpackingPage() {
             transition={{ duration: 0.7 }}
             className="max-w-3xl"
           >
-            {/* Breadcrumb */}
             <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
               <Link href="/" className="transition hover:text-[#17B1E7]">
                 Home
@@ -169,13 +163,13 @@ export default function ContainerUnpackingPage() {
               <span className="text-[#17B1E7]">Container Unpacking</span>
             </div>
 
-            {/* Heading */}
             <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
               Professional container
-              <span className="block text-[#17B1E7]">unpacking services.</span>
+              <span className="block text-[#17B1E7]">
+                unpacking services.
+              </span>
             </h1>
 
-            {/* Description */}
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
               Reliable container unloading, cargo handling and warehouse
               solutions in Sydney and Brisbane. PAT Express ensures your goods
@@ -183,11 +177,10 @@ export default function ContainerUnpackingPage() {
               needs them.
             </p>
 
-            {/* Buttons */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
               >
                 Request a Quote
                 <ArrowUpRight
@@ -198,7 +191,7 @@ export default function ContainerUnpackingPage() {
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 <Phone size={18} />
                 1300 492 798
@@ -219,14 +212,14 @@ export default function ContainerUnpackingPage() {
             transition={{ duration: 0.7 }}
             className="relative"
           >
-            <div className="relative overflow-hidden">
+            <div className="relative overflow-hidden rounded-2xl">
               <img
                 src="/images/services/container/what.jpg"
                 alt="Container unpacking, cargo handling and warehouse logistics"
                 className="h-[430px] w-full object-cover object-center md:h-[540px]"
               />
 
-              <div className="absolute bottom-0 left-0 bg-[#17B1E7] p-7 text-white md:p-9">
+              <div className="absolute bottom-0 left-0 rounded-tr-2xl bg-[#17B1E7] p-7 text-white md:p-9">
                 <p className="text-4xl font-extrabold">01</p>
                 <p className="mt-2 text-sm font-bold uppercase tracking-wider">
                   Efficient Cargo Handling
@@ -234,7 +227,7 @@ export default function ContainerUnpackingPage() {
               </div>
             </div>
 
-            <div className="absolute -right-4 -top-5 -z-10 h-36 w-36 bg-[#FFD600] md:-right-7 md:-top-7" />
+            <div className="absolute -right-4 -top-5 -z-10 h-36 w-36 rounded-2xl bg-[#FFD600] md:-right-7 md:-top-7" />
           </motion.div>
 
           <motion.div
@@ -245,7 +238,7 @@ export default function ContainerUnpackingPage() {
             transition={{ duration: 0.7, delay: 0.15 }}
           >
             <p className="mb-5 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
+            
               WHAT WE DO
             </p>
 
@@ -255,14 +248,14 @@ export default function ContainerUnpackingPage() {
             </h2>
 
             <p className="mt-7 leading-8 text-gray-600">
-              At PAT Express, we provide dependable container unpacking services
-              in Sydney and Brisbane, helping businesses manage incoming cargo
-              with greater efficiency and control.
+              At PAT Express, we provide dependable container unpacking
+              services in Sydney and Brisbane, helping businesses manage
+              incoming cargo with greater efficiency and control.
             </p>
 
             <p className="mt-5 leading-8 text-gray-600">
-              Whether you are an importer, wholesaler or eCommerce business, our
-              team can assist with unloading, sorting, handling and storage
+              Whether you are an importer, wholesaler or eCommerce business,
+              our team can assist with unloading, sorting, handling and storage
               according to your operational needs.
             </p>
 
@@ -285,10 +278,10 @@ export default function ContainerUnpackingPage() {
                 </div>
               ))}
             </div>
-
+<br></br>
             <Link
               href="/contact"
-              className="group mt-10 inline-flex items-center gap-3 border-b-2 border-[#FFD600] pb-2 font-bold transition hover:text-[#17B1E7]"
+              className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
             >
               Discuss Your Requirements
               <ArrowRight
@@ -312,6 +305,7 @@ export default function ContainerUnpackingPage() {
             className="mx-auto mb-16 max-w-3xl text-center"
           >
             <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+              
               THE PAT EXPRESS ADVANTAGE
             </p>
 
@@ -339,9 +333,9 @@ export default function ContainerUnpackingPage() {
                   viewport={{ once: true }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group relative border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
+                  className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
                 >
-                  <div className="mb-7 flex h-16 w-16 items-center justify-center bg-[#E7F7FC] text-[#17B1E7] transition group-hover:bg-[#17B1E7] group-hover:text-white">
+                  <div className="mb-7 flex h-16 w-16 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#17B1E7] transition group-hover:bg-[#17B1E7] group-hover:text-white">
                     <Icon size={29} strokeWidth={1.8} />
                   </div>
 
@@ -351,7 +345,7 @@ export default function ContainerUnpackingPage() {
                     {item.description}
                   </p>
 
-                  <div className="mt-7 h-1 w-10 bg-[#FFD600] transition-all duration-300 group-hover:w-full" />
+                  <div className="mt-7 h-1 w-10 rounded-full bg-[#FFD600] transition-all duration-300 group-hover:w-full" />
                 </motion.div>
               );
             })}
@@ -396,14 +390,14 @@ export default function ContainerUnpackingPage() {
                   viewport={{ once: true }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className="relative border border-white/15 bg-white/[0.04] p-7 transition hover:border-[#17B1E7] hover:bg-white/[0.08]"
+                  className="relative rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition hover:border-[#17B1E7] hover:bg-white/[0.08]"
                 >
                   <div className="mb-8 flex items-center justify-between">
                     <span className="text-5xl font-extrabold text-white/15">
                       {item.number}
                     </span>
 
-                    <div className="flex h-14 w-14 items-center justify-center bg-[#17B1E7] text-white">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white">
                       <Icon size={25} />
                     </div>
                   </div>
@@ -414,7 +408,7 @@ export default function ContainerUnpackingPage() {
                     {item.description}
                   </p>
 
-                  <div className="mt-8 h-1 w-12 bg-[#FFD600]" />
+                  <div className="mt-8 h-1 w-12 rounded-full bg-[#FFD600]" />
                 </motion.div>
               );
             })}
@@ -437,13 +431,13 @@ export default function ContainerUnpackingPage() {
 
             <p className="mt-7 leading-8 text-gray-600">
               Your logistics requirements do not end when a container is
-              unloaded. PAT Express offers additional support to help manage the
-              movement and organisation of your goods.
+              unloaded. PAT Express offers additional support to help manage
+              the movement and organisation of your goods.
             </p>
 
             <div className="mt-9 space-y-7">
               <div className="flex gap-5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#E7F7FC] text-[#17B1E7]">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#17B1E7]">
                   <Warehouse size={27} />
                 </div>
 
@@ -457,7 +451,7 @@ export default function ContainerUnpackingPage() {
               </div>
 
               <div className="flex gap-5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#FFF8D9] text-black">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#FFF8D9] text-black">
                   <PackageCheck size={27} />
                 </div>
 
@@ -471,7 +465,7 @@ export default function ContainerUnpackingPage() {
               </div>
 
               <div className="flex gap-5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#E7F7FC] text-[#17B1E7]">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#E7F7FC] text-[#17B1E7]">
                   <Truck size={27} />
                 </div>
 
@@ -489,13 +483,15 @@ export default function ContainerUnpackingPage() {
           </div>
 
           <div className="relative">
-            <img
-              src="/images/services/container/beyond.jpg"
-              alt="Warehouse storage and distribution operations"
-              className="h-[530px] w-full object-cover"
-            />
+            <div className="overflow-hidden rounded-2xl">
+              <img
+                src="/images/services/container/beyond.jpg"
+                alt="Warehouse storage and distribution operations"
+                className="h-[530px] w-full object-cover"
+              />
+            </div>
 
-            <div className="absolute -bottom-6 -left-5 bg-[#FFD600] p-7 text-black md:-left-8 md:p-9">
+            <div className="absolute -bottom-6 -left-5 rounded-xl bg-[#FFD600] p-7 text-black md:-left-8 md:p-9">
               <p className="text-sm font-extrabold uppercase tracking-wider">
                 Your Cargo
               </p>
@@ -539,7 +535,7 @@ export default function ContainerUnpackingPage() {
             ].map((location) => (
               <div
                 key={location.city}
-                className="group relative h-[370px] overflow-hidden bg-black"
+                className="group relative h-[370px] overflow-hidden rounded-2xl bg-black"
               >
                 <img
                   src={location.image}
@@ -567,78 +563,6 @@ export default function ContainerUnpackingPage() {
         </div>
       </section>
 
-      {/* FAQ SECTION */}
-      <section className="py-24 md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
-          <div>
-            <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-              GOT QUESTIONS?
-            </p>
-
-            <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
-              Frequently Asked
-              <span className="text-[#17B1E7]"> Questions.</span>
-            </h2>
-
-            <p className="mt-6 leading-8 text-gray-600">
-              Find answers to common questions about our container unpacking,
-              cargo handling and storage services.
-            </p>
-
-            <div className="mt-9 bg-[#F4F8FA] p-7">
-              <h3 className="font-extrabold">Still have questions?</h3>
-              <p className="mt-2 text-sm leading-7 text-gray-600">
-                Our team can help you find the right logistics solution.
-              </p>
-
-              <Link
-                href="/contact"
-                className="mt-5 inline-flex items-center gap-2 font-extrabold text-[#17B1E7] hover:text-black"
-              >
-                Contact Our Team
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div
-                key={faq.question}
-                className={`border ${
-                  openFaq === index
-                    ? "border-[#17B1E7] bg-[#F4F8FA]"
-                    : "border-gray-200 bg-white"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
-                  className="flex w-full items-center justify-between gap-5 p-6 text-left md:p-7"
-                >
-                  <span className="font-bold leading-7">{faq.question}</span>
-
-                  <ChevronDown
-                    size={21}
-                    className={`shrink-0 text-[#17B1E7] transition-transform ${
-                      openFaq === index ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {openFaq === index && (
-                  <div className="px-6 pb-7 md:px-7">
-                    <div className="mb-4 h-[2px] w-12 bg-[#FFD600]" />
-                    <p className="text-sm leading-8 text-gray-600">
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

@@ -107,10 +107,14 @@ export default function AboutPage() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <div className="mb-7 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
-              <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#FFD600]">
-                About PAT Express
+            
+            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
+              <Link href="/" className="transition hover:text-[#17B1E7]">
+                Home
+              </Link>
+              <span className="text-[#FFD600]">/</span>
+              <span className="text-[#17B1E7]">
+                About 
               </span>
             </div>
 
@@ -142,7 +146,7 @@ export default function AboutPage() {
           </motion.div>
         </div>
 
-        <div className="absolute bottom-0 right-0 hidden h-2 w-1/3 rounded-tl-full bg-[#FFD600] md:block" />
+          <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
       </section>
 
       {/* COMPANY INTRODUCTION */}
@@ -157,7 +161,7 @@ export default function AboutPage() {
             transition={{ duration: 0.7 }}
           >
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
+              
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                 Who We Are
               </span>
@@ -256,11 +260,11 @@ export default function AboutPage() {
             className="mx-auto mb-16 max-w-2xl text-center"
           >
             <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-[2px] w-8 bg-[#17B1E7]" />
+              
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                 What Matters to Us
               </span>
-              <span className="h-[2px] w-8 bg-[#17B1E7]" />
+              
             </div>
 
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -327,7 +331,7 @@ export default function AboutPage() {
               transition={{ duration: 0.7 }}
             >
               <div className="mb-5 flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-[#17B1E7]" />
+                
                 <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                   What We Do
                 </span>
@@ -408,7 +412,6 @@ export default function AboutPage() {
               className="lg:sticky lg:top-32 lg:self-start"
             >
               <div className="mb-6 flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-[#17B1E7]" />
                 <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
                   Our Purpose
                 </span>

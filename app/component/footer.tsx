@@ -54,7 +54,7 @@ export default function Footer() {
 
           <Link
             href="https://patexpress.com.au/contact-us/"
-            className="group inline-flex shrink-0 items-center gap-4 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+            className="group inline-flex shrink-0 rounded-xl items-center gap-4 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
           >
             Contact PAT Express
             <ArrowUpRight
