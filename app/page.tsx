@@ -403,9 +403,7 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFD600] text-black">
-                  <MoveRight size={22} />
-                </div>
+                
               </div>
             </motion.div>
 

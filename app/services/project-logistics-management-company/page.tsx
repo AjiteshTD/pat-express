@@ -396,7 +396,7 @@ export default function ProjectLogisticsPage() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-extrabold">{item.title}</h3>
+                  <h3 className="text-xl font-bold">{item.title}</h3>
 
                   <p className="mt-4 text-sm leading-7 text-gray-600">
                     {item.description}
