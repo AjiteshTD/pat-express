@@ -225,7 +225,7 @@ export default function ThirdPartyLogisticsPage() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex rounded-xl items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
               >
                 Discuss Your Requirements
                 <ArrowUpRight
@@ -236,7 +236,7 @@ export default function ThirdPartyLogisticsPage() {
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex rounded-xl items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 <Phone size={18} />
                 1300 492 798
@@ -308,9 +308,9 @@ export default function ThirdPartyLogisticsPage() {
             <img
               src="/images/services/third/supply.jpg"
               alt="Modern warehouse storage and third-party logistics operations"
-              className="relative z-10 h-[360px] w-full object-cover object-center sm:h-[480px]"
+              className="relative z-10 h-[360px] w-full object-cover object-center sm:h-[480px] rounded-xl"
             />
-            <div className="absolute -bottom-5 -right-5 z-00 h-28 w-28 bg-[#17B1E7]" />
+            <div className="absolute -bottom-5 -right-5 z-00 h-28 w-28 bg-[#17B1E7] " />
             <div className="absolute bottom-0 left-0 z-20 max-w-[260px] bg-white p-6 shadow-xl sm:-left-8">
               <p className="text-3xl font-bold text-[#17B1E7]">3PL</p>
               <p className="mt-2 text-sm leading-6 text-gray-600">
@@ -349,7 +349,7 @@ export default function ThirdPartyLogisticsPage() {
             </p>
           </motion.div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ">
             {services.map((service, index) => {
               const Icon = service.icon;
 
@@ -363,7 +363,7 @@ export default function ThirdPartyLogisticsPage() {
                   transition={{ duration: 0.5, delay: index * 0.07 }}
                   className="group relative min-h-[280px] overflow-hidden border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
                 >
-                  <div className="absolute right-7 top-7 text-5xl font-bold text-gray-100 transition group-hover:text-[#17B1E7]/10">
+                  <div className="absolute right-7 top-7 text-5xl font-bold text-gray-100 transition group-hover:text-[#17B1E7]/10 rounded-xl">
                     {service.number}
                   </div>
 

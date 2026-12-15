@@ -334,8 +334,8 @@ export default function Home() {
 
             <motion.div variants={reveal} className="mt-10 flex flex-wrap gap-4">
               <Link
-                href="#contact"
-                className="group flex items-center gap-4 rounded-md bg-[#FFD600] px-7 py-4 text-sm font-extrabold text-black transition hover:bg-[#17B1E7]"
+                href="/contact"
+                className="group flex items-center gap-4 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-extrabold text-black transition hover:bg-[#17B1E7]"
               >
                 Discuss Your Requirements
                 <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -343,10 +343,10 @@ export default function Home() {
 
               <Link
                 href="#capabilities"
-                className="flex items-center gap-3 rounded-md border border-white/40 bg-black/50 px-7 py-4 text-sm font-bold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="flex items-center gap-3 rounded-xl border border-white/40 bg-black/50 px-7 py-4 text-sm font-bold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 Explore Services
-                <ArrowRight size={17} />
+                <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             </motion.div>
 
@@ -568,7 +568,7 @@ export default function Home() {
             <motion.div variants={reveal}>
               <Link
                 href="#contact"
-                className="mt-10 inline-flex items-center gap-3 rounded-md bg-black px-7 py-4 text-sm font-bold text-white transition hover:bg-[#17B1E7] hover:text-black"
+                className="mt-10 inline-flex items-center gap-3 rounded-xl bg-black px-7 py-4 text-sm font-bold text-white transition hover:bg-[#17B1E7] hover:text-black"
               >
                 Talk to Our Team
                 <ArrowUpRight size={18} />
@@ -605,7 +605,7 @@ export default function Home() {
 
               <Link
                 href="#contact"
-                className="mt-9 inline-flex items-center gap-3 rounded-md bg-[#FFD600] px-7 py-4 text-sm font-extrabold text-black transition hover:bg-[#17B1E7]"
+                className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-extrabold text-black transition hover:bg-[#17B1E7]"
               >
                 Talk to Our Team
                 <ArrowUpRight size={18} />

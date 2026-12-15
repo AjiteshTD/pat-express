@@ -195,7 +195,7 @@ export default function FreightForwardingPage() {
 
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+          className="group inline-flex items-center rounded-xl gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
         >
           Request a Quote
 
@@ -207,7 +207,7 @@ export default function FreightForwardingPage() {
 
         <a
           href="tel:1300492798"
-          className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+          className="inline-flex items-center rounded-xl gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
         >
           <Phone size={18} />
           1300 492 798
@@ -286,10 +286,10 @@ export default function FreightForwardingPage() {
             <img
               src="/images/services/Freight/soluction.webp"
               alt="Freight being loaded for transportation"
-              className="h-[390px] w-full object-cover sm:h-[500px]"
+              className="h-[390px] w-full object-cover sm:h-[500px] rounded-xl"
             />
 
-            <div className="absolute -bottom-6 -left-3 bg-[#FFD600] p-6 sm:-left-6 sm:p-8">
+            <div className="absolute -bottom-6 -left-3 bg-[#FFD600] p-6 sm:-left-6 sm:p-8 rounded-xl">
               <p className="text-3xl font-bold text-black sm:text-4xl">
                 PAT Express
               </p>
@@ -317,10 +317,10 @@ export default function FreightForwardingPage() {
             <img
               src="/images/services/Freight/fast.png"
               alt="Freight truck travelling at sunset"
-              className="h-[360px] w-full object-cover sm:h-[470px]"
+              className="h-[360px] w-full object-cover sm:h-[470px] rounded-xl"
             />
 
-            <div className="absolute bottom-0 left-0 bg-[#17B1E7] px-7 py-5 sm:px-9">
+            <div className="absolute top-100 left-0 bg-[#17B1E7] px-7 py-5 sm:px-9 ">
               <p className="text-2xl font-bold text-black">
                 Delivery that keeps
                 <br />
@@ -418,7 +418,7 @@ export default function FreightForwardingPage() {
             </p>
           </motion.div>
 
-          <div className="grid gap-7 md:grid-cols-3">
+          <div className="grid gap-7 md:grid-cols-3 ">
             {freightServices.map((service, index) => {
               const Icon = service.icon;
 
@@ -431,14 +431,14 @@ export default function FreightForwardingPage() {
                   transition={{ duration: 0.6, delay: index * 0.12 }}
                   className="group border border-black/10 bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl"
                 >
-                  <div className="relative h-[230px] overflow-hidden">
+                  <div className="relative h-[230px] overflow-hidden ">
                     <img
                       src={service.image}
                       alt={service.title}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent " />
 
                     <span className="absolute bottom-5 left-6 text-xs font-bold uppercase tracking-[0.2em] text-white">
                       {service.subtitle}
@@ -528,7 +528,7 @@ export default function FreightForwardingPage() {
 
               <Link
                 href="/about"
-                className="mt-9 inline-flex items-center gap-3 border-b border-[#17B1E7] pb-2 text-sm font-bold text-white transition hover:text-[#17B1E7]"
+                className="group mt-10 inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7] rounded-xl"
               >
                 More About PAT Express
                 <ArrowUpRight size={18} />
@@ -546,7 +546,7 @@ export default function FreightForwardingPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="border-b border-r border-white/10 p-7 sm:p-8"
+                    className="border-b border-r border-l border-t border-white/8 p-10 sm:p-08"
                   >
                     <div className="mb-7 flex h-12 w-12 items-center justify-center bg-[#17B1E7]/15 text-[#17B1E7]">
                       <Icon size={24} />
@@ -568,8 +568,8 @@ export default function FreightForwardingPage() {
       </section>
 
       {/* AUSTRALIA - VIETNAM TRADE LANE */}
-      <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-32 ">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20 ">
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -581,10 +581,10 @@ export default function FreightForwardingPage() {
             <img
               src="/images/services/Freight/International.jpg"
               alt="International shipping port and container freight"
-              className="h-[390px] w-full object-cover sm:h-[510px]"
+              className="h-[390px] w-full object-cover sm:h-[510px] rounded-xl "
             />
 
-            <div className="absolute bottom-6 left-6 flex items-center gap-3 bg-white px-5 py-4 shadow-lg">
+            <div className="absolute bottom-6 left-6 flex items-center gap-3 bg-white px-5 py-4 shadow-lg rounded-xl">
               <Globe2 size={24} className="text-[#17B1E7]" />
               <span className="text-sm font-bold">
                 International Freight
@@ -599,10 +599,10 @@ export default function FreightForwardingPage() {
             variants={fadeUp}
             transition={{ duration: 0.7 }}
           >
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#17B1E7]" />
+            <div className="mb-6 flex items-center gap-3 ">
+              <span className="h-[2px] w-10 bg-[#17B1E7] " />
 
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7] ">
                 International Shipping
               </span>
             </div>
@@ -651,7 +651,7 @@ export default function FreightForwardingPage() {
 
             <Link
               href="/contact"
-              className="group mt-10 inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+              className="group mt-10 inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7] rounded-xl"
             >
               Enquire About This Trade Lane
               <ArrowUpRight
