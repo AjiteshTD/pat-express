@@ -354,67 +354,94 @@ export default function ContainerUnpackingPage() {
       </section>
 
       {/* PROCESS SECTION */}
-      <section className="relative overflow-hidden bg-black py-24 text-white md:py-32">
-        <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl" />
+      
+<section className="relative overflow-hidden bg-black py-24 text-white md:py-32">
 
-        <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
-          <div className="mb-16 grid gap-8 lg:grid-cols-2 lg:items-end">
-            <div>
-              <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-                HOW IT WORKS
-              </p>
+  {/* Background Glow */}
+  <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl" />
 
-              <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
-                From Container Arrival
-                <span className="block text-[#17B1E7]">
-                  To Ready for Distribution.
-                </span>
-              </h2>
+  <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
+
+    {/* Section Heading */}
+    <div className="mb-16 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+
+      <div>
+        <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+          HOW IT WORKS
+        </p>
+
+        <h2 className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-[42px] xl:text-[44px]">
+          <span className="block whitespace-nowrap">
+            From Container Arrival
+          </span>
+
+          <span className="block whitespace-nowrap text-[#17B1E7]">
+            To Ready for Distribution.
+          </span>
+        </h2>
+      </div>
+
+      <p className="max-w-xl leading-8 text-white/65 lg:justify-self-end">
+        A structured approach to container unpacking helps your business
+        maintain better visibility and control over incoming goods.
+      </p>
+
+    </div>
+
+    {/* Process Cards */}
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+
+      {process.map((item, index) => {
+        const Icon = item.icon;
+
+        return (
+          <motion.div
+            key={item.number}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.12,
+            }}
+            className="relative rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition-all duration-300 hover:border-[#17B1E7] hover:bg-white/[0.08]"
+          >
+
+            {/* Number and Icon */}
+            <div className="mb-8 flex items-center justify-between">
+
+              <span className="text-5xl font-extrabold text-white/15">
+                {item.number}
+              </span>
+
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white transition-all duration-300 group-hover:bg-[#FFD600] group-hover:text-black">
+                <Icon size={25} />
+              </div>
+
             </div>
 
-            <p className="max-w-xl leading-8 text-white/65 lg:justify-self-end">
-              A structured approach to container unpacking helps your business
-              maintain better visibility and control over incoming goods.
+            {/* Card Title */}
+            <h3 className="text-xl font-extrabold">
+              {item.title}
+            </h3>
+
+            {/* Card Description */}
+            <p className="mt-4 text-sm leading-7 text-white/60">
+              {item.description}
             </p>
-          </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {process.map((item, index) => {
-              const Icon = item.icon;
+            {/* Bottom Accent */}
+            <div className="mt-8 h-1 w-12 rounded-full bg-[#FFD600] transition-all duration-500 hover:w-full" />
 
-              return (
-                <motion.div
-                  key={item.number}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className="relative rounded-2xl border border-white/15 bg-white/[0.04] p-7 transition hover:border-[#17B1E7] hover:bg-white/[0.08]"
-                >
-                  <div className="mb-8 flex items-center justify-between">
-                    <span className="text-5xl font-extrabold text-white/15">
-                      {item.number}
-                    </span>
+          </motion.div>
+        );
+      })}
 
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white">
-                      <Icon size={25} />
-                    </div>
-                  </div>
+    </div>
 
-                  <h3 className="text-xl font-extrabold">{item.title}</h3>
-
-                  <p className="mt-4 text-sm leading-7 text-white/60">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-8 h-1 w-12 rounded-full bg-[#FFD600]" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+  </div>
+</section>
 
       {/* STORAGE SECTION */}
       <section className="py-24 md:py-32">
