@@ -138,25 +138,25 @@ const steps = [
 const gallery = [
   {
     image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+      "/images/services/commercial/banner.jpg",
     title: "Modern Office Workspaces",
     category: "Office Interiors",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+      "/images/services/commercial/what.jpg",
     title: "Collaborative Workstations",
     category: "Workspace Setup",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85",
+      "/images/services/commercial/what3.jpg",
     title: "Professional Office Design",
     category: "Commercial Furniture",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1000&q=85",
+      "/images/services/commercial/what4.jpg",
     title: "Contemporary Meeting Spaces",
     category: "Office Installation",
   },
@@ -213,7 +213,7 @@ export default function CommercialFurniturePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85')",
+              "url('/images/services/commercial/banner.jpg')",
           }}
         />
 
@@ -300,7 +300,7 @@ export default function CommercialFurniturePage() {
 
             <div className="relative z-10 overflow-hidden rounded-2xl">
               <img
-                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
+                src="/images/services/commercial/what.jpg"
                 alt="Modern commercial office furniture and workstations"
                 className="h-[430px] w-full object-cover md:h-[530px]"
               />
@@ -323,7 +323,7 @@ export default function CommercialFurniturePage() {
           >
 
             <p className="mb-5 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-             <span className="h-[2px] w-10 bg-[#FFD600]" />
+             
               WHAT WE DO
             </p>
 
@@ -711,12 +711,12 @@ export default function CommercialFurniturePage() {
               {
                 city: "Sydney",
                 image:
-                  "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+                  "/images/services/commercial/banner.jpg",
               },
               {
                 city: "Brisbane",
                 image:
-                  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85",
+                  "/images/services/commercial/what3.jpg",
               },
             ].map((item) => (
 

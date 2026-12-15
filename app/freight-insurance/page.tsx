@@ -95,7 +95,7 @@ export default function FreightInsurancePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85')",
+              "url('/images/insurance/banner.avif')",
           }}
         />
 
@@ -243,7 +243,7 @@ export default function FreightInsurancePage() {
 
             <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[440px]">
               <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85"
+                src="/images/insurance/about.avif"
                 alt="Freight and warehouse logistics"
                 className="h-full w-full object-cover"
               />
