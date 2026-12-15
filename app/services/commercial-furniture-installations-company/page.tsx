@@ -469,72 +469,88 @@ export default function CommercialFurniturePage() {
 
 
       {/* WHY CHOOSE US */}
-      <section className="relative overflow-hidden bg-black py-24 text-white md:py-32">
+      
+<section className="relative overflow-hidden bg-black py-24 text-white md:py-32">
 
-        <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl" />
+  {/* Background Glow */}
+  <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
+  <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
 
-          <div className="mb-16 grid gap-8 lg:grid-cols-2 lg:items-end">
+    {/* Section Heading */}
+    <div className="mb-16 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
 
-            <div>
-              <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-                THE PAT EXPRESS ADVANTAGE
-              </p>
+      <div>
+        <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+          THE PAT EXPRESS ADVANTAGE
+        </p>
 
-              <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
-                Why Choose PAT Express
-                <span className="block text-[#17B1E7]">
-                  for Furniture Installation?
-                </span>
-              </h2>
+        <h2 className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-[42px] xl:text-[44px]">
+          <span className="block whitespace-nowrap">
+            Why Choose PAT Express
+          </span>
+
+          <span className="block whitespace-nowrap text-[#17B1E7]">
+            for Furniture Installation?
+          </span>
+        </h2>
+      </div>
+
+      <p className="max-w-xl leading-8 text-white/65 lg:justify-self-end">
+        We understand that a well-organised workspace matters.
+        Our team focuses on reliable coordination, careful
+        furniture handling and efficient installation.
+      </p>
+
+    </div>
+
+    {/* Benefits Cards */}
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      {benefits.map((item, index) => {
+        const Icon = item.icon;
+
+        return (
+          <motion.div
+            key={item.title}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.08,
+            }}
+            className="group rounded-2xl border border-white/15 bg-white/[0.04] p-8 transition-all duration-300 hover:border-[#17B1E7] hover:bg-white/[0.08]"
+          >
+
+            {/* Icon */}
+            <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white transition-all duration-300 group-hover:bg-[#FFD600] group-hover:text-black">
+              <Icon size={27} />
             </div>
 
-            <p className="max-w-xl leading-8 text-white/65 lg:justify-self-end">
-              We understand that a well-organised workspace matters.
-              Our team focuses on reliable coordination, careful
-              furniture handling and efficient installation.
+            {/* Title */}
+            <h3 className="text-xl font-extrabold">
+              {item.title}
+            </h3>
+
+            {/* Description */}
+            <p className="mt-4 text-sm leading-7 text-white/60">
+              {item.description}
             </p>
 
-          </div>
+            {/* Bottom Accent */}
+            <div className="mt-7 h-1 w-10 rounded-full bg-[#FFD600] transition-all duration-500 group-hover:w-full" />
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          </motion.div>
+        );
+      })}
 
-            {benefits.map((item, index) => {
-              const Icon = item.icon;
+    </div>
 
-              return (
-                <motion.div
-                  key={item.title}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group rounded-2xl border border-white/15 bg-white/[0.04] p-8 transition hover:border-[#17B1E7] hover:bg-white/[0.08]"
-                >
+  </div>
+</section>
 
-                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white transition group-hover:bg-[#FFD600] group-hover:text-black">
-                    <Icon size={27} />
-                  </div>
-
-                  <h3 className="text-xl font-extrabold">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-white/60">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-7 h-1 w-10 rounded-full bg-[#FFD600] transition-all group-hover:w-full" />
-
-                </motion.div>
-              );
-            })}
-
-          </div>
-        </div>
-      </section>
 
 
       {/* INSTALLATION PROCESS */}
