@@ -250,7 +250,7 @@ export default function FreightInsurancePage() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 to-transparent" />
 
-              <div className="absolute bottom-7 left-7">
+              <div className="absolute bottom-20 left-7">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600]">
                   PAT Express
                 </p>
