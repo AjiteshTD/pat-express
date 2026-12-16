@@ -210,7 +210,7 @@ export default function ServicesPage() {
 
         </div>
 
-        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#17B1E7] via-[#FFD600] to-transparent" />
+        <div className="absolute bottom-0 left-0 h-2 w-40  bg-[#FFD600]" />
       </section>
 
 
