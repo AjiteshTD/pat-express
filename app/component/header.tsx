@@ -91,7 +91,7 @@ export default function Header() {
             {/* SERVICES DROPDOWN */}
             <div className="group relative">
               <Link
-                href="#"
+                href="/services"
                 className="flex items-center gap-1.5 font-medium transition hover:text-white/70"
               >
                 Services
