@@ -30,7 +30,7 @@ const freightServices = [
     title: "Sea Freight",
     subtitle: "Global cargo movement",
     description:
-      "We provide international ocean freight forwarding for a range of industries. Whether you require Full Container Load (FCL) or Less than Container Load (LCL), we can coordinate your cargo movement.",
+      "We provide international ocean freight solutions, coordinating FCL and LCL shipments across a wide range of industries.",
     image:
       "/images/services/Freight/sea.webp",
     icon: Ship,

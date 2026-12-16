@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,7 +5,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import Testimonial from "./component/testimonial";
 import Client from "./component/client";
-import Faq from "./component/faq"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,7 +19,6 @@ import {
   Clock3,
   CheckCircle2,
   Plus,
-  MoveRight,
   Container,
 } from "lucide-react";
 
@@ -272,11 +269,9 @@ export default function Home() {
 
   return (
     <main id="top" className="overflow-hidden bg-white text-black">
-
       {/* HERO SLIDER */}
 
       <section className="relative min-h-[700px] overflow-hidden bg-black lg:min-h-[790px]">
-
         <AnimatePresence initial={false}>
           <motion.div
             key={slide.image}
@@ -302,7 +297,6 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-16 top-36 hidden h-[470px] w-[470px] rounded-full border border-[#17B1E7]/40 lg:block" />
 
         <div className="relative mx-auto grid min-h-[700px] max-w-7xl items-center px-5 py-20 sm:px-6 lg:min-h-[790px] lg:grid-cols-[1fr_0.75fr]">
-
           <motion.div
             variants={stagger}
             initial="hidden"
@@ -320,9 +314,7 @@ export default function Home() {
               className="mt-8 text-5xl font-black leading-[1.06] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-[82px]"
             >
               {slide.title}
-              <span className="block text-[#17B1E7]">
-                {slide.highlight}
-              </span>
+              <span className="block text-[#17B1E7]">{slide.highlight}</span>
             </motion.h1>
 
             <motion.p
@@ -332,13 +324,19 @@ export default function Home() {
               {slide.description}
             </motion.p>
 
-            <motion.div variants={reveal} className="mt-10 flex flex-wrap gap-4">
+            <motion.div
+              variants={reveal}
+              className="mt-10 flex flex-wrap gap-4"
+            >
               <Link
                 href="/contact"
                 className="group flex items-center gap-4 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-extrabold text-black transition hover:bg-[#17B1E7]"
               >
                 Discuss Your Requirements
-                <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
 
               <Link
@@ -346,11 +344,17 @@ export default function Home() {
                 className="flex items-center gap-3 rounded-xl border border-white/40 bg-black/50 px-7 py-4 text-sm font-bold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 Explore Services
-                <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
             </motion.div>
 
-            <motion.div variants={reveal} className="mt-14 flex items-center gap-6">
+            <motion.div
+              variants={reveal}
+              className="mt-14 flex items-center gap-6"
+            >
               <div className="flex -space-x-2">
                 {[1, 2, 3].map((item) => (
                   <div
@@ -402,8 +406,6 @@ export default function Home() {
                     Logistics in motion.
                   </p>
                 </div>
-
-                
               </div>
             </motion.div>
 
@@ -469,7 +471,10 @@ export default function Home() {
                 "CONTAINER UNPACK",
                 "COMMERCIAL FURNITURE INSTALLATION",
               ].map((item) => (
-                <div key={`${group}-${item}`} className="flex items-center gap-8 px-8">
+                <div
+                  key={`${group}-${item}`}
+                  className="flex items-center gap-8 px-8"
+                >
                   <span className="whitespace-nowrap text-sm font-black tracking-[0.14em]">
                     {item}
                   </span>
@@ -483,9 +488,11 @@ export default function Home() {
 
       {/* ABOUT SECTION */}
 
-      <section id="about" className="overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32">
+      <section
+        id="about"
+        className="overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
+      >
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -540,17 +547,23 @@ export default function Home() {
               ABOUT PAT EXPRESS
             </motion.span>
 
-            <motion.h2 variants={reveal} className="mt-4 text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl">
+            <motion.h2
+              variants={reveal}
+              className="mt-4 text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl"
+            >
               More Than Moving
               <span className="block text-[#17B1E7]">Freight.</span>
               We Move Business.
             </motion.h2>
 
-            <motion.p variants={reveal} className="mt-7 text-base leading-8 text-black/60">
+            <motion.p
+              variants={reveal}
+              className="mt-7 text-base leading-8 text-black/60"
+            >
               PAT Express provides reliable 3PL logistics services for
               businesses in Brisbane and Sydney. From warehouse storage and
-              inventory management to container unpacking and distribution,
-              our team helps keep your supply chain moving.
+              inventory management to container unpacking and distribution, our
+              team helps keep your supply chain moving.
             </motion.p>
 
             <motion.div variants={reveal} className="mt-8 space-y-4">
@@ -561,7 +574,9 @@ export default function Home() {
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <CheckCircle2 size={20} className="shrink-0 text-[#17B1E7]" />
-                  <span className="text-sm font-bold text-black/75">{item}</span>
+                  <span className="text-sm font-bold text-black/75">
+                    {item}
+                  </span>
                 </div>
               ))}
             </motion.div>
@@ -581,14 +596,21 @@ export default function Home() {
 
       {/* WHY CHOOSE PAT */}
 
-      <section id="why-pat" className="relative overflow-hidden bg-black px-5 py-24 text-white sm:px-6 lg:py-32">
+      <section
+        id="why-pat"
+        className="relative overflow-hidden bg-black px-5 py-24 text-white sm:px-6 lg:py-32"
+      >
         <div className="pointer-events-none absolute -right-48 -top-48 h-[600px] w-[600px] rounded-full border-[80px] border-[#17B1E7]/10" />
         <div className="pointer-events-none absolute -bottom-60 -left-40 h-[500px] w-[500px] rounded-full border-[70px] border-[#FFD600]/10" />
 
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-
-            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <motion.div
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
               <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
                 WHY CHOOSE PAT EXPRESS
               </span>
@@ -631,7 +653,9 @@ export default function Home() {
                     </div>
 
                     <h3 className="mt-7 text-xl font-black">{feature.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-white/55">{feature.description}</p>
+                    <p className="mt-3 text-sm leading-7 text-white/55">
+                      {feature.description}
+                    </p>
                   </motion.div>
                 );
               })}
@@ -642,154 +666,141 @@ export default function Home() {
 
       {/* SERVICE IMAGE SHOWCASE */}
 
-      
-<section
-  id="capabilities"
-  className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
->
-  <div className="mx-auto max-w-7xl">
-
-    {/* Section Heading */}
-    <motion.div
-      variants={reveal}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      className="mb-16 grid gap-8 md:grid-cols-2 md:items-end"
-    >
-      <div>
-        <span className="mb-5 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-          <span className="h-[2px] w-8 bg-[#17B1E7]" />
-          What We Do
-        </span>
-
-        <h2 className="text-4xl font-black leading-[1.08] tracking-tight text-black sm:text-5xl lg:text-6xl">
-          Our Logistics
-          <span className="mt-2 block text-[#17B1E7]">
-            Capabilities.
-          </span>
-        </h2>
-      </div>
-
-      <div className="flex flex-col justify-end md:items-end">
-        <p className="max-w-md text-sm leading-8 text-gray-500 md:text-base">
-          Explore the services available through PAT Express and discover
-          how our tailored logistics solutions can support your business
-          operations.
-        </p>
-      </div>
-    </motion.div>
-
-    {/* Services Grid */}
-    <div className="grid grid-cols-12 gap-5">
-
-      {services.map((service, index) => {
-        const Icon = service.icon;
-
-        const cardLayout =
-          index < 3
-            ? "col-span-12 md:col-span-6 lg:col-span-4"
-            : index === 3
-              ? "col-span-12 md:col-span-5 lg:col-span-5"
-              : "col-span-12 md:col-span-7 lg:col-span-7";
-
-        return (
+      <section
+        id="capabilities"
+        className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* Section Heading */}
           <motion.div
-            key={service.number}
-            initial={{ opacity: 0, y: 45 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{
-              duration: 0.7,
-              delay: (index % 3) * 0.12,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={`group ${cardLayout}`}
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mb-16 grid gap-8 md:grid-cols-2 md:items-end"
           >
-            <Link
-              href={service.href}
-              className="relative block h-[390px] overflow-hidden rounded-[22px] bg-[#080D12] sm:h-[430px] lg:h-[430px]"
-            >
+            <div>
+              <span className="mb-5 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+                What We Do
+              </span>
 
-              {/* Background Image */}
-              <div className="absolute inset-0 overflow-hidden">
-                <HomeImage
-                  src={service.image}
-                  alt={service.title}
-                  className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
-                />
-              </div>
+              <h2 className="text-4xl font-black leading-[1.08] tracking-tight text-black sm:text-5xl lg:text-6xl">
+                Our Logistics
+                <span className="mt-2 block text-[#17B1E7]">Capabilities.</span>
+              </h2>
+            </div>
 
-              {/* Image Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5 opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
-
-              {/* Hover Blue Overlay */}
-              <div className="absolute inset-0 bg-[#17B1E7]/0 transition-colors duration-500 group-hover:bg-[#17B1E7]/10" />
-
-              {/* Top Content */}
-              <div className="absolute left-6 right-6 top-6 flex items-center justify-between sm:left-7 sm:right-7 sm:top-7">
-
-                {/* Icon */}
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#17B1E7] text-black shadow-lg shadow-[#17B1E7]/20 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-[-5deg] group-hover:bg-[#FFD600]">
-                  <Icon size={25} strokeWidth={2} />
-                </div>
-
-                {/* Number */}
-                <span className="text-sm font-black tracking-widest text-white/80">
-                  {service.number}
-                </span>
-              </div>
-
-              {/* Bottom Content */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-
-                <div className="mb-3 h-[3px] w-10 rounded-full bg-[#FFD600] transition-all duration-500 group-hover:w-20" />
-
-                <h3 className="max-w-lg text-2xl font-black leading-tight text-white sm:text-[28px]">
-                  {service.title}
-                </h3>
-
-                <p className="mt-3 max-w-md text-sm leading-7 text-white/75">
-                  {service.description}
-                </p>
-
-                {/* Explore Link */}
-                <div className="mt-6 flex items-center justify-between border-t border-white/20 pt-5">
-
-                  <span className="inline-flex items-center gap-3 text-sm font-extrabold text-[#FFD600]">
-                    Explore Service
-
-                    <ArrowRight
-                      size={19}
-                      className="transition-transform duration-300 group-hover:translate-x-2"
-                    />
-                  </span>
-
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:border-[#FFD600] group-hover:bg-[#FFD600] group-hover:text-black">
-                    <ArrowUpRight size={17} />
-                  </span>
-
-                </div>
-              </div>
-
-              {/* Bottom Hover Accent */}
-              <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#17B1E7] transition-all duration-700 group-hover:w-full" />
-
-            </Link>
+            <div className="flex flex-col justify-end md:items-end">
+              <p className="max-w-md text-sm leading-8 text-gray-500 md:text-base">
+                Explore the services available through PAT Express and discover
+                how our tailored logistics solutions can support your business
+                operations.
+              </p>
+            </div>
           </motion.div>
-        );
-      })}
 
-    </div>
-  </div>
-</section>
+          {/* Services Grid */}
+          <div className="grid grid-cols-12 gap-5">
+            {services.map((service, index) => {
+              const Icon = service.icon;
 
+              const cardLayout =
+                index < 3
+                  ? "col-span-12 md:col-span-6 lg:col-span-4"
+                  : index === 3
+                    ? "col-span-12 md:col-span-5 lg:col-span-5"
+                    : "col-span-12 md:col-span-7 lg:col-span-7";
+
+              return (
+                <motion.div
+                  key={service.number}
+                  initial={{ opacity: 0, y: 45 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: (index % 3) * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`group ${cardLayout}`}
+                >
+                  <Link
+                    href={service.href}
+                    className="relative block h-[390px] overflow-hidden rounded-[22px] bg-[#080D12] sm:h-[430px] lg:h-[430px]"
+                  >
+                    {/* Background Image */}
+                    <div className="absolute inset-0 overflow-hidden">
+                      <HomeImage
+                        src={service.image}
+                        alt={service.title}
+                        className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
+                      />
+                    </div>
+
+                    {/* Image Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5 opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
+
+                    {/* Hover Blue Overlay */}
+                    <div className="absolute inset-0 bg-[#17B1E7]/0 transition-colors duration-500 group-hover:bg-[#17B1E7]/10" />
+
+                    {/* Top Content */}
+                    <div className="absolute left-6 right-6 top-6 flex items-center justify-between sm:left-7 sm:right-7 sm:top-7">
+                      {/* Icon */}
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#17B1E7] text-black shadow-lg shadow-[#17B1E7]/20 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-[-5deg] group-hover:bg-[#FFD600]">
+                        <Icon size={25} strokeWidth={2} />
+                      </div>
+
+                      {/* Number */}
+                      <span className="text-sm font-black tracking-widest text-white/80">
+                        {service.number}
+                      </span>
+                    </div>
+
+                    {/* Bottom Content */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                      <div className="mb-3 h-[3px] w-10 rounded-full bg-[#FFD600] transition-all duration-500 group-hover:w-20" />
+
+                      <h3 className="max-w-lg text-2xl font-black leading-tight text-white sm:text-[28px]">
+                        {service.title}
+                      </h3>
+
+                      <p className="mt-3 max-w-md text-sm leading-7 text-white/75">
+                        {service.description}
+                      </p>
+
+                      {/* Explore Link */}
+                      <div className="mt-6 flex items-center justify-between border-t border-white/20 pt-5">
+                        <span className="inline-flex items-center gap-3 text-sm font-extrabold text-[#FFD600]">
+                          Explore Service
+                          <ArrowRight
+                            size={19}
+                            className="transition-transform duration-300 group-hover:translate-x-2"
+                          />
+                        </span>
+
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:border-[#FFD600] group-hover:bg-[#FFD600] group-hover:text-black">
+                          <ArrowUpRight size={17} />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Bottom Hover Accent */}
+                    <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#17B1E7] transition-all duration-700 group-hover:w-full" />
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* WORKING PROCESS */}
 
-      <section id="working-process" className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32">
+      <section
+        id="working-process"
+        className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
+      >
         <div className="mx-auto max-w-7xl">
-
           <motion.div
             variants={reveal}
             initial="hidden"
@@ -857,9 +868,11 @@ export default function Home() {
 
       {/* CTA SECTION */}
 
-      <section id="work-together" className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28">
+      <section
+        id="work-together"
+        className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28"
+      >
         <div className="mx-auto max-w-7xl">
-
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -910,7 +923,9 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <p className="text-sm font-bold">Freight. Logistics. Delivery.</p>
+                  <p className="text-sm font-bold">
+                    Freight. Logistics. Delivery.
+                  </p>
                   <p className="mt-1 text-xs text-white/70">
                     Practical solutions for your operation
                   </p>
@@ -937,7 +952,6 @@ export default function Home() {
                 className="group mt-7 inline-flex w-full items-center justify-between rounded-xl bg-[#FFD600] px-6 py-4 text-sm font-black transition-colors duration-300 hover:bg-black hover:text-white"
               >
                 Talk to Our Team
-
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#FFD600] group-hover:text-black">
                   <ArrowUpRight size={19} />
                 </span>
@@ -962,7 +976,6 @@ export default function Home() {
 
       <section className="bg-white px-5 py-24 sm:px-6 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-
           <motion.div
             variants={reveal}
             initial="hidden"
@@ -975,7 +988,9 @@ export default function Home() {
 
             <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
               Have Questions?
-              <span className="block text-[#17B1E7]">We&apos;ve Got Answers.</span>
+              <span className="block text-[#17B1E7]">
+                We&apos;ve Got Answers.
+              </span>
             </h2>
 
             <p className="mt-6 max-w-md text-sm leading-8 text-black/60">
@@ -1042,7 +1057,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
     </main>
   );
 }

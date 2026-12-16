@@ -82,7 +82,7 @@ export default function TestimonialSlider() {
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 md:text-base">
             Strong relationships are built on trust, consistency and
-            delivering on promises. Here's what our clients have to say
+            delivering on promises. Here&apos;s what our clients have to say
             about working with PAT Express.
           </p>
         </div>

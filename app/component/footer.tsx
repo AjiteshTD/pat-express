@@ -1,27 +1,32 @@
 
 import Link from "next/link";
-import { ArrowUpRight, Truck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const services = [
   {
     number: "01",
     title: "Freight Forwarding",
+    href: "/services/freight-forwarding-company",
   },
   {
     number: "02",
     title: "Third-Party Logistics (3PL)",
+    href: "/services/third-party-logistics-company",
   },
   {
     number: "03",
     title: "Project Logistics",
+    href: "/services/project-logistics-management-company",
   },
   {
     number: "04",
     title: "Container Unpack",
+    href: "/services/container-unpacking-company",
   },
   {
     number: "05",
     title: "Commercial Furniture Installation",
+    href: "/services/commercial-furniture-installations-company",
   },
 ];
 
@@ -54,7 +59,7 @@ export default function Footer() {
 
           <Link
             href="https://patexpress.com.au/contact-us/"
-            className="group inline-flex shrink-0 rounded-xl items-center gap-4 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+            className="group inline-flex shrink-0 items-center gap-4 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
           >
             Contact PAT Express
             <ArrowUpRight
@@ -68,11 +73,15 @@ export default function Footer() {
       {/* FOOTER */}
       <footer className="bg-black px-5 pb-8 pt-16 text-white sm:px-6">
         <div className="mx-auto grid max-w-7xl gap-12 sm:grid-cols-2 lg:grid-cols-4">
+
           {/* BRAND */}
           <div>
-            <Link href="#top" className="flex items-center gap-3">
-              <img src="images/logo.png" alt="PAT Express Logo" className="h-auto w-auto" />
-
+            <Link href="/" className="flex items-center gap-3">
+              <img
+                src="/images/logo.png"
+                alt="PAT Express Logo"
+                className="h-auto w-auto"
+              />
             </Link>
 
             <p className="mt-6 max-w-xs text-sm leading-7 text-white/50">
@@ -89,11 +98,11 @@ export default function Footer() {
 
             <div className="mt-6 flex flex-col gap-4">
               {[
-                ["Home", "#top"],
-                ["About Us", "#about"],
-                ["Our Services", "#services"],
-                ["Why PAT", "#why-pat"],
-                ["Contact", "#contact"],
+                ["Home", "/"],
+                ["About Us", "/about"],
+                ["Our Services", "/services"],
+                ["Freight Insurance", "/freight-insurance"],
+                ["Career", "/career"],
               ].map(([label, href]) => (
                 <Link
                   key={label}
@@ -116,7 +125,7 @@ export default function Footer() {
               {services.map((service) => (
                 <Link
                   key={service.number}
-                  href="#capabilities"
+                  href={service.href}
                   className="text-sm text-white/55 transition hover:translate-x-1 hover:text-[#17B1E7]"
                 >
                   {service.title}
@@ -138,7 +147,7 @@ export default function Footer() {
 
             <Link
               href="https://patexpress.com.au/contact-us/"
-              className="mt-6 inline-flex items-center gap-3 text-sm font-bold text-[#17B1E7] hover:text-[#FFD600]"
+              className="mt-6 inline-flex items-center gap-3 text-sm font-bold text-[#17B1E7] transition hover:text-[#FFD600]"
             >
               Contact Us <ArrowUpRight size={17} />
             </Link>
