@@ -642,86 +642,148 @@ export default function Home() {
 
       {/* SERVICE IMAGE SHOWCASE */}
 
-      <section id="capabilities" className="px-5 py-24 sm:px-6 lg:py-32">
-        <div className="mx-auto max-w-7xl">
+      
+<section
+  id="capabilities"
+  className="relative overflow-hidden bg-white px-5 py-24 sm:px-6 lg:py-32"
+>
+  <div className="mx-auto max-w-7xl">
 
+    {/* Section Heading */}
+    <motion.div
+      variants={reveal}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="mb-16 grid gap-8 md:grid-cols-2 md:items-end"
+    >
+      <div>
+        <span className="mb-5 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+          <span className="h-[2px] w-8 bg-[#17B1E7]" />
+          What We Do
+        </span>
+
+        <h2 className="text-4xl font-black leading-[1.08] tracking-tight text-black sm:text-5xl lg:text-6xl">
+          Our Logistics
+          <span className="mt-2 block text-[#17B1E7]">
+            Capabilities.
+          </span>
+        </h2>
+      </div>
+
+      <div className="flex flex-col justify-end md:items-end">
+        <p className="max-w-md text-sm leading-8 text-gray-500 md:text-base">
+          Explore the services available through PAT Express and discover
+          how our tailored logistics solutions can support your business
+          operations.
+        </p>
+      </div>
+    </motion.div>
+
+    {/* Services Grid */}
+    <div className="grid grid-cols-12 gap-5">
+
+      {services.map((service, index) => {
+        const Icon = service.icon;
+
+        const cardLayout =
+          index < 3
+            ? "col-span-12 md:col-span-6 lg:col-span-4"
+            : index === 3
+              ? "col-span-12 md:col-span-5 lg:col-span-5"
+              : "col-span-12 md:col-span-7 lg:col-span-7";
+
+        return (
           <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+            key={service.number}
+            initial={{ opacity: 0, y: 45 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: 0.7,
+              delay: (index % 3) * 0.12,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={`group ${cardLayout}`}
           >
-            <div>
-              <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-                WHAT WE DO
-              </span>
-              <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl">
-                Our Logistics
-                <span className="block text-[#17B1E7]">Capabilities.</span>
-              </h2>
-            </div>
+            <Link
+              href={service.href}
+              className="relative block h-[390px] overflow-hidden rounded-[22px] bg-[#080D12] sm:h-[430px] lg:h-[430px]"
+            >
 
-            <p className="max-w-md text-sm leading-7 text-black/60">
-              Explore the services available through PAT Express and discover
-              how they can support your business operations.
-            </p>
-          </motion.div>
+              {/* Background Image */}
+              <div className="absolute inset-0 overflow-hidden">
+                <HomeImage
+                  src={service.image}
+                  alt={service.title}
+                  className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
+                />
+              </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
-              const Icon = service.icon;
+              {/* Image Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5 opacity-95 transition-opacity duration-500 group-hover:opacity-100" />
 
-              return (
-                <motion.div
-                  key={service.number}
-                  initial={{ opacity: 0, y: 45 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.65, delay: index * 0.08 }}
-                  className={`group relative min-h-[390px] overflow-hidden rounded-2xl bg-black ${
-                    index === 1 ? "lg:mt-10" : ""
-                  } ${index === 4 ? "lg:mt-10" : ""}`}
-                >
-                  <div className="absolute inset-0">
-                    <HomeImage
-                      src={service.image}
-                      alt={service.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+              {/* Hover Blue Overlay */}
+              <div className="absolute inset-0 bg-[#17B1E7]/0 transition-colors duration-500 group-hover:bg-[#17B1E7]/10" />
+
+              {/* Top Content */}
+              <div className="absolute left-6 right-6 top-6 flex items-center justify-between sm:left-7 sm:right-7 sm:top-7">
+
+                {/* Icon */}
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#17B1E7] text-black shadow-lg shadow-[#17B1E7]/20 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-[-5deg] group-hover:bg-[#FFD600]">
+                  <Icon size={25} strokeWidth={2} />
+                </div>
+
+                {/* Number */}
+                <span className="text-sm font-black tracking-widest text-white/80">
+                  {service.number}
+                </span>
+              </div>
+
+              {/* Bottom Content */}
+              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+
+                <div className="mb-3 h-[3px] w-10 rounded-full bg-[#FFD600] transition-all duration-500 group-hover:w-20" />
+
+                <h3 className="max-w-lg text-2xl font-black leading-tight text-white sm:text-[28px]">
+                  {service.title}
+                </h3>
+
+                <p className="mt-3 max-w-md text-sm leading-7 text-white/75">
+                  {service.description}
+                </p>
+
+                {/* Explore Link */}
+                <div className="mt-6 flex items-center justify-between border-t border-white/20 pt-5">
+
+                  <span className="inline-flex items-center gap-3 text-sm font-extrabold text-[#FFD600]">
+                    Explore Service
+
+                    <ArrowRight
+                      size={19}
+                      className="transition-transform duration-300 group-hover:translate-x-2"
                     />
-                  </div>
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent transition group-hover:from-black/90" />
-
-                  <div className="absolute left-6 top-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7] text-black">
-                    <Icon size={23} />
-                  </div>
-
-                  <span className="absolute right-6 top-6 text-sm font-black text-white/75">
-                    {service.number}
                   </span>
 
-                  <div className="absolute bottom-0 left-0 right-0 p-7">
-                    <h3 className="text-2xl font-black text-white">{service.title}</h3>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:border-[#FFD600] group-hover:bg-[#FFD600] group-hover:text-black">
+                    <ArrowUpRight size={17} />
+                  </span>
 
-                    <p className="mt-3 max-w-sm text-sm leading-7 text-white/70">
-                      {service.description}
-                    </p>
+                </div>
+              </div>
 
-                    <Link
-                      href={service.href}
-                      className="mt-6 inline-flex items-center gap-3 text-sm font-extrabold text-[#FFD600]"
-                    >
-                      Explore Service
-                      <ArrowRight size={18} className="transition-transform group-hover:translate-x-2" />
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              {/* Bottom Hover Accent */}
+              <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#17B1E7] transition-all duration-700 group-hover:w-full" />
+
+            </Link>
+          </motion.div>
+        );
+      })}
+
+    </div>
+  </div>
+</section>
+
 
       {/* WORKING PROCESS */}
 

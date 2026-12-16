@@ -72,7 +72,6 @@ export default function TestimonialSlider() {
         {/* Heading */}
         <div className="mb-14 text-center">
           <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#17B1E7]">
-            <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
             Client Testimonials
           </span>
 
