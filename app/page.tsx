@@ -21,9 +21,9 @@ export default function Home() {
 
         {/* BACKGROUND IMAGE */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-contai bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('/images/pat-express-air-freight.webp')",
+            backgroundImage: "url('/images/about/aboutbanner.webp')",
           }}
         />
 
