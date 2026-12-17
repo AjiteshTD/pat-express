@@ -23,7 +23,7 @@ export default function Home() {
         <div
           className="absolute inset-0 bg-contai bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('/images/about/aboutbanner.webp')",
+            backgroundImage: "url('/images/herobanner.jpeg')",
           }}
         />
 
