@@ -166,7 +166,7 @@ export default function Home() {
 
             {/* CONTAINER - DROP ANIMATION */}
             <motion.div
-              className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:-mt-40 lg:w-[120%]"
+              className="relative z-10 w-[118%] max-w-[880px] sm:w-[110%] lg:w-[120%]"
               initial={{ y: -900, opacity: 0, rotate: -5 }}
               animate={{ y: 0, opacity: 1, rotate: 0 }}
               transition={{
