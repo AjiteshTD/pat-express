@@ -58,7 +58,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#FFD600] hover:text-black"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FDD003] px-7 py-4 text-sm font-bold text-black transition-all duration-300 hover:bg-[#20B0E7] hover:text-black"
               >
                 Get a Quote
                 <ArrowUpRight
@@ -166,8 +166,7 @@ export default function Home() {
 
             {/* CONTAINER - DROP ANIMATION */}
             <motion.div
-              className="relative z-10 w-[118%] max-w-[880px] sm:w-[110%] lg:w-[120%]"
-              initial={{ y: -900, opacity: 0, rotate: -5 }}
+className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:-mt-39 lg:w-[120%]"              initial={{ y: -900, opacity: 0, rotate: -5 }}
               animate={{ y: 0, opacity: 1, rotate: 0 }}
               transition={{
                 y: {
