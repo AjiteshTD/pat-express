@@ -1,47 +1,34 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Globe2,
-  Package,
-  Ship,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe2, Package, Ship } from "lucide-react";
 
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-[#101820]">
       {/* HERO SECTION */}
       <section className="relative min-h-[580px] overflow-hidden lg:min-h-[620px]">
-
-        {/* OPTIMIZED BACKGROUND IMAGE */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/herobanner.jpeg"
-            alt=""
-            fill
-            priority
-            quality={65}
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </div>
+        {/* BACKGROUND IMAGE */}
+        <div
+          className="absolute inset-0 bg-contai bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/images/herobanner.jpeg')",
+          }}
+        />
 
         {/* DARK OVERLAY */}
         <div className="absolute inset-0 bg-black/70" />
 
         {/* HERO CONTENT */}
         <div className="relative mx-auto grid min-h-[580px] max-w-[1440px] items-center px-6 py-12 lg:min-h-[620px] lg:grid-cols-[0.85fr_1.15fr] lg:px-12 lg:py-12">
-
           {/* LEFT CONTENT */}
           <motion.div
             className="relative z-20 max-w-[560px] text-white"
-            initial={{ opacity: 0, x: -25 }}
+            initial={{ opacity: 0, x: -35 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
@@ -71,7 +58,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition-colors duration-300 hover:bg-[#17B1E7] hover:text-black"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#FFD600] hover:text-black"
               >
                 Get a Quote
                 <ArrowUpRight
@@ -82,7 +69,7 @@ export default function Home() {
 
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-3 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition-colors duration-300 hover:border-[#FFD600] hover:text-[#FFD600]"
+                className="group inline-flex items-center gap-3 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:border-[#FFD600] hover:text-[#FFD600]"
               >
                 Explore Services
                 <ArrowUpRight
@@ -94,16 +81,12 @@ export default function Home() {
 
             {/* TRUST POINTS */}
             <div className="mt-12 flex flex-wrap gap-8 border-t border-white/20 pt-7">
-
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#17B1E7]/15 text-[#17B1E7]">
                   <Globe2 size={21} />
                 </div>
-
                 <div>
-                  <p className="text-sm font-bold text-white">
-                    Global Reach
-                  </p>
+                  <p className="text-sm font-bold text-white">Global Reach</p>
                   <p className="mt-1 text-xs text-white/55">
                     Connected worldwide
                   </p>
@@ -114,78 +97,64 @@ export default function Home() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFD600]/15 text-[#FFD600]">
                   <Package size={21} />
                 </div>
-
                 <div>
-                  <p className="text-sm font-bold text-white">
-                    End-to-End
-                  </p>
+                  <p className="text-sm font-bold text-white">End-to-End</p>
                   <p className="mt-1 text-xs text-white/55">
                     Complete logistics
                   </p>
                 </div>
               </div>
-
             </div>
           </motion.div>
 
           {/* RIGHT SIDE - ANIMATED CONTAINER */}
           <div className="relative mt-10 flex min-h-[340px] items-center justify-center sm:min-h-[430px] lg:mt-0 lg:min-h-[540px]">
-
             {/* DECORATIVE YELLOW RING */}
             <motion.div
-              className="absolute right-[8%] top-[12%] hidden h-[280px] w-[280px] rounded-full border border-[#FFD600]/30 sm:block sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
+              className="absolute right-[8%] top-[12%] h-[280px] w-[280px] rounded-full border border-[#FFD600]/30 sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
               animate={{ rotate: 360 }}
               transition={{
-                duration: 60,
+                duration: 35,
                 repeat: Infinity,
                 ease: "linear",
               }}
             />
 
             {/* DECORATIVE DOTS */}
-            <div className="absolute right-[12%] top-[18%] h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_12px_#FFD600]" />
-
-            <div className="absolute bottom-[15%] left-[12%] h-2 w-2 rounded-full bg-[#17B1E7] shadow-[0_0_12px_#17B1E7]" />
+            <div className="absolute right-[12%] top-[18%] h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_20px_#FFD600]" />
+            <div className="absolute bottom-[15%] left-[12%] h-2 w-2 rounded-full bg-[#17B1E7] shadow-[0_0_20px_#17B1E7]" />
 
             {/* GLOBAL NETWORK CARD */}
             <motion.div
-              className="absolute left-[2%] top-[10%] z-20 hidden rounded-xl border border-white/20 bg-white/10 p-4 text-white shadow-lg backdrop-blur-xl sm:block"
-              initial={{ opacity: 0, x: -20 }}
+              className="absolute left-[2%] top-[10%] z-20 hidden rounded-xl border border-white/20 bg-white/10 p-4 text-white shadow-xl backdrop-blur-xl sm:block"
+              initial={{ opacity: 0, x: -25 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
+              transition={{ delay: 1.8, duration: 0.7 }}
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#17B1E7]">
                   <Globe2 size={21} />
                 </div>
-
                 <div>
-                  <p className="text-sm font-bold">
-                    Global Network
-                  </p>
-                  <p className="text-xs text-white/60">
-                    Connecting businesses
-                  </p>
+                  <p className="text-sm font-bold">Global Network</p>
+                  <p className="text-xs text-white/60">Connecting businesses</p>
                 </div>
               </div>
             </motion.div>
 
             {/* CARGO SECURED CARD */}
             <motion.div
-              className="absolute bottom-[8%] right-[2%] z-20 hidden rounded-xl border border-white/20 bg-white/10 p-4 text-white shadow-lg backdrop-blur-xl sm:block"
-              initial={{ opacity: 0, x: 20 }}
+              className="absolute bottom-[8%] right-[2%] z-20 hidden rounded-xl border border-white/20 bg-white/10 p-4 text-white shadow-xl backdrop-blur-xl sm:block"
+              initial={{ opacity: 0, x: 25 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.4, duration: 0.6 }}
+              transition={{ delay: 2, duration: 0.7 }}
             >
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD600] text-black">
                   <Ship size={21} />
                 </div>
-
                 <div>
-                  <p className="text-sm font-bold">
-                    Cargo Secured
-                  </p>
+                  <p className="text-sm font-bold">Cargo Secured</p>
                   <p className="text-xs text-white/60">
                     Safe. Smart. Reliable.
                   </p>
@@ -193,27 +162,29 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* CONTAINER DROP ANIMATION */}
+            {/* CONTAINER - DROP THEN FLOAT */}
+
+            {/* CONTAINER - DROP ANIMATION */}
             <motion.div
               className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:-mt-40 lg:w-[120%]"
-              initial={{ y: -250, opacity: 0, rotate: -3 }}
+              initial={{ y: -900, opacity: 0, rotate: -5 }}
               animate={{ y: 0, opacity: 1, rotate: 0 }}
               transition={{
                 y: {
                   type: "spring",
-                  stiffness: 50,
-                  damping: 13,
-                  mass: 1,
-                  delay: 0.15,
+                  stiffness: 45,
+                  damping: 11,
+                  mass: 1.2,
+                  delay: 0.2,
                 },
                 opacity: {
-                  duration: 0.45,
-                  delay: 0.15,
+                  duration: 0.5,
+                  delay: 0.2,
                 },
                 rotate: {
-                  duration: 1.5,
+                  duration: 2,
                   ease: "easeOut",
-                  delay: 0.15,
+                  delay: 0.2,
                 },
               }}
               style={{
@@ -221,19 +192,26 @@ export default function Home() {
                 willChange: "transform",
               }}
             >
-
               {/* CONTINUOUS FLOATING ANIMATION */}
               <motion.div
                 initial={false}
                 animate={{
-                  y: [0, -5, 0, 5, 0],
-                  rotate: [0, 0.3, 0, -0.3, 0],
+                  y: [0, -9, 0, 9, 0],
+                  rotate: [0, 0.7, 0, -0.7, 0],
                 }}
                 transition={{
-                  duration: 7,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 2,
+                  y: {
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 2.5,
+                  },
+                  rotate: {
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 2.5,
+                  },
                 }}
               >
                 <Image
@@ -242,12 +220,11 @@ export default function Home() {
                   width={1672}
                   height={941}
                   priority
-                  quality={70}
-                  sizes="(max-width: 640px) 118vw, (max-width: 1024px) 110vw, 65vw"
-                  className="h-auto w-full object-contain drop-shadow-[0_20px_20px_rgba(0,0,0,0.3)]"
+                  unoptimized
+                  sizes="(max-width: 768px) 110vw, 65vw"
+                  className="h-auto w-170 object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.35)]"
                 />
               </motion.div>
-
             </motion.div>
           </div>
         </div>
