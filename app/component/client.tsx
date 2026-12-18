@@ -7,7 +7,6 @@ const clientLogos = [
   { name: "Client 1", image: "/images/clients/client1.png" },
   { name: "Client 2", image: "/images/clients/client2.jpg" },
   { name: "Client 3", image: "/images/clients/client3.png" },
-  { name: "Client 4", image: "/images/clients/client4.webp" },
   { name: "Client 5", image: "/images/clients/client5.png" },
   { name: "Client 6", image: "/images/clients/client6.png" },
   { name: "Client 7", image: "/images/clients/client7.png" },
@@ -31,7 +30,6 @@ export default function ClientLogoSlider() {
 
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-8 bg-[#17B1E7]" />
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#17B1E7]">
                 Trusted Partnerships
               </span>
