@@ -387,7 +387,7 @@ export default function Home() {
             >
               <Link
                 href="#contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#101820] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#17B1E7] hover:text-black"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition-all duration-300 hover:bg-[#17B1E7] hover:text-black"
               >
                 Discover How We Help
                 <ArrowUpRight
