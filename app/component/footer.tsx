@@ -1,6 +1,10 @@
 
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 const services = [
   {
@@ -29,6 +33,7 @@ const services = [
     href: "/services/commercial-furniture-installations-company",
   },
 ];
+
 
 export default function Footer() {
   return (
