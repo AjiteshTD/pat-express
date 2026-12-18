@@ -1,18 +1,25 @@
+
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Globe2, Package, Ship } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe2,
+  Package,
+  Ship,
+} from "lucide-react";
 
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-[#101820]">
       {/* HERO SECTION */}
       <section className="relative min-h-[580px] overflow-hidden lg:min-h-[620px]">
+
         {/* BACKGROUND IMAGE */}
         <div
-          className="absolute inset-0 bg-contai bg-center bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: "url('/images/herobanner.jpeg')",
           }}
@@ -23,6 +30,7 @@ export default function Home() {
 
         {/* HERO CONTENT */}
         <div className="relative mx-auto grid min-h-[580px] max-w-[1440px] items-center px-6 py-12 lg:min-h-[620px] lg:grid-cols-[0.85fr_1.15fr] lg:px-12 lg:py-12">
+
           {/* LEFT CONTENT */}
           <motion.div
             className="relative z-20 max-w-[560px] text-white"
@@ -32,6 +40,7 @@ export default function Home() {
           >
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
                 Your trusted 3PL logistics partner in Australia
               </span>
@@ -42,6 +51,7 @@ export default function Home() {
               <br />
               cargo needs
               <br />
+
               <span className="relative inline-block text-[#17B1E7]">
                 to go.
                 <span className="absolute -bottom-2 left-0 h-[5px] w-full rounded-full bg-[#FFD600]" />
@@ -61,6 +71,7 @@ export default function Home() {
                 className="group inline-flex items-center gap-3 rounded-xl bg-[#FDD003] px-7 py-4 text-sm font-bold text-black transition-all duration-300 hover:bg-[#20B0E7] hover:text-black"
               >
                 Get a Quote
+
                 <ArrowUpRight
                   size={18}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -72,6 +83,7 @@ export default function Home() {
                 className="group inline-flex items-center gap-3 rounded-xl border border-white/30 px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:border-[#FFD600] hover:text-[#FFD600]"
               >
                 Explore Services
+
                 <ArrowUpRight
                   size={18}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -85,8 +97,11 @@ export default function Home() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#17B1E7]/15 text-[#17B1E7]">
                   <Globe2 size={21} />
                 </div>
+
                 <div>
-                  <p className="text-sm font-bold text-white">Global Reach</p>
+                  <p className="text-sm font-bold text-white">
+                    Global Reach
+                  </p>
                   <p className="mt-1 text-xs text-white/55">
                     Connected worldwide
                   </p>
@@ -97,8 +112,11 @@ export default function Home() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFD600]/15 text-[#FFD600]">
                   <Package size={21} />
                 </div>
+
                 <div>
-                  <p className="text-sm font-bold text-white">End-to-End</p>
+                  <p className="text-sm font-bold text-white">
+                    End-to-End
+                  </p>
                   <p className="mt-1 text-xs text-white/55">
                     Complete logistics
                   </p>
@@ -109,6 +127,7 @@ export default function Home() {
 
           {/* RIGHT SIDE - ANIMATED CONTAINER */}
           <div className="relative mt-10 flex min-h-[340px] items-center justify-center sm:min-h-[430px] lg:mt-0 lg:min-h-[540px]">
+
             {/* DECORATIVE YELLOW RING */}
             <motion.div
               className="absolute right-[8%] top-[12%] h-[280px] w-[280px] rounded-full border border-[#FFD600]/30 sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
@@ -122,6 +141,7 @@ export default function Home() {
 
             {/* DECORATIVE DOTS */}
             <div className="absolute right-[12%] top-[18%] h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_20px_#FFD600]" />
+
             <div className="absolute bottom-[15%] left-[12%] h-2 w-2 rounded-full bg-[#17B1E7] shadow-[0_0_20px_#17B1E7]" />
 
             {/* GLOBAL NETWORK CARD */}
@@ -135,9 +155,12 @@ export default function Home() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#17B1E7]">
                   <Globe2 size={21} />
                 </div>
+
                 <div>
                   <p className="text-sm font-bold">Global Network</p>
-                  <p className="text-xs text-white/60">Connecting businesses</p>
+                  <p className="text-xs text-white/60">
+                    Connecting businesses
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -153,6 +176,7 @@ export default function Home() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFD600] text-black">
                   <Ship size={21} />
                 </div>
+
                 <div>
                   <p className="text-sm font-bold">Cargo Secured</p>
                   <p className="text-xs text-white/60">
@@ -162,12 +186,19 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* CONTAINER - DROP THEN FLOAT */}
-
             {/* CONTAINER - DROP ANIMATION */}
             <motion.div
-className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:-mt-39 lg:w-[120%]"              initial={{ y: -900, opacity: 0, rotate: -5 }}
-              animate={{ y: 0, opacity: 1, rotate: 0 }}
+              className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:-mt-39 lg:w-[120%]"
+              initial={{
+                y: -900,
+                opacity: 0,
+                rotate: -5,
+              }}
+              animate={{
+                y: 0,
+                opacity: 1,
+                rotate: 0,
+              }}
               transition={{
                 y: {
                   type: "spring",
@@ -193,24 +224,26 @@ className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:
             >
               {/* CONTINUOUS FLOATING ANIMATION */}
               <motion.div
-                initial={false}
                 animate={{
-                  y: [0, -9, 0, 9, 0],
-                  rotate: [0, 0.7, 0, -0.7, 0],
+                  y: [0, -12, 0, 12, 0],
+                  rotate: [0, 0.5, 0, -0.5, 0],
                 }}
                 transition={{
                   y: {
-                    duration: 6,
+                    duration: 5,
                     repeat: Infinity,
+                    repeatType: "loop",
                     ease: "easeInOut",
-                    delay: 2.5,
                   },
                   rotate: {
-                    duration: 6,
+                    duration: 5,
                     repeat: Infinity,
+                    repeatType: "loop",
                     ease: "easeInOut",
-                    delay: 2.5,
                   },
+                }}
+                style={{
+                  willChange: "transform",
                 }}
               >
                 <Image
@@ -228,6 +261,7 @@ className="relative z-10 -mt-16 w-[118%] max-w-[880px] sm:-mt-20 sm:w-[110%] lg:
           </div>
         </div>
       </section>
+
     </main>
   );
 }
