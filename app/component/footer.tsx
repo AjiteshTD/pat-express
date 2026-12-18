@@ -58,7 +58,7 @@ export default function Footer() {
           </div>
 
           <Link
-            href="https://patexpress.com.au/contact-us/"
+            href="https://pat-express.vercel.app/contact"
             className="group inline-flex shrink-0 items-center gap-4 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
           >
             Contact PAT Express
@@ -146,7 +146,7 @@ export default function Footer() {
             </p>
 
             <Link
-              href="https://patexpress.com.au/contact-us/"
+              href="https://pat-express.vercel.app/contact"
               className="mt-6 inline-flex items-center gap-3 text-sm font-bold text-[#17B1E7] transition hover:text-[#FFD600]"
             >
               Contact Us <ArrowUpRight size={17} />
