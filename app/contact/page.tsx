@@ -4,8 +4,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
   ArrowRight,
+  ArrowUpRight,
   Phone,
   Mail,
   MapPin,
@@ -13,6 +13,9 @@ import {
   MessageSquare,
   Send,
   Headphones,
+  Package,
+  Truck,
+  Globe2,
 } from "lucide-react";
 
 const businessHours = [
@@ -59,158 +62,180 @@ const services = [
   "General Enquiry",
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const viewport = { once: true, amount: 0.2 };
+
 export default function ContactPage() {
   return (
-    <main className="overflow-hidden bg-white">
+    <main className="overflow-hidden bg-white text-[#101820]">
 
-      {/* =====================================
-          HERO SECTION
-      ===================================== */}
+      {/* HERO */}
+      <section className="relative flex min-h-[470px] items-center overflow-hidden bg-[#F4F8FA] px-5 py-24 sm:px-8 lg:px-12">
+        <div className="absolute inset-0">
+          <div className="absolute -right-20 -top-32 h-[500px] w-[500px] rounded-full border-[1px] border-[#17B1E7]/10" />
+          <div className="absolute -right-5 -top-16 h-[380px] w-[380px] rounded-full border border-[#17B1E7]/15" />
+          <div className="absolute -bottom-40 left-[45%] h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.04] blur-3xl" />
+          <div className="absolute bottom-0 left-0 h-2 w-36 bg-[#FDD003]" />
+        </div>
 
-      <section className="relative flex min-h-[430px] items-center overflow-hidden bg-[#05070C]">
-
-        {/* Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85')",
-          }}
-        />
-
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/45" />
-
-        {/* Decorative Shape */}
-        <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
-
-        {/* Yellow Accent */}
-        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
-
-        {/* Content */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 md:px-10 lg:px-8">
-
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
             transition={{ duration: 0.7 }}
-            className="max-w-3xl"
           >
-
-            {/* Breadcrumb */}
-            <div className="mb-7 flex items-center gap-3 text-sm font-semibold text-white/65">
-
+            <div className="mb-7 flex items-center gap-3 text-sm font-semibold text-[#687780]">
               <Link href="/" className="transition hover:text-[#17B1E7]">
                 Home
               </Link>
-
-              <span className="text-[#FFD600]">/</span>
-
-              <span className="text-[#17B1E7]">
-                Contact Us
-              </span>
-
+              <span className="text-[#FDD003]">/</span>
+              <span className="text-[#17B1E7]">Contact Us</span>
             </div>
 
-            {/* Label */}
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
+           
 
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                We &apos;re Here To Help
-              </span>
-            </div>
-
-            {/* Heading */}
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              Let&apos;s Talk
+            <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+              Let's talk
               <span className="block text-[#17B1E7]">
-                Logistics.
+                logistics.
               </span>
             </h1>
 
-            {/* Description */}
-            <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
-              Have a question, need a freight quote or looking for
-              a reliable logistics partner? Get in touch with the
-              PAT Express team. We&apos;re ready to help move your
-              business forward.
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#687780] sm:text-lg">
+              Have a question, need a freight quote or looking for a
+              reliable logistics partner? Get in touch with the PAT
+              Express team. We're ready to help move your business forward.
             </p>
 
-            {/* CTA */}
             <div className="mt-9 flex flex-wrap gap-4">
-
               <a
                 href="#contact-form"
-                className="group inline-flex items-center gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FDD003] px-7 py-4 text-sm font-bold text-black transition-all duration-300 hover:bg-[#17B1E7]"
               >
                 Send an Enquiry
-
                 <ArrowUpRight
-                  size={19}
+                  size={18}
                   className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </a>
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex items-center gap-3 rounded-xl border border-[#DCE5EA] bg-white px-7 py-4 text-sm font-bold text-[#101820] transition-all duration-300 hover:border-[#17B1E7] hover:text-[#17B1E7]"
               >
-                <Phone size={18} />
+                <Phone size={17} />
                 1300 492 798
               </a>
+            </div>
+          </motion.div>
 
+          {/* Hero visual */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, x: 25 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative mx-auto hidden w-full max-w-[470px] lg:block"
+          >
+            <div className="relative overflow-hidden rounded-[28px] bg-[#101820] p-8 shadow-2xl shadow-[#101820]/10">
+              <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border-[35px] border-[#17B1E7]/10" />
+
+              <div className="relative">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
+                    PAT EXPRESS
+                  </span>
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FDD003]" />
+                </div>
+
+                <div className="mt-12">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#17B1E7] text-white">
+                    <Truck size={38} strokeWidth={1.5} />
+                  </div>
+
+                  <h2 className="mt-8 text-3xl font-bold leading-tight text-white">
+                    Let's move your
+                    <span className="block text-[#17B1E7]">
+                      business forward.
+                    </span>
+                  </h2>
+
+                  <p className="mt-4 max-w-xs text-sm leading-7 text-white/55">
+                    Your trusted 3PL logistics partner in Australia.
+                  </p>
+                </div>
+
+                <div className="mt-12 flex items-center justify-between border-t border-white/10 pt-6">
+                  <div>
+                    <p className="text-xs text-white/45">Talk to our team</p>
+                    <p className="mt-1 text-lg font-bold text-white">
+                      1300 492 798
+                    </p>
+                  </div>
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FDD003] text-black">
+                    <ArrowUpRight size={23} />
+                  </div>
+                </div>
+              </div>
             </div>
 
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-6 -left-8 flex items-center gap-3 rounded-2xl border border-[#E7EDF0] bg-white p-4 shadow-xl"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FDD003]/25 text-[#101820]">
+                <Package size={23} />
+              </div>
+              <div>
+                <p className="text-sm font-bold">Logistics Support</p>
+                <p className="text-xs text-[#687780]">Here to help you</p>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
-
-      {/* =====================================
-          CONTACT INTRO + FORM
-      ===================================== */}
-
+      {/* CONTACT INFORMATION + FORM */}
       <section
         id="contact-form"
-        className="scroll-mt-20 bg-[#F4F7FA] py-24 md:py-28"
+        className="scroll-mt-20 px-5 py-24 sm:px-8 lg:px-12 lg:py-32"
       >
+        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
 
-        <div className="mx-auto grid max-w-7xl gap-14 px-6 md:px-10 lg:grid-cols-12 lg:px-8">
-
-          {/* LEFT CONTACT INFORMATION */}
+          {/* LEFT INFORMATION */}
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            variants={fadeUp}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5"
           >
-
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
-
+              <span className="h-[2px] w-10 bg-[#FDD003]" />
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Get In Touch
               </span>
             </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
-              How can we
+            <h2 className="max-w-lg text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              How can we help
               <span className="block text-[#17B1E7]">
-                help your business?
+                your business?
               </span>
             </h2>
 
-            <p className="mt-6 max-w-lg text-base leading-8 text-gray-600">
-              Whether you&apos;re looking for freight transportation,
+            <p className="mt-6 max-w-lg text-base leading-8 text-[#687780]">
+              Whether you're looking for freight transportation,
               warehousing or specialised logistics support, our
               team is ready to discuss your requirements.
             </p>
 
-            {/* Contact Cards */}
             <div className="mt-10 space-y-4">
-
               {contactDetails.map((item, index) => {
                 const Icon = item.icon;
 
@@ -218,126 +243,97 @@ export default function ContactPage() {
                   <motion.a
                     key={item.title}
                     href={item.href}
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="group flex items-start gap-5 border border-gray-200 bg-white p-5 transition-all duration-300 hover:border-[#17B1E7] hover:shadow-lg"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={viewport}
+                    transition={{ duration: 0.5, delay: index * 0.12 }}
+                    className="group flex items-center gap-5 rounded-2xl border border-[#E6EDF1] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/50 hover:shadow-xl hover:shadow-[#101820]/[0.05]"
                   >
-
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#17B1E7]/10 transition group-hover:bg-[#17B1E7]">
-                      <Icon
-                        size={24}
-                        className="text-[#17B1E7] transition group-hover:text-white"
-                      />
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7] transition-colors duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                      <Icon size={24} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-
-                      <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#9AA8B1]">
                         {item.title}
                       </p>
-
-                      <h3 className="mt-1 text-lg font-extrabold text-[#05070C]">
+                      <h3 className="mt-1 text-lg font-bold text-[#101820]">
                         {item.value}
                       </h3>
-
-                      <p className="mt-2 text-sm leading-6 text-gray-500">
+                      <p className="mt-1 text-sm leading-6 text-[#687780]">
                         {item.description}
                       </p>
-
                     </div>
 
                     <ArrowUpRight
-                      size={18}
-                      className="mt-1 shrink-0 text-gray-400 transition group-hover:text-[#17B1E7]"
+                      size={19}
+                      className="shrink-0 text-[#AAB6BD] transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#17B1E7]"
                     />
-
                   </motion.a>
                 );
               })}
-
             </div>
 
-            {/* Support Message */}
-            <div className="mt-8 flex gap-4 border-l-4 border-[#FFD600] bg-white p-5">
-
-              <Headphones size={27} className="shrink-0 text-[#17B1E7]" />
+            <div className="mt-7 flex gap-4 rounded-2xl border border-[#E6EDF1] bg-[#F5F9FB] p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FDD003] text-black">
+                <Headphones size={24} />
+              </div>
 
               <div>
-                <h3 className="font-bold text-[#05070C]">
+                <h3 className="font-bold text-[#101820]">
                   Need immediate assistance?
                 </h3>
-
-                <p className="mt-2 text-sm leading-6 text-gray-500">
-                  Give our team a call and we&apos;ll be happy to
-                  discuss your enquiry.
+                <p className="mt-2 text-sm leading-7 text-[#687780]">
+                  Give our team a call and we'll be happy to discuss
+                  your enquiry.
                 </p>
-
                 <a
                   href="tel:1300492798"
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#17B1E7] hover:text-[#05070C]"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#17B1E7] transition hover:text-[#101820]"
                 >
                   Call 1300 492 798
                   <ArrowRight size={16} />
                 </a>
               </div>
-
             </div>
-
           </motion.div>
 
-
-          {/* RIGHT CONTACT FORM */}
+          {/* RIGHT FORM */}
           <motion.div
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewport}
             transition={{ duration: 0.7 }}
-            className="relative lg:col-span-7"
+            className="relative"
           >
+            <div className="absolute -right-3 -top-3 h-full w-full rounded-[26px] border-2 border-[#17B1E7]/20" />
 
-            {/* Decorative Border */}
-            <div className="absolute -right-3 -top-3 h-full w-full border-2 border-[#17B1E7]/25" />
+            <div className="relative rounded-[26px] border border-[#E6EDF1] bg-white p-6 shadow-[0_20px_70px_rgba(16,24,32,0.07)] sm:p-9 lg:p-11">
 
-            <div className="relative bg-white p-7 shadow-xl sm:p-10 lg:p-12">
-
-              {/* Form Heading */}
               <div className="mb-9">
-
-                <div className="mb-4 flex h-12 w-12 items-center justify-center bg-[#17B1E7]/10">
-                  <MessageSquare size={24} className="text-[#17B1E7]" />
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#17B1E7]/10 text-[#17B1E7]">
+                  <MessageSquare size={25} />
                 </div>
 
-                <h2 className="text-2xl font-extrabold text-[#05070C] sm:text-3xl">
-                  Drop Us a Line
+                <h2 className="text-3xl font-extrabold tracking-tight text-[#101820]">
+                  Drop us a line.
                 </h2>
-
-                <p className="mt-3 text-sm leading-7 text-gray-500">
+                <p className="mt-3 text-sm leading-7 text-[#687780]">
                   Fill out the form below and tell us how we can
                   assist with your logistics requirements.
                 </p>
-
               </div>
 
-              {/* Contact Form */}
               <form
                 action="/api/contact"
                 method="POST"
                 className="space-y-6"
               >
-
-                {/* Name + Email */}
                 <div className="grid gap-5 sm:grid-cols-2">
-
                   <div>
-                    <label
-                      htmlFor="name"
-                      className="mb-2 block text-sm font-bold text-[#05070C]"
-                    >
+                    <label htmlFor="name" className="mb-2 block text-sm font-bold text-[#101820]">
                       Your Name <span className="text-red-500">*</span>
                     </label>
-
                     <input
                       id="name"
                       name="name"
@@ -345,18 +341,14 @@ export default function ContactPage() {
                       placeholder="Enter your name"
                       required
                       autoComplete="name"
-                      className="w-full border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm text-[#05070C] outline-none transition placeholder:text-gray-400 focus:border-[#17B1E7] focus:bg-white"
+                      className="w-full rounded-xl border border-[#E1E8ED] bg-[#F7F9FA] px-4 py-4 text-sm text-[#101820] outline-none transition placeholder:text-[#9AA8B1] focus:border-[#17B1E7] focus:bg-white"
                     />
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="mb-2 block text-sm font-bold text-[#05070C]"
-                    >
+                    <label htmlFor="email" className="mb-2 block text-sm font-bold text-[#101820]">
                       Email Address <span className="text-red-500">*</span>
                     </label>
-
                     <input
                       id="email"
                       name="email"
@@ -364,298 +356,237 @@ export default function ContactPage() {
                       placeholder="Enter your email"
                       required
                       autoComplete="email"
-                      className="w-full border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm text-[#05070C] outline-none transition placeholder:text-gray-400 focus:border-[#17B1E7] focus:bg-white"
+                      className="w-full rounded-xl border border-[#E1E8ED] bg-[#F7F9FA] px-4 py-4 text-sm text-[#101820] outline-none transition placeholder:text-[#9AA8B1] focus:border-[#17B1E7] focus:bg-white"
                     />
                   </div>
-
                 </div>
 
-                {/* Phone + Service */}
                 <div className="grid gap-5 sm:grid-cols-2">
-
                   <div>
-                    <label
-                      htmlFor="phone"
-                      className="mb-2 block text-sm font-bold text-[#05070C]"
-                    >
+                    <label htmlFor="phone" className="mb-2 block text-sm font-bold text-[#101820]">
                       Phone Number
                     </label>
-
                     <input
                       id="phone"
                       name="phone"
                       type="tel"
                       placeholder="Enter your phone number"
                       autoComplete="tel"
-                      className="w-full border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm text-[#05070C] outline-none transition placeholder:text-gray-400 focus:border-[#17B1E7] focus:bg-white"
+                      className="w-full rounded-xl border border-[#E1E8ED] bg-[#F7F9FA] px-4 py-4 text-sm text-[#101820] outline-none transition placeholder:text-[#9AA8B1] focus:border-[#17B1E7] focus:bg-white"
                     />
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="service"
-                      className="mb-2 block text-sm font-bold text-[#05070C]"
-                    >
+                    <label htmlFor="service" className="mb-2 block text-sm font-bold text-[#101820]">
                       Service Required
                     </label>
-
                     <select
                       id="service"
                       name="service"
                       defaultValue=""
-                      className="w-full border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm text-gray-500 outline-none transition focus:border-[#17B1E7] focus:bg-white"
+                      className="w-full rounded-xl border border-[#E1E8ED] bg-[#F7F9FA] px-4 py-4 text-sm text-[#687780] outline-none transition focus:border-[#17B1E7] focus:bg-white"
                     >
-                      <option value="" disabled>
-                        Select a service
-                      </option>
-
+                      <option value="" disabled>Select a service</option>
                       {services.map((service) => (
                         <option key={service} value={service}>
                           {service}
                         </option>
                       ))}
-
                     </select>
                   </div>
-
                 </div>
 
-                {/* Subject */}
                 <div>
-                  <label
-                    htmlFor="subject"
-                    className="mb-2 block text-sm font-bold text-[#05070C]"
-                  >
+                  <label htmlFor="subject" className="mb-2 block text-sm font-bold text-[#101820]">
                     Subject
                   </label>
-
                   <input
                     id="subject"
                     name="subject"
                     type="text"
                     placeholder="Enter enquiry subject"
-                    className="w-full border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm text-[#05070C] outline-none transition placeholder:text-gray-400 focus:border-[#17B1E7] focus:bg-white"
+                    className="w-full rounded-xl border border-[#E1E8ED] bg-[#F7F9FA] px-4 py-4 text-sm text-[#101820] outline-none transition placeholder:text-[#9AA8B1] focus:border-[#17B1E7] focus:bg-white"
                   />
                 </div>
 
-                {/* Message */}
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="mb-2 block text-sm font-bold text-[#05070C]"
-                  >
+                  <label htmlFor="message" className="mb-2 block text-sm font-bold text-[#101820]">
                     Your Message <span className="text-red-500">*</span>
                   </label>
-
                   <textarea
                     id="message"
                     name="message"
                     rows={5}
                     required
                     placeholder="Tell us about your requirements..."
-                    className="w-full resize-y border border-gray-200 bg-[#F8FAFC] px-4 py-4 text-sm text-[#05070C] outline-none transition placeholder:text-gray-400 focus:border-[#17B1E7] focus:bg-white"
+                    className="w-full resize-y rounded-xl border border-[#E1E8ED] bg-[#F7F9FA] px-4 py-4 text-sm text-[#101820] outline-none transition placeholder:text-[#9AA8B1] focus:border-[#17B1E7] focus:bg-white"
                   />
                 </div>
 
-                {/* Submit */}
                 <button
                   type="submit"
-                  className="group inline-flex w-full items-center justify-center gap-3 bg-[#FFD600] px-8 py-4 text-sm font-extrabold text-black transition-all duration-300 hover:bg-[#17B1E7]"
+                  className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FDD003] px-8 py-4 text-sm font-extrabold text-black transition-all duration-300 hover:bg-[#17B1E7]"
                 >
                   Send Your Enquiry
-
                   <Send
                     size={18}
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </button>
 
-                <p className="text-center text-xs leading-5 text-gray-400">
+                <p className="text-center text-xs leading-5 text-[#9AA8B1]">
                   Fields marked with * are required.
                 </p>
-
               </form>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
+      {/* BUSINESS HOURS */}
+      <section className="bg-[#F4F8FA] px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            variants={fadeUp}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-10 bg-[#FDD003]" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+                When We're Available
+              </span>
             </div>
 
+            <h2 className="max-w-lg text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              We're here when
+              <span className="block text-[#17B1E7]">
+                you need us.
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-lg text-base leading-8 text-[#687780]">
+              Our team is available during business hours to answer
+              your questions and assist with your freight and
+              logistics enquiries.
+            </p>
+
+            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-[#E4EBEF] bg-white p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7]">
+                <Clock size={24} />
+              </div>
+              <div>
+                <p className="font-bold text-[#101820]">Business Hours</p>
+                <p className="mt-1 text-sm text-[#687780]">
+                  Monday – Friday, 9:00 am – 5:00 pm
+                </p>
+              </div>
+            </div>
           </motion.div>
 
-        </div>
-      </section>
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewport}
+            transition={{ duration: 0.7 }}
+            className="rounded-[24px] border border-[#E4EBEF] bg-white p-7 shadow-[0_15px_50px_rgba(16,24,32,0.05)] sm:p-9"
+          >
+            <div className="mb-6 flex items-center justify-between border-b border-[#E9EEF1] pb-5">
+              <h3 className="text-xl font-extrabold text-[#101820]">
+                Opening Hours
+              </h3>
+              <Clock size={23} className="text-[#17B1E7]" />
+            </div>
 
-
-      {/* =====================================
-          BUSINESS HOURS
-      ===================================== */}
-
-      <section className="bg-white py-24 md:py-28">
-
-        <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
-
-          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
-
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-[2px] w-10 bg-[#FFD600]" />
-
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                  When We&apos;re Available
-                </span>
-              </div>
-
-              <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
-                We&apos;re here
-                <span className="block text-[#17B1E7]">
-                  when you need us.
-                </span>
-              </h2>
-
-              <p className="mt-6 max-w-lg text-base leading-8 text-gray-600">
-                Our team is available during business hours to
-                answer your questions and assist with your
-                freight and logistics enquiries.
-              </p>
-
-              <div className="mt-8 flex items-center gap-4 bg-[#F4F7FA] p-5">
-
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#17B1E7]/10">
-                  <Clock size={24} className="text-[#17B1E7]" />
-                </div>
-
-                <div>
-                  <p className="font-bold text-[#05070C]">
-                    Business Hours
-                  </p>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    Monday – Friday, 9:00 am – 5:00 pm
-                  </p>
-                </div>
-
-              </div>
-
-            </motion.div>
-
-            {/* Hours Table */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="border border-gray-200 bg-white p-7 shadow-lg sm:p-9"
-            >
-
-              <div className="mb-6 flex items-center justify-between border-b border-gray-100 pb-5">
-
-                <h3 className="text-xl font-extrabold text-[#05070C]">
-                  Opening Hours
-                </h3>
-
-                <Clock size={23} className="text-[#17B1E7]" />
-
-              </div>
-
-              <div className="space-y-0">
-
-                {businessHours.map((item) => (
-                  <div
-                    key={item.day}
-                    className="flex items-center justify-between border-b border-gray-100 py-4 last:border-0"
+            <div>
+              {businessHours.map((item, index) => (
+                <div
+                  key={item.day}
+                  className="flex items-center justify-between border-b border-[#EDF1F3] py-4 last:border-0"
+                >
+                  <span className="text-sm font-semibold text-[#687780]">
+                    {item.day}
+                  </span>
+                  <span
+                    className={`text-sm font-bold ${
+                      item.time === "Closed"
+                        ? "text-[#AAB5BC]"
+                        : "text-[#17B1E7]"
+                    }`}
                   >
-
-                    <span className="text-sm font-semibold text-gray-700">
-                      {item.day}
-                    </span>
-
-                    <span
-                      className={`text-sm font-bold ${
-                        item.time === "Closed"
-                          ? "text-gray-400"
-                          : "text-[#17B1E7]"
-                      }`}
-                    >
-                      {item.time}
-                    </span>
-
-                  </div>
-                ))}
-
-              </div>
-
-            </motion.div>
-
-          </div>
-
+                    {item.time}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
-
-      {/* =====================================
-          SERVICE LOCATIONS
-      ===================================== */}
-
+      {/* SERVICE LOCATIONS */}
       <section
         id="locations"
-        className="bg-[#F4F7FA] py-24 md:py-28"
+        className="px-5 py-24 sm:px-8 lg:px-12 lg:py-32"
       >
+        <div className="mx-auto max-w-7xl">
 
-        <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
-
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-
-            <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-[2px] w-8 bg-[#FFD600]" />
-
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            variants={fadeUp}
+            transition={{ duration: 0.7 }}
+            className="mb-14 max-w-2xl"
+          >
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-10 bg-[#FDD003]" />
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Our Service Areas
               </span>
-
-              <span className="h-[2px] w-8 bg-[#FFD600]" />
             </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+            <h2 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Connecting businesses
               <span className="block text-[#17B1E7]">
                 across locations.
               </span>
             </h2>
 
-            <p className="mt-5 text-base leading-8 text-gray-600">
-              PAT Express supports freight and logistics
-              requirements across Sydney and Brisbane.
+            <p className="mt-5 max-w-xl text-base leading-8 text-[#687780]">
+              PAT Express supports freight and logistics requirements
+              across Sydney and Brisbane.
             </p>
+          </motion.div>
 
-          </div>
+          <div className="grid gap-6 md:grid-cols-2">
 
-          <div className="grid gap-7 md:grid-cols-2">
-
-            {/* Sydney */}
-            <div className="group relative overflow-hidden bg-[#05070C] p-9 sm:p-11">
-
-              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-[#17B1E7]/20" />
+            {/* SYDNEY */}
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewport}
+              transition={{ duration: 0.6 }}
+              className="group relative overflow-hidden rounded-[24px] border border-[#E4EBEF] bg-[#F5F9FB] p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl sm:p-10"
+            >
+              <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[35px] border-[#17B1E7]/[0.05] transition-transform duration-700 group-hover:scale-110" />
 
               <div className="relative">
-
-                <div className="mb-7 flex h-14 w-14 items-center justify-center bg-[#17B1E7]/15">
-                  <MapPin size={28} className="text-[#17B1E7]" />
+                <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#17B1E7] text-white">
+                  <MapPin size={29} />
                 </div>
 
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600]">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                   New South Wales
                 </span>
 
-                <h3 className="mt-3 text-3xl font-extrabold text-white">
+                <h3 className="mt-3 text-4xl font-extrabold text-[#101820]">
                   Sydney
                 </h3>
 
-                <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">
+                <p className="mt-5 max-w-sm text-sm leading-7 text-[#687780]">
                   Supporting businesses with freight transportation,
                   warehousing and logistics services across Sydney.
                 </p>
@@ -664,35 +595,39 @@ export default function ContactPage() {
                   href="https://www.google.com/maps/search/?api=1&query=Sydney+NSW+Australia"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[#17B1E7] transition hover:text-[#FFD600]"
+                  className="mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#101820] shadow-sm transition-all duration-300 hover:bg-[#17B1E7] hover:text-white"
                 >
                   Explore Location
                   <ArrowUpRight size={18} />
                 </a>
-
               </div>
-            </div>
+            </motion.div>
 
-            {/* Brisbane */}
-            <div className="group relative overflow-hidden bg-[#05070C] p-9 sm:p-11">
-
-              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-[#FFD600]/20" />
+            {/* BRISBANE */}
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              whileInView="visible"
+              viewport={viewport}
+              variants={fadeUp}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="group relative overflow-hidden rounded-[24px] border border-[#E4EBEF] bg-[#F5F9FB] p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl sm:p-10"
+            >
+              <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[35px] border-[#FDD003]/[0.12] transition-transform duration-700 group-hover:scale-110" />
 
               <div className="relative">
-
-                <div className="mb-7 flex h-14 w-14 items-center justify-center bg-[#FFD600]/15">
-                  <MapPin size={28} className="text-[#FFD600]" />
+                <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FDD003] text-black">
+                  <MapPin size={29} />
                 </div>
 
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                   Queensland
                 </span>
 
-                <h3 className="mt-3 text-3xl font-extrabold text-white">
+                <h3 className="mt-3 text-4xl font-extrabold text-[#101820]">
                   Brisbane
                 </h3>
 
-                <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">
+                <p className="mt-5 max-w-sm text-sm leading-7 text-[#687780]">
                   Delivering flexible logistics and freight solutions
                   for businesses throughout Brisbane.
                 </p>
@@ -701,19 +636,17 @@ export default function ContactPage() {
                   href="https://www.google.com/maps/search/?api=1&query=Brisbane+QLD+Australia"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[#17B1E7] transition hover:text-[#FFD600]"
+                  className="mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#101820] shadow-sm transition-all duration-300 hover:bg-[#17B1E7] hover:text-white"
                 >
                   Explore Location
                   <ArrowUpRight size={18} />
                 </a>
-
               </div>
-            </div>
-
+            </motion.div>
           </div>
-
         </div>
       </section>
+
     </main>
   );
 }
