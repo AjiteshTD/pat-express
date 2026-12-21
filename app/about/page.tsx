@@ -6,11 +6,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   Check,
   CheckCircle2,
-  Globe2,
   Package,
   ShieldCheck,
   Truck,
@@ -21,9 +19,7 @@ import {
   Ship,
   ClipboardCheck,
   MapPin,
-  MoveRight,
   Navigation,
-  Container,
 } from "lucide-react";
 
 const services = [

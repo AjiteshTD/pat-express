@@ -1,231 +1,424 @@
-
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Package,
-  Truck,
+  Ship,
   Warehouse,
-  Globe2,
-  Headset,
+  Boxes,
+  Container,
+  Truck,
+  Pause,
+  Play,
 } from "lucide-react";
 
-const reasons = [
+const services = [
   {
     number: "01",
-    title: "Reliable Freight Solutions",
+    title: "Freight Forwarding",
+    subtitle: "Moving your business forward",
     description:
-      "Move your goods with confidence through dependable freight forwarding solutions designed around your business needs.",
-    icon: Truck,
+      "Reliable freight forwarding solutions connecting your business with markets across Australia and beyond.",
+    image: "/images/service1.webp",
+    href: "/services/freight-forwarding-company",
+    icon: Ship,
   },
   {
     number: "02",
-    title: "Smart Warehousing",
+    title: "Third Party Logistics",
+    subtitle: "Simplifying your supply chain",
     description:
-      "Keep your inventory organised and accessible with efficient warehousing and storage solutions.",
+      "Flexible third-party logistics, warehousing and distribution solutions designed around your operations.",
+    image: "/images/about.webp",
+    href: "/services/third-party-logistics-company",
     icon: Warehouse,
   },
   {
     number: "03",
-    title: "End-to-End Logistics",
+    title: "Project Logistics Management",
+    subtitle: "Complex projects. Simplified.",
     description:
-      "From collection to final delivery, we coordinate every stage of your logistics journey.",
-    icon: Package,
+      "Carefully coordinated logistics solutions for specialised cargo, complex movements and project requirements.",
+    image: "/images/service3.webp",
+    href: "/services/project-logistics-management-company",
+    icon: Boxes,
   },
   {
     number: "04",
-    title: "Nationwide Network",
+    title: "Container Unpacking",
+    subtitle: "Efficient cargo handling",
     description:
-      "Connect your business to reliable transport and logistics services across Australia.",
-    icon: Globe2,
+      "Professional container unpacking and cargo handling services that keep your goods moving efficiently.",
+    image: "/images/service4.webp",
+    href: "/services/container-unpacking-company",
+    icon: Container,
   },
   {
     number: "05",
-    title: "Customer-First Approach",
+    title: "Commercial Furniture Installation",
+    subtitle: "From delivery to installation",
     description:
-      "Get practical support from a team focused on keeping your operations moving smoothly.",
-    icon: Headset,
+      "Coordinated commercial furniture delivery and installation services for workplaces and business environments.",
+    image: "/images/service5.webp",
+    href: "/services/commercial-furniture-installations-company",
+    icon: Truck,
   },
 ];
 
-export default function WhyChoosePat() {
-  const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(3);
+export default function Services() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  // Responsive card count
-  if (typeof window !== "undefined") {
-    const count =
-      window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  const activeService = services[activeIndex];
+  const ActiveIcon = activeService.icon;
 
-    if (visible !== count) {
-      // State is updated through the effect below.
-    }
-  }
+  // NEXT SLIDE
+  const nextSlide = () => {
+    setActiveIndex((prev) => (prev + 1) % services.length);
+  };
 
-  const maxIndex = Math.max(0, reasons.length - visible);
+  // PREVIOUS SLIDE
+  const prevSlide = () => {
+    setActiveIndex((prev) => (prev - 1 + services.length) % services.length);
+  };
 
-  const next = () => setIndex((prev) => Math.min(prev + 1, maxIndex));
-  const prev = () => setIndex((prev) => Math.max(prev - 1, 0));
+  // CALCULATE 3D CARD POSITION
+  const getOffset = (index: number) => {
+    let offset = index - activeIndex;
+
+    if (offset > services.length / 2) offset -= services.length;
+    if (offset < -services.length / 2) offset += services.length;
+
+    return offset;
+  };
+
+  // AUTOMATIC SLIDE - EVERY 4 SECONDS
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % services.length);
+    }, 7000);
+
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   return (
     <section
-      id="why-pat"
-      className="relative overflow-hidden bg-white py-20 lg:py-28"
+      id="services"
+      className="relative overflow-hidden px-5 py-24 sm:px-6 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      {/* BACKGROUND EFFECTS */}
 
-        {/* Section heading */}
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              <span className="h-1.5 w-7 rounded-full bg-[#FFD600]" />
-              Why Choose Us
-            </span>
+      <div className="pointer-events-none absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/10 blur-[130px]" />
 
-            <h2 className="text-4xl font-extrabold leading-tight tracking-tight text-[#101820] sm:text-5xl">
-              Why Choose <span className="text-[#17B1E7]">PAT Express?</span>
-            </h2>
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-[#FFD600]/10 blur-[130px]" />
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-gray-500">
-              Logistics made simpler, smarter and more reliable. We help your
-              business move forward with solutions you can count on.
-            </p>
-          </div>
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage: "radial-gradient(#101820 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      />
 
-          {/* Slider controls */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={prev}
-              disabled={index === 0}
-              aria-label="Previous cards"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 text-[#101820] transition hover:border-[#17B1E7] hover:bg-[#17B1E7] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowLeft size={19} />
-            </button>
+      <div className="relative z-10 mx-auto max-w-7xl">
+        {/* SECTION HEADER */}
 
-            <button
-              onClick={next}
-              disabled={index >= maxIndex}
-              aria-label="Next cards"
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#17B1E7] text-white transition hover:bg-[#101820] disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowRight size={19} />
-            </button>
-          </div>
-        </div>
-
-        {/* Cards slider */}
-        <div className="overflow-hidden">
+        <div className="mb-12 grid items-end gap-8 md:grid-cols-2 lg:mb-16">
           <motion.div
-            className="flex"
-            animate={{
-              x: `-${index * (100 / visible)}%`,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 100,
-              damping: 22,
-            }}
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
           >
-            {reasons.map((item, i) => {
-              const Icon = item.icon;
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-black uppercase tracking-[0.24em] text-[#17B1E7]">
+                WHAT WE DO
+              </span>
+            </div>
 
-              return (
-                <div
-                  key={item.number}
-                  className="w-full shrink-0 px-2 sm:w-1/2 lg:w-1/3"
-                >
-                  <motion.div
-                    whileHover={{ y: -7 }}
-                    transition={{ duration: 0.25 }}
-                    className="group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-gray-100 bg-[#F8FAFC] p-7 transition-colors duration-300 hover:border-[#17B1E7]/40 hover:bg-white hover:shadow-xl sm:p-8"
-                  >
-                    {/* Number and icon */}
-                    <div className="mb-10 flex items-start justify-between">
-                      <span className="text-sm font-bold tracking-widest text-gray-400">
-                        {item.number}
-                      </span>
+            <h2 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight text-[#101820] sm:text-5xl lg:text-6xl">
+              Logistics That
+              <span className="block text-[#17B1E7]">Keep You Moving.</span>
+            </h2>
+          </motion.div>
 
-                      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
-                        <Icon size={26} strokeWidth={1.8} />
-                      </div>
-                    </div>
-
-                    {/* Card content */}
-                    <div className="mt-auto">
-                      <h3 className="mb-4 text-2xl font-bold leading-snug text-[#101820]">
-                        {item.title}
-                      </h3>
-
-                      <p className="text-sm leading-7 text-gray-500">
-                        {item.description}
-                      </p>
-
-                      <div className="mt-7 flex items-center justify-between border-t border-gray-200 pt-5">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#17B1E7]">
-                          PAT Express
-                        </span>
-
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#101820] shadow-sm transition-all duration-300 group-hover:bg-[#FFD600]">
-                          <ArrowUpRight size={18} />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Decorative background */}
-                    <div className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-[#17B1E7]/5 transition-transform duration-500 group-hover:scale-150" />
-                  </motion.div>
-                </div>
-              );
-            })}
+          <motion.div
+            initial={{ opacity: 0, x: 35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="md:ml-auto md:max-w-md"
+          >
+            <p className="text-sm leading-8 text-slate-500">
+              Every business has different logistics needs. Explore our services
+              and discover practical solutions that help your operations move
+              further, faster and smarter.
+            </p>
           </motion.div>
         </div>
 
-        {/* Pagination */}
-        <div className="mt-9 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            {Array.from({ length: maxIndex + 1 }).map((_, i) => (
+        {/* 3D CAROUSEL */}
+
+        <div className="relative">
+          <div
+            className="relative mx-auto flex h-[490px] items-center justify-center overflow-hidden sm:h-[570px] lg:h-[620px]"
+            style={{ perspective: "1800px" }}
+          >
+            {/* CIRCULAR BACKGROUND */}
+
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#17B1E7]/10 sm:h-[450px] sm:w-[450px]" />
+
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[370px] w-[370px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#17B1E7]/10 sm:h-[530px] sm:w-[530px]" />
+
+            {/* SERVICE CARDS */}
+
+            {services.map((service, index) => {
+              const offset = getOffset(index);
+              const isActive = offset === 0;
+              const isSide = Math.abs(offset) === 1;
+              const isVisible = Math.abs(offset) <= 2;
+
+              const Icon = service.icon;
+
+              return (
+                <motion.div
+                  key={service.number}
+                  initial={false}
+                  animate={{
+                    x: `${offset * 76}%`,
+                    scale: isActive ? 1 : isSide ? 0.84 : 0.7,
+                    rotateY: offset * -19,
+                    rotateZ: offset === 0 ? 0 : offset * 1.5,
+                    opacity: isVisible
+                      ? isActive
+                        ? 1
+                        : isSide
+                          ? 0.72
+                          : 0.25
+                      : 0,
+                    zIndex: 20 - Math.abs(offset),
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 90,
+                    damping: 19,
+                    mass: 0.85,
+                  }}
+                  style={{
+                    transformStyle: "preserve-3d",
+                    pointerEvents: isVisible ? "auto" : "none",
+                  }}
+                  onClick={() => {
+                    if (!isActive) setActiveIndex(index);
+                  }}
+                  className={`absolute left-1/2 top-1/2 h-[405px] w-[83%] max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[26px] border border-white/70 bg-[#101820] shadow-[0_35px_80px_rgba(15,23,42,0.25)] sm:h-[470px] ${
+                    isActive ? "cursor-default" : "cursor-pointer"
+                  }`}
+                >
+                  {/* SERVICE IMAGE */}
+
+                  <div
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-1000"
+                    style={{
+                      backgroundImage: `url("${service.image}")`,
+                      transform: isActive ? "scale(1.02)" : "scale(1.1)",
+                    }}
+                  />
+
+                  {/* IMAGE OVERLAY */}
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#05070C] via-[#05070C]/65 to-[#05070C]/10" />
+
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#17B1E7]/10 via-transparent to-transparent" />
+
+                  {/* TOP CONTENT */}
+
+                  <div className="absolute left-6 right-6 top-6 flex items-center justify-between sm:left-7 sm:right-7 sm:top-7">
+                    <motion.div
+                      animate={{
+                        rotate: isActive ? [0, -5, 5, 0] : 0,
+                      }}
+                      transition={{
+                        duration: 5,
+                        repeat: Infinity,
+                        repeatDelay: 3,
+                      }}
+                      className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/15 text-[#FFD600] shadow-lg backdrop-blur-xl"
+                    >
+                      <Icon size={24} />
+                    </motion.div>
+
+                    <div className="rounded-full border border-white/20 bg-black/30 px-4 py-2 text-[10px] font-black tracking-[0.2em] text-white backdrop-blur-xl">
+                      SERVICE {service.number}
+                    </div>
+                  </div>
+
+                  {/* FEATURED LABEL */}
+
+                  {isActive && (
+                    <div className="absolute right-7 top-24 flex items-center gap-2 rounded-full bg-[#17B1E7] px-3 py-1.5 text-[9px] font-black uppercase tracking-wider text-[#101820]">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#101820]" />
+                      Featured Service
+                    </div>
+                  )}
+
+                  {/* CARD CONTENT */}
+
+                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                    <div className="mb-4 h-[3px] w-12 rounded-full bg-[#FFD600]" />
+
+                    <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#17B1E7]">
+                      {service.subtitle}
+                    </p>
+
+                    <h3 className="max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl">
+                      {service.title}
+                    </h3>
+
+                    <p className="mt-4 line-clamp-3 text-xs leading-7 text-white/65 sm:text-sm">
+                      {service.description}
+                    </p>
+
+                    <Link
+                      href={service.href}
+                      onClick={(e) => e.stopPropagation()}
+                      tabIndex={isActive ? 0 : -1}
+                      aria-hidden={!isActive}
+                      className="group mt-6 inline-flex items-center gap-3 text-sm font-black text-[#FFD600] transition-colors hover:text-white"
+                    >
+                      Discover More
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FFD600]/50 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#FFD600] group-hover:text-[#101820]">
+                        <ArrowUpRight size={18} />
+                      </span>
+                    </Link>
+                  </div>
+
+                  {/* LARGE BACKGROUND NUMBER */}
+
+                  <div className="pointer-events-none absolute bottom-7 right-7 text-6xl font-black text-white/[0.07]">
+                    {service.number}
+                  </div>
+
+                  {/* CARD BORDER */}
+
+                  <div
+                    className={`pointer-events-none absolute inset-0 rounded-[26px] border ${
+                      isActive ? "border-[#17B1E7]/70" : "border-white/20"
+                    }`}
+                  />
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* BOTTOM NAVIGATION */}
+
+          <div className="relative z-30 mx-auto mt-4 flex max-w-[650px] flex-col items-center justify-between gap-5 rounded-[22px] border border-white bg-white/90 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.10)] backdrop-blur-2xl sm:flex-row sm:rounded-full sm:px-6">
+            {/* ACTIVE SERVICE */}
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: 0, x: -15 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 15 }}
+                transition={{ duration: 0.25 }}
+                className="flex min-w-0 items-center gap-3"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#17B1E7]/10 text-[#17B1E7]">
+                  <ActiveIcon size={22} />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#17B1E7]">
+                    CURRENTLY EXPLORING
+                  </p>
+
+                  <p className="mt-1 truncate text-sm font-black text-[#101820]">
+                    {activeService.title}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* CONTROLS */}
+
+            <div className="flex shrink-0 items-center gap-3">
               <button
-                key={i}
-                onClick={() => setIndex(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  index === i
-                    ? "w-9 bg-[#17B1E7]"
-                    : "w-2 bg-gray-300 hover:bg-[#17B1E7]"
-                }`}
-              />
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous service"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-[#101820] transition-all duration-300 hover:bg-[#17B1E7] hover:text-white"
+              >
+                <ArrowLeft size={18} />
+              </button>
+
+              <div className="min-w-[58px] text-center">
+                <span className="text-sm font-black tabular-nums text-[#101820]">
+                  {String(activeIndex + 1).padStart(2, "0")}
+                </span>
+
+                <span className="mx-1 text-xs text-slate-300">/</span>
+
+                <span className="text-xs font-bold text-slate-400">05</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next service"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFD600] text-[#101820] transition-all duration-300 hover:bg-[#17B1E7] hover:text-white"
+              >
+                <ArrowRight size={18} />
+              </button>
+
+              <div className="mx-1 hidden h-8 w-px bg-slate-200 sm:block" />
+
+              {/* PAUSE / PLAY */}
+
+              <button
+                type="button"
+                onClick={() => setIsPaused(!isPaused)}
+                aria-label={isPaused ? "Resume autoplay" : "Pause autoplay"}
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all hover:border-[#17B1E7] hover:text-[#17B1E7] sm:flex"
+              >
+                {isPaused ? <Play size={16} /> : <Pause size={16} />}
+              </button>
+            </div>
+          </div>
+
+          {/* PROGRESS INDICATORS */}
+
+          <div className="mx-auto mt-8 flex max-w-[420px] items-center gap-2">
+            {services.map((service, index) => (
+              <button
+                key={service.number}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Show ${service.title}`}
+                className="group relative h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200"
+              >
+                <motion.span
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#17B1E7]"
+                  initial={false}
+                  animate={{
+                    width: activeIndex === index ? "100%" : "0%",
+                  }}
+                  transition={{ duration: 0.35 }}
+                />
+              </button>
             ))}
           </div>
 
-          <p className="text-xs font-semibold text-gray-400">
-            {String(index + 1).padStart(2, "0")} /{" "}
-            {String(maxIndex + 1).padStart(2, "0")}
+          <p className="mt-4 text-center text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
+            {isPaused ? "Autoplay paused" : "Explore · Discover · Move Forward"}
           </p>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-5 rounded-2xl bg-[#101820] px-7 py-8 text-center sm:flex-row sm:px-10 sm:text-left">
-          <div>
-            <h3 className="text-xl font-bold text-white">
-              Ready to move your business forward?
-            </h3>
-            <p className="mt-2 text-sm text-gray-400">
-              Let's find the right logistics solution for your business.
-            </p>
-          </div>
-
-          <a
-            href="/contact"
-            className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#FFD600] px-6 py-3.5 text-sm font-bold text-[#101820] transition hover:bg-white"
-          >
-            Get in Touch
-            <ArrowUpRight size={18} />
-          </a>
         </div>
       </div>
     </section>
