@@ -43,7 +43,7 @@ const services = [
     subtitle: "Complex projects. Simplified.",
     description:
       "Carefully coordinated logistics solutions for specialised cargo, complex movements and project requirements.",
-    image: "/images/service3.webp",
+    image: "/images/service3.jpg",
     href: "/services/project-logistics-management-company",
     icon: Boxes,
   },
