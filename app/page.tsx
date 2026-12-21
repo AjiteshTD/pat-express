@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import Testimonial from "./component/testimonial";
 import Client from "./component/client";
 import Hero from "./component/hero";
-import Heroabout from "./component/heroabout"
 import {
   ArrowRight,
   ArrowUpRight,
