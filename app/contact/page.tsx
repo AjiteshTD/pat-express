@@ -99,7 +99,7 @@ export default function ContactPage() {
 
 
             <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-              Let's talk
+              Let&apos;s talk
               <span className="block text-[#17B1E7]">
                 logistics.
               </span>
@@ -108,7 +108,7 @@ export default function ContactPage() {
             <p className="mt-7 max-w-xl text-base leading-8 text-[#687780] sm:text-lg">
               Have a question, need a freight quote or looking for a
               reliable logistics partner? Get in touch with the PAT
-              Express team. We're ready to help move your business forward.
+              Express team. We&apos;re ready to help move your business forward.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
@@ -157,7 +157,7 @@ export default function ContactPage() {
                   </div>
 
                   <h2 className="mt-8 text-3xl font-bold leading-tight text-white">
-                    Let's move your
+                    Let&apos;s move your
                     <span className="block text-[#17B1E7]">
                       business forward.
                     </span>
@@ -229,7 +229,7 @@ export default function ContactPage() {
             </h2>
 
             <p className="mt-6 max-w-lg text-base leading-8 text-[#687780]">
-              Whether you're looking for freight transportation,
+              Whether you&apos;re looking for freight transportation,
               warehousing or specialised logistics support, our
               team is ready to discuss your requirements.
             </p>
@@ -283,7 +283,7 @@ export default function ContactPage() {
                   Need immediate assistance?
                 </h3>
                 <p className="mt-2 text-sm leading-7 text-[#687780]">
-                  Give our team a call and we'll be happy to discuss
+                  Give our team a call and we&apos;ll be happy to discuss
                   your enquiry.
                 </p>
                 <a
@@ -456,12 +456,12 @@ export default function ContactPage() {
             <div className="mb-5 flex items-center gap-3">
               <span className="h-[2px] w-10 bg-[#FDD003]" />
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                When We're Available
+                When We&apos;re Available
               </span>
             </div>
 
             <h2 className="max-w-lg text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              We're here when
+              We&apos;re here when
               <span className="block text-[#17B1E7]">
                 you need us.
               </span>
