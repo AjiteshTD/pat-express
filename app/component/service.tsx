@@ -33,7 +33,7 @@ const services = [
     subtitle: "Simplifying your supply chain",
     description:
       "Flexible third-party logistics, warehousing and distribution solutions designed around your operations.",
-    image: "/images/about.webp",
+    image: "/images/service2.webp",
     href: "/services/third-party-logistics-company",
     icon: Warehouse,
   },
