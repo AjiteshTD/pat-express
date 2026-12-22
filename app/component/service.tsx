@@ -110,7 +110,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative overflow-hidden px-5 py-24 sm:px-6 lg:py-32"
+      className="relative overflow-hidden px-5 py-24 sm:px-6 lg:py-32 bg-[#F7FAFC]"
     >
       {/* BACKGROUND EFFECTS */}
 
@@ -200,7 +200,7 @@ export default function Services() {
                         ? 1
                         : isSide
                           ? 0.72
-                          : 0.25
+                          : 0.55
                       : 0,
                     zIndex: 20 - Math.abs(offset),
                   }}

@@ -1,666 +1,725 @@
 
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  Truck,
-  Ship,
-  Plane,
+  ShieldCheck,
+  RefreshCw,
   Clock3,
   Globe2,
-  PackageCheck,
-  ShieldCheck,
-  MapPin,
   CheckCircle2,
-  ChevronDown,
-  Plus,
-  Minus,
-  Boxes,
-  FileCheck,
+  MapPin,
   Phone,
+  Truck,
+  Package,
+  Ship,
+  Plane,
+  Boxes,
+  MoveUpRight,
 } from "lucide-react";
 
-const freightServices = [
-  {
-    number: "01",
-    title: "Sea Freight",
-    subtitle: "Global cargo movement",
-    description:
-      "We provide international ocean freight solutions, coordinating FCL and LCL shipments across a wide range of industries.",
-    image:
-      "/images/services/Freight/sea.webp",
-    icon: Ship,
-    features: ["FCL shipments", "LCL shipments", "International cargo"],
-  },
-  {
-    number: "02",
-    title: "Air Freight",
-    subtitle: "When timing matters",
-    description:
-      "For shipments that need to reach their destination by air, we coordinate air freight solutions around your commercial requirements and delivery priorities.",
-    image:
-      "/images/services/Freight/air.webp",
-    icon: Plane,
-    features: ["Time-sensitive freight", "International air cargo", "Flexible solutions"],
-  },
-  {
-    number: "03",
-    title: "Road Freight",
-    subtitle: "Reliable ground transport",
-    description:
-      "Our road freight solutions support the movement of goods across Australian locations, helping businesses coordinate local and interstate deliveries.",
-    image:
-      "/images/services/Freight/fast.png",
-    icon: Truck,
-    features: ["Domestic transport", "Distribution support", "Delivery coordination"],
-  },
-];
+import Service from "@/app/component/service";
+import HowWeWork from "@/app/component/howwework";
 
 const benefits = [
   {
-    icon: Globe2,
-    title: "Domestic & International",
+    icon: ShieldCheck,
+    title: "Industry Experience",
     description:
-      "Freight forwarding support for shipments moving within Australia and across international routes.",
+      "Our team understands the practical demands of logistics and supply chain management.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Flexible Solutions",
+    description:
+      "Logistics services can be tailored to your business operations and changing requirements.",
   },
   {
     icon: Clock3,
-    title: "Time-Sensitive Deliveries",
+    title: "Operational Efficiency",
     description:
-      "Same-day and overnight delivery options for urgent freight requirements.",
+      "Streamlined workflows help reduce unnecessary complexity across storage and fulfilment.",
   },
   {
-    icon: PackageCheck,
-    title: "Flexible Freight Options",
+    icon: Globe2,
+    title: "Greater Visibility",
     description:
-      "Air, sea and road freight solutions to suit different cargo and business requirements.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Careful Coordination",
-    description:
-      "A considered approach to freight handling, documentation and delivery coordination.",
+      "Access useful information about stock, orders and shipments through modern systems.",
   },
 ];
 
-const faqs = [
-  {
-    question: "What types of freight forwarding services do you provide?",
-    answer:
-      "We offer air, sea and road freight forwarding services in Sydney and Brisbane, including warehousing, documentation and end-to-end logistics management.",
-  },
-  {
-    question: "Do you handle international freight shipments as well?",
-    answer:
-      "Yes. Our team manages domestic and international shipments, coordinating freight movements and relevant shipping requirements to support delivery.",
-  },
-  {
-    question: "How do you ensure safe handling of goods during transport?",
-    answer:
-      "We focus on appropriate handling procedures and work with transport partners to help ensure goods are moved securely and arrive in good condition.",
-  },
-  {
-    question: "Can you manage urgent or time-sensitive deliveries?",
-    answer:
-      "Yes. We offer same-day and overnight delivery options, as well as air freight solutions for shipments where timing is important. Availability depends on the shipment and destination.",
-  },
-  {
-    question: "What is the difference between FCL and LCL sea freight?",
-    answer:
-      "FCL (Full Container Load) refers to a shipment using an entire container, while LCL (Less than Container Load) allows cargo to share container space with other shipments.",
-  },
-  {
-    question: "Do you provide freight services between Australia and Vietnam?",
-    answer:
-      "Yes. PAT Express can assist with freight movements between Australia and Vietnam. Contact our team to discuss your shipment and specific requirements.",
-  },
-];
+/* =====================================================
+   ANIMATIONS
+===================================================== */
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
 };
 
+const fadeLeft = {
+  hidden: {
+    opacity: 0,
+    x: -40,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const fadeRight = {
+  hidden: {
+    opacity: 0,
+    x: 40,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+/* =====================================================
+   PAGE
+===================================================== */
+
 export default function FreightForwardingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
   return (
-    <main className="overflow-hidden bg-white text-black">
+    <main className="overflow-hidden bg-white">
 
-      {/* HERO SECTION */}
-<section className="relative flex min-h-[570px] items-center overflow-hidden bg-[#05070C]">
+      {/* =====================================================
+          HERO SECTION
+      ===================================================== */}
 
-  {/* Background Image */}
-  <div
-  className="absolute inset-0 bg-cover bg-center"
-  style={{
-    backgroundImage:
-      "url('/images/services/project/banner.webp')",
-  }}
-  />
+      <section className="relative flex min-h-[680px] items-center overflow-hidden ">
 
-  {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
+        <Image
+          src="/images/services/project/banner.webp"
+          alt="Freight forwarding and logistics"
+          fill
+          priority
+          unoptimized
+          className="object-cover opacity-50"
+        />
 
-  {/* Blue Decorative Shape */}
-  <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/35" />
 
-  {/* Bottom Yellow Accent */}
-  <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+        {/* Decorative shapes */}
 
-  {/* Hero Content */}
-  <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
+        <motion.div
+          animate={{ y: [0, -25, 0], rotate: [0, 5, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -right-32 top-20 h-[450px] w-[450px] rounded-full border border-[#17B1E7]/20"
+        />
 
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7 }}
-      className="max-w-3xl"
-    >
+        <motion.div
+          animate={{ y: [0, 20, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[15%] top-32 h-28 w-28 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5"
+        />
 
-      {/* Breadcrumb */}
-      <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
-        <Link href="/" className="transition hover:text-[#17B1E7]">
-          Home
-        </Link>
+        <div className="absolute -right-40 top-0 h-full w-[48%] skew-x-[-18deg] bg-[#17B1E7]/15" />
 
-        <span className="text-[#FFD600]">/</span>
+        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
 
-        <span className="text-[#17B1E7]">
-          Freight Forwarding
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 lg:px-10">
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            animate="visible"
+            className="max-w-3xl"
+          >
+
+            <motion.div
+              variants={fadeUp}
+              className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2.5"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+
+              <span className="text-sm font-semibold tracking-wide text-white">
+                FREIGHT FORWARDING SOLUTIONS
+              </span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeUp}
+              className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-7xl"
+            >
+              Moving Your Business
+
+              <span className="block text-[#17B1E7]">
+                Forward, Worldwide.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg"
+            >
+              Reliable freight forwarding solutions designed to keep your
+              business connected. From international shipping to local
+              distribution, PAT Express helps move your cargo with confidence.
+            </motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              className="mt-10 flex flex-wrap gap-4"
+            >
+
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+              >
+                Get a Quote
+
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+
+              <Link
+                href="#freight-introduction"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-7 py-4 font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10"
+              >
+                Explore Solutions
+                <ArrowRight size={18} />
+              </Link>
+
+            </motion.div>
+
+          </motion.div>
+
+        </div>
+
+        {/* Floating logistics icons */}
+
+        <motion.div
+          animate={{ y: [0, -12, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-20 right-[12%] hidden rounded-2xl border border-white/10 bg-[#101820]/80 p-5 text-[#17B1E7] shadow-2xl backdrop-blur-md lg:block"
+        >
+          <Ship size={32} />
+        </motion.div>
+
+        <motion.div
+          animate={{ y: [0, 14, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[5%] top-36 hidden rounded-2xl border border-white/10 bg-[#101820]/80 p-5 text-[#FFD600] shadow-2xl backdrop-blur-md lg:block"
+        >
+          <Package size={30} />
+        </motion.div>
+
+      </section>
+
+
+      {/* =====================================================
+          FREIGHT INTRODUCTION
+      ===================================================== */}
+
+      <section id="freight-introduction"
+        className="relative overflow-hidden bg-[#F5F8FA] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-16"
+      >
+
+        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#17B1E7]/5 blur-3xl" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+
+          {/* LEFT CONTENT */}
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+
+            <motion.span
+              variants={fadeUp}
+              className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
+              Freight Forwarding
+            </motion.span>
+
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl"
+            >
+              Connecting Your Cargo
+
+              <span className="text-[#17B1E7]">
+                {" "}To Every Destination.
+              </span>
+            </motion.h2>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 text-base leading-8 text-gray-600"
+            >
+              At PAT Express, we provide dependable freight forwarding and
+              transportation solutions to help businesses move goods
+              efficiently. We understand that every shipment matters, which
+              is why we focus on practical planning, clear communication and
+              reliable coordination.
+            </motion.p>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 text-base leading-8 text-gray-600"
+            >
+              Whether you are transporting goods domestically or managing
+              international freight, our team works to simplify the process
+              and provide a smooth experience from beginning to end.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="mt-9">
+
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#101820]"
+              >
+                Discuss Your Freight Needs
+
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+
+            </motion.div>
+
+          </motion.div>
+
+
+          {/* RIGHT IMAGE WITH FLOATING ELEMENTS */}
+
+          <motion.div
+            variants={fadeRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative px-3 pb-5"
+          >
+
+            {/* Yellow background shape */}
+
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-1 -left-2 h-40 w-40 rounded-2xl bg-[#FFD600]"
+            />
+
+            {/* Main image */}
+
+            <div className="relative h-[420px] overflow-hidden rounded-2xl shadow-xl sm:h-[500px]">
+
+              <Image
+                src="/images/services/Freight/soluction.webp"
+                alt="Freight forwarding logistics solutions"
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/25 to-transparent" />
+
+            </div>
+
+            {/* Floating information card */}
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -right-2 top-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:-right-6 sm:p-6"
+            >
+
+              <div className="flex items-center gap-3">
+
+                <div className="rounded-xl bg-[#17B1E7]/10 p-3 text-[#17B1E7]">
+                  <Truck size={28} />
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold text-gray-500">
+                    Your Logistics Partner
+                  </p>
+
+                  <p className="text-lg font-bold text-[#101820]">
+                    PAT Express
+                  </p>
+                </div>
+
+              </div>
+
+            </motion.div>
+
+            {/* Floating bottom badge */}
+
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-4 left-5 flex items-center gap-3 rounded-xl border border-gray-100 bg-white px-5 py-4 shadow-xl sm:left-10"
+            >
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFD600]/20 text-[#101820]">
+                <Package size={21} />
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-500">
+                  Freight made simpler
+                </p>
+                <p className="text-sm font-bold text-[#101820]">
+                  End-to-end support
+                </p>
+              </div>
+
+            </motion.div>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          WHAT WE OFFER / SERVICES
+      ===================================================== */}
+
+
+        <Service />
+
+
+      {/* =====================================================
+          WHY PAT EXPRESS
+      ===================================================== */}
+
+
+{/* WHY PAT EXPRESS SECTION */}
+
+<section className="relative overflow-hidden bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
+
+  {/* Background Decoration */}
+  <div className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.05] blur-[100px]" />
+
+  <div className="relative mx-auto max-w-7xl">
+
+    <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+
+      {/* LEFT CONTENT */}
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7 }}
+      >
+
+        <span className="mb-6 block text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
+          The PAT Express Difference
         </span>
-      </div>
 
-      {/* Heading */}
-      <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-        Freight forwarding
-        <span className="block text-[#17B1E7]">
-          that moves business.
-        </span>
-      </h1>
+        <h2 className="max-w-xl text-4xl font-bold leading-[1.18] tracking-tight sm:text-5xl">
+          More than storage.
+          <span className="mt-2 block text-[#17B1E7]">
+            A smarter way to move.
+          </span>
+        </h2>
 
-      {/* Description */}
-      <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
-        Reliable freight forwarding services in Sydney and Brisbane,
-        connecting your business to local and international
-        destinations through flexible transport solutions.
-      </p>
-
-      {/* Buttons */}
-      <div className="mt-10 flex flex-wrap items-center gap-4">
+        <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
+          Your logistics partner should make business operations easier.
+          PAT Express brings together practical logistics experience,
+          flexible services and technology to help support your supply chain.
+        </p>
 
         <Link
-          href="/contact"
-          className="group inline-flex items-center rounded-xl gap-3 bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+          href="/about"
+          className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#080E15] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
         >
-          Request a Quote
+          Work With PAT Express
 
           <ArrowUpRight
             size={19}
-            className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
           />
         </Link>
 
-        <a
-          href="tel:1300492798"
-          className="inline-flex items-center rounded-xl gap-3 border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
-        >
-          <Phone size={18} />
-          1300 492 798
-        </a>
+      </motion.div>
 
-      </div>
-    </motion.div>
+
+      {/* RIGHT BENEFIT CARDS */}
+
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.12,
+            },
+          },
+        }}
+        className="grid gap-5 sm:grid-cols-2"
+      >
+
+        {benefits.map((benefit) => {
+          const Icon = benefit.icon;
+
+          return (
+            <motion.div
+              key={benefit.title}
+              variants={{
+                hidden: {
+                  opacity: 0,
+                  y: 25,
+                },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    duration: 0.55,
+                    ease: "easeOut",
+                  },
+                },
+              }}
+              className="group min-h-[245px] rounded-xl border border-white/10 bg-[#141820] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/40 hover:bg-[#171D27] sm:p-7"
+            >
+
+              {/* ICON */}
+
+              <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                <Icon size={23} strokeWidth={2} />
+              </div>
+
+              {/* TITLE */}
+
+              <h3 className="text-lg font-bold tracking-tight text-white">
+                {benefit.title}
+              </h3>
+
+              {/* DESCRIPTION */}
+
+              <p className="mt-3 text-sm leading-7 text-white/65">
+                {benefit.description}
+              </p>
+
+            </motion.div>
+          );
+        })}
+
+      </motion.div>
+
+    </div>
+
   </div>
 </section>
 
-      {/* INTRODUCTION SECTION */}
-      <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2 lg:gap-20">
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="mb-6 flex items-center gap-3">
-              
 
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
-                Freight Solutions
-              </span>
-            </div>
+      {/* =====================================================
+          HOW WE WORK
+      ===================================================== */}
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Transportation &
-              <span className="text-[#17B1E7]">
-                {" "}distribution for all industries.
-              </span>
-            </h2>
+        <HowWeWork />
 
-            <p className="mt-7 text-base leading-8 text-black/65">
-              We provide reliable freight forwarding services in Sydney
-              and Brisbane for a wide range of industries and product
-              types. Our team coordinates transportation and distribution
-              with a focus on moving goods efficiently and securely.
-            </p>
-
-            <p className="mt-5 text-base leading-8 text-black/65">
-              From local transport to international shipping, our freight
-              forwarding solutions are designed to simplify supply chains
-              while supporting cost efficiency and accurate coordination.
-            </p>
-
-            <div className="mt-9 space-y-4">
-              {[
-                "Domestic and international freight",
-                "Air, sea and road transport options",
-                "Same-day and overnight delivery options",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2
-                    size={20}
-                    className="shrink-0 text-[#17B1E7]"
-                  />
-                  <span className="text-sm font-semibold text-black/75">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <img
-              src="/images/services/Freight/soluction.webp"
-              alt="Freight being loaded for transportation"
-              className="h-[390px] w-full object-cover sm:h-[500px] rounded-xl"
-            />
-
-            <div className="absolute -bottom-6 -left-3 bg-[#FFD600] p-6 sm:-left-6 sm:p-8 rounded-xl">
-              <p className="text-3xl font-bold text-black sm:text-4xl">
-                PAT Express
-              </p>
-              <p className="mt-2 text-xs font-bold uppercase tracking-[0.15em] text-black/65">
-                Freight & Logistics
-              </p>
-            </div>
-
-            <div className="absolute -right-3 -top-3 h-24 w-24 border-r-4 border-t-4 border-[#17B1E7] sm:-right-5 sm:-top-5" />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* DELIVERY SECTION */}
-      <section className="bg-[#F5F8FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative order-2 lg:order-1"
-          >
-            <img
-              src="/images/services/Freight/fast.png"
-              alt="Freight truck travelling at sunset"
-              className="h-[360px] w-full object-cover sm:h-[470px] rounded-xl"
-            />
-
-            <div className="absolute top-100 left-0 bg-[#17B1E7] px-7 py-5 sm:px-9 ">
-              <p className="text-2xl font-bold text-black">
-                Delivery that keeps
-                <br />
-                your business moving.
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
-            className="order-1 lg:order-2"
-          >
-            <div className="mb-6 flex items-center gap-3">
-              
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
-                Fast & Flexible
-              </span>
-            </div>
-
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Same-day &
-              <span className="text-[#17B1E7]">
-                {" "}overnight deliveries Australia-wide.
-              </span>
-            </h2>
-
-            <p className="mt-7 text-base leading-8 text-black/60">
-              When delivery deadlines matter, having the right freight
-              solution makes a difference. We offer same-day and overnight
-              delivery options across Sydney and surrounding regions,
-              helping businesses manage urgent transport requirements.
-            </p>
-
-            <p className="mt-5 text-base leading-8 text-black/60">
-              Our freight forwarding services are designed to support
-              reliable coordination, so you can manage time-sensitive
-              deliveries with greater confidence.
-            </p>
-
-            <div className="mt-9 grid grid-cols-2 gap-4">
-              <div className="border-l-4 border-[#17B1E7] bg-white p-5">
-                <Clock3 size={24} className="text-[#17B1E7]" />
-                <h3 className="mt-4 text-lg font-bold">Same Day</h3>
-                <p className="mt-2 text-xs leading-6 text-black/55">
-                  For urgent delivery requirements.
-                </p>
-              </div>
-
-              <div className="border-l-4 border-[#FFD600] bg-white p-5">
-                <Truck size={24} className="text-black" />
-                <h3 className="mt-4 text-lg font-bold">Overnight</h3>
-                <p className="mt-2 text-xs leading-6 text-black/55">
-                  For next-day delivery requirements.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* FREIGHT TYPES SECTION */}
-      <section className="bg-white px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-        <div className="mx-auto max-w-7xl">
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
-            className="mb-16 max-w-3xl"
-          >
-            <div className="mb-6 flex items-center gap-3">
   
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
-                Our Freight Services
-              </span>
-            </div>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              The right way to move
-              <span className="text-[#17B1E7]"> your freight.</span>
-            </h2>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-black/60">
-              Different shipments have different requirements. We provide
-              flexible freight forwarding options to help you move cargo
-              across local and international supply chains.
-            </p>
-          </motion.div>
+      {/* =====================================================
+          AUSTRALIA - VIETNAM TRADE LANE
+      ===================================================== */}
 
-          <div className="grid gap-7 md:grid-cols-3 ">
-            {freightServices.map((service, index) => {
-              const Icon = service.icon;
+      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
 
-              return (
-                <motion.div
-                  key={service.number}
-                  initial={{ opacity: 0, y: 35 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.12 }}
-                  className="group border border-black/10 bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl"
-                >
-                  <div className="relative h-[230px] overflow-hidden ">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent " />
+          {/* LEFT IMAGE */}
 
-                    <span className="absolute bottom-5 left-6 text-xs font-bold uppercase tracking-[0.2em] text-white">
-                      {service.subtitle}
-                    </span>
-
-                    <div className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center bg-[#FFD600] text-black">
-                      <Icon size={23} />
-                    </div>
-                  </div>
-
-                  <div className="p-7">
-                    <div className="mb-4 text-xs font-bold tracking-[0.2em] text-[#17B1E7]">
-                      {service.number}
-                    </div>
-
-                    <h3 className="text-2xl font-bold">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-7 text-black/60">
-                      {service.description}
-                    </p>
-
-                    <div className="mt-7 space-y-3 border-t border-black/10 pt-6">
-                      {service.features.map((feature) => (
-                        <div
-                          key={feature}
-                          className="flex items-center gap-3 text-sm font-medium text-black/70"
-                        >
-                          <CheckCircle2
-                            size={17}
-                            className="shrink-0 text-[#17B1E7]"
-                          />
-                          {feature}
-                        </div>
-                      ))}
-                    </div>
-
-                    <Link
-                      href="/contact"
-                      className="mt-8 inline-flex items-center gap-3 text-sm font-bold transition hover:text-[#17B1E7]"
-                    >
-                      Enquire Now
-                      <ArrowUpRight size={17} />
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* WHY PAT EXPRESS SECTION */}
-      <section className="bg-black px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-
-          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
+          <motion.div
+            variants={fadeLeft}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative px-3 pb-5"
+          >
 
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-              transition={{ duration: 0.7 }}
-            >
-              <div className="mb-6 flex items-center gap-3">
-              
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#FFD600]">
-                  The PAT Express Approach
-                </span>
-              </div>
-
-              <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-                Freight solutions
-                <span className="text-[#17B1E7]">
-                  {" "}built around your business.
-                </span>
-              </h2>
-
-              <p className="mt-7 text-base leading-8 text-white/60">
-                Managing freight involves more than moving goods from one
-                place to another. It requires coordination, communication
-                and an understanding of your business needs.
-              </p>
-
-              <Link
-                href="/about"
-                className="group mt-10 inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7] rounded-xl"
-              >
-                More About PAT Express
-                <ArrowUpRight size={18} />
-              </Link>
-            </motion.div>
-
-            <div className="grid gap-0 sm:grid-cols-2">
-              {benefits.map((benefit, index) => {
-                const Icon = benefit.icon;
-
-                return (
-                  <motion.div
-                    key={benefit.title}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="border-b border-r border-l border-t border-white/8 p-10 sm:p-08"
-                  >
-                    <div className="mb-7 flex h-12 w-12 items-center justify-center bg-[#17B1E7]/15 text-[#17B1E7]">
-                      <Icon size={24} />
-                    </div>
-
-                    <h3 className="text-lg font-bold">
-                      {benefit.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-7 text-white/55">
-                      {benefit.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AUSTRALIA - VIETNAM TRADE LANE */}
-      <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-32 ">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20 ">
-
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative"
-          >
-            <img
-              src="/images/services/Freight/International.jpg"
-              alt="International shipping port and container freight"
-              className="h-[390px] w-full object-cover sm:h-[510px] rounded-xl "
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -left-2 -top-2 h-32 w-32 rounded-2xl bg-[#17B1E7]"
             />
 
-            <div className="absolute bottom-6 left-6 flex items-center gap-3 bg-white px-5 py-4 shadow-lg rounded-xl">
-              <Globe2 size={24} className="text-[#17B1E7]" />
-              <span className="text-sm font-bold">
-                International Freight
-              </span>
+            <div className="relative h-[380px] overflow-hidden rounded-2xl shadow-xl sm:h-[460px]">
+
+              <Image
+                src="/images/services/Freight/International.jpg"
+                alt="International freight transportation"
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+
             </div>
+
+            {/* Floating location card */}
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-3 -right-2 rounded-xl bg-[#FFD600] p-5 shadow-xl sm:-right-6 sm:p-7"
+            >
+
+              <div className="flex items-center gap-3 text-[#101820]">
+
+                <MapPin size={26} />
+
+                <div>
+                  <p className="text-sm font-semibold">
+                    Connecting
+                  </p>
+
+                  <p className="font-bold">
+                    Australia & Vietnam
+                  </p>
+                </div>
+
+              </div>
+
+            </motion.div>
+
           </motion.div>
+
+
+          {/* RIGHT CONTENT */}
 
           <motion.div
+            variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <div className="mb-6 flex items-center gap-3 ">
-              
 
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7] ">
-                International Shipping
-              </span>
-            </div>
-
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Australia –
-              <span className="text-[#17B1E7]">
-                {" "}Vietnam trade lane.
-              </span>
-            </h2>
-
-            <p className="mt-7 text-base leading-8 text-black/60">
-              Shipping goods between Australia and Vietnam can involve
-              different transport, documentation and regulatory
-              requirements. PAT Express can assist businesses with
-              coordinating freight movements along this trade lane.
-            </p>
-
-            <p className="mt-5 text-base leading-8 text-black/60">
-              Our team can discuss your cargo, shipping requirements and
-              the support needed to coordinate your shipment.
-            </p>
-
-            <div className="mt-8 space-y-4">
-              <div className="flex items-center gap-3">
-                <MapPin size={19} className="text-[#17B1E7]" />
-                <span className="text-sm font-semibold">
-                  Australia to Vietnam
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <FileCheck size={19} className="text-[#17B1E7]" />
-                <span className="text-sm font-semibold">
-                  Shipping and documentation coordination
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Boxes size={19} className="text-[#17B1E7]" />
-                <span className="text-sm font-semibold">
-                  Cargo and freight requirements
-                </span>
-              </div>
-            </div>
-
-            <Link
-              href="/contact"
-              className="group mt-10 inline-flex items-center gap-3 bg-[#FFD600] px-7 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7] rounded-xl"
+            <motion.span
+              variants={fadeUp}
+              className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
             >
-              Enquire About This Trade Lane
-              <ArrowUpRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
+              International Freight
+            </motion.span>
+
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl"
+            >
+              Connecting
+
+              <span className="text-[#17B1E7]">
+                {" "}Australia & Vietnam.
+              </span>
+            </motion.h2>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 leading-8 text-gray-600"
+            >
+              PAT Express supports freight movement between Australia and
+              Vietnam, helping businesses coordinate their international
+              transportation requirements.
+            </motion.p>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 leading-8 text-gray-600"
+            >
+              Our team focuses on clear communication and dependable
+              coordination to help simplify cross-border freight movements
+              and support your supply chain.
+            </motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              className="mt-8 flex flex-col gap-4"
+            >
+
+              {[
+                "International freight coordination",
+                "Shipment planning and communication",
+                "Reliable logistics support",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3">
+
+                  <CheckCircle2
+                    size={21}
+                    className="shrink-0 text-[#17B1E7]"
+                  />
+
+                  <span className="font-medium text-[#101820]">
+                    {item}
+                  </span>
+
+                </div>
+              ))}
+
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="mt-10">
+
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#101820]"
+              >
+                Talk to Our Team
+
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+
+            </motion.div>
+
           </motion.div>
+
         </div>
+
       </section>
 
-  
 
     </main>
   );

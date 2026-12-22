@@ -1,9 +1,10 @@
 
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import Howwework from "@/app/component/howwework"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,13 +17,18 @@ import {
   Clock3,
   Globe2,
   Layers3,
-  ChevronDown,
-  Plus,
-  Minus,
   PackageCheck,
   RefreshCw,
   Phone,
+  MapPin,
+  CheckCircle2,
+  Plane,
+  Ship,
 } from "lucide-react";
+
+/* =====================================================
+   SERVICES
+===================================================== */
 
 const services = [
   {
@@ -64,10 +70,14 @@ const services = [
     number: "06",
     title: "Logistics Visibility",
     description:
-      "Use modern systems and real-time insights to monitor inventory, orders and shipment activity.",
+      "Use modern systems and useful insights to monitor inventory, orders and shipment activity.",
     icon: BarChart3,
   },
 ];
+
+/* =====================================================
+   BENEFITS
+===================================================== */
 
 const benefits = [
   {
@@ -96,6 +106,10 @@ const benefits = [
   },
 ];
 
+/* =====================================================
+   HOW WE WORK
+===================================================== */
+
 const steps = [
   {
     number: "01",
@@ -123,80 +137,151 @@ const steps = [
   },
 ];
 
-const faqs = [
-  {
-    question:
-      "How quickly can you handle order fulfilment in Sydney and Brisbane?",
-    answer:
-      "We offer efficient order fulfilment in Sydney and Brisbane. Our local warehouse operations and streamlined processes support timely order preparation, dispatch and delivery.",
-  },
-  {
-    question: "Can your 3PL services support eCommerce businesses?",
-    answer:
-      "Yes. Our 3PL solutions can support eCommerce operations through inventory management, order processing, packing and shipping coordination.",
-  },
-  {
-    question: "Do you provide real-time inventory tracking?",
-    answer:
-      "Our logistics systems provide inventory and shipment visibility, helping businesses monitor stock levels, orders and logistics activity.",
-  },
-  {
-    question: "How do you help reduce logistics costs?",
-    answer:
-      "We help businesses improve logistics efficiency through organised storage, streamlined workflows and distribution coordination. The right approach depends on your products and operational requirements.",
-  },
-  {
-    question: "Where are your 3PL services available?",
-    answer:
-      "PAT Express provides third-party logistics services for businesses in Sydney and Brisbane.",
-  },
-  {
-    question: "Can I customise a 3PL solution for my business?",
-    answer:
-      "Yes. We understand that every business has different logistics requirements. Contact our team to discuss your storage, fulfilment and distribution needs.",
-  },
-];
+/* =====================================================
+   ANIMATIONS
+===================================================== */
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0 },
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
 };
 
+const fadeLeft = {
+  hidden: {
+    opacity: 0,
+    x: -40,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const fadeRight = {
+  hidden: {
+    opacity: 0,
+    x: 40,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+/* =====================================================
+   THIRD PARTY LOGISTICS PAGE
+===================================================== */
+
 export default function ThirdPartyLogisticsPage() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
-
   return (
-    <main className="overflow-hidden bg-white text-[#111827]">
+    <main className="overflow-hidden bg-white text-[#101820]">
 
-      {/* HERO SECTION */}
-      <section className="relative  flex min-h-[570px] items-center overflow-hidden bg-[#05070C]  md:min-h-[620px]">
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/images/services/third/banner.jpg')",
-          }}
+      {/* =====================================================
+          HERO SECTION
+      ===================================================== */}
+
+      <section className="relative flex min-h-[620px] items-center overflow-hidden bg-[#05070C] lg:min-h-[680px]">
+
+        <Image
+          src="/images/services/third/banner.jpg"
+          alt="Third-party logistics and warehouse operations"
+          fill
+          priority
+          unoptimized
+          className="object-cover opacity-50"
         />
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/35" />
 
-        {/* Blue Decorative Shape */}
-        <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
+        {/* Blue decorative shape */}
 
-        {/* Bottom Yellow Accent */}
-        <div className="absolute bottom-0 left-0 h-2 w-40  bg-[#FFD600]" />
+        <div className="absolute -right-40 top-0 h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10" />
 
-        {/* Hero Content */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
+        {/* Animated circles */}
+
+        <motion.div
+          animate={{
+            y: [0, -20, 0],
+            rotate: [0, 5, 0],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[12%] top-20 hidden h-72 w-72 rounded-full border border-[#17B1E7]/20 lg:block"
+        />
+
+        <motion.div
+          animate={{ y: [0, 15, 0] }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[18%] top-32 hidden rounded-2xl border border-white/10 bg-white/5 p-5 text-[#FFD600] backdrop-blur-md lg:block"
+        >
+          <Warehouse size={30} />
+        </motion.div>
+
+        <motion.div
+          animate={{ y: [0, -12, 0] }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute bottom-28 right-[8%] hidden rounded-2xl border border-white/10 bg-white/5 p-5 text-[#17B1E7] backdrop-blur-md lg:block"
+        >
+          <Package size={30} />
+        </motion.div>
+
+        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+
+        {/* Hero content */}
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 lg:px-10">
+
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            variants={stagger}
+            initial="hidden"
+            animate="visible"
             className="max-w-3xl"
           >
+
             {/* Breadcrumb */}
-            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
+
+            <motion.div
+              variants={fadeUp}
+              className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65"
+            >
               <Link href="/" className="transition hover:text-[#17B1E7]">
                 Home
               </Link>
@@ -206,174 +291,326 @@ export default function ThirdPartyLogisticsPage() {
               <span className="text-[#17B1E7]">
                 Third-Party Logistics
               </span>
-            </div>
+            </motion.div>
+
+            {/* Label */}
+
+            <motion.div
+              variants={fadeUp}
+              className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2.5"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+
+              <span className="text-sm font-semibold tracking-wide text-white">
+                THIRD-PARTY LOGISTICS SOLUTIONS
+              </span>
+            </motion.div>
 
             {/* Heading */}
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              Simplify your
-              <span className="block text-[#17B1E7]">
-                supply chain.
-              </span>
-            </h1>
 
-            {/* Description */}
-            <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
-              Take control of your logistics with flexible 3PL solutions. From
-              warehousing and inventory management to order fulfilment and
-              distribution, PAT Express helps keep your business moving.
-            </p>
+            <motion.h1
+              variants={fadeUp}
+              className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-7xl"
+            >
+              Simplify Your
+
+              <span className="block text-[#17B1E7]">
+                Supply Chain.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg"
+            >
+              Take control of your logistics with flexible 3PL solutions.
+              From warehousing and inventory management to order fulfilment
+              and distribution, PAT Express helps keep your business moving.
+            </motion.p>
 
             {/* Buttons */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+
+            <motion.div
+              variants={fadeUp}
+              className="mt-10 flex flex-wrap gap-4"
+            >
+
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 Discuss Your Requirements
+
                 <ArrowUpRight
                   size={19}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-7 py-4 font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10"
               >
                 <Phone size={18} />
                 1300 492 798
               </a>
-            </div>
+
+            </motion.div>
+
           </motion.div>
+
         </div>
+
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="px-6 py-24 lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+
+      {/* =====================================================
+          INTRODUCTION
+      ===================================================== */}
+
+      <section className="relative overflow-hidden bg-[#F5F8FA] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-16">
+
+        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#17B1E7]/5 blur-3xl" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+
+          {/* LEFT CONTENT */}
+
           <motion.div
+            variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              
-              Logistics made simpler
-            </span>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#101827] sm:text-5xl">
-              Your supply chain.
+            <motion.span
+              variants={fadeUp}
+              className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
+              Logistics Made Simpler
+            </motion.span>
+
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl"
+            >
+              Your Supply Chain.
+
               <span className="block text-[#17B1E7]">
-                Our logistics expertise.
+                Our Logistics Expertise.
               </span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-7 text-base leading-8 text-gray-600">
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 text-base leading-8 text-gray-600"
+            >
               At PAT Express, we provide third-party logistics services in
               Sydney and Brisbane to help businesses manage their supply chain
               more efficiently.
-            </p>
+            </motion.p>
 
-            <p className="mt-5 text-base leading-8 text-gray-600">
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 text-base leading-8 text-gray-600"
+            >
               From secure warehouse facilities to inventory management, order
               fulfilment and transportation, our flexible 3PL solutions are
               designed to support your day-to-day operations.
-            </p>
+            </motion.p>
 
-            <p className="mt-5 text-base leading-8 text-gray-600">
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 text-base leading-8 text-gray-600"
+            >
               Whether you are growing your business or managing established
               operations, we work with you to coordinate the logistics behind
               your products.
-            </p>
+            </motion.p>
 
-            <Link
-              href="/contact"
-              className="group mt-9 inline-flex items-center gap-3 rounded-xl border border-[#17B1E7] px-6 py-3 text-sm font-bold text-[#101827] transition hover:bg-[#17B1E7] hover:text-black"
-            >
-              Talk to our logistics team
-              <ArrowRight
-                size={18}
-                className="transition-transform group-hover:translate-x-2"
-              />
-            </Link>
+            <motion.div variants={fadeUp} className="mt-9">
+
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#101820]"
+              >
+                Talk to Our Logistics Team
+
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+
+            </motion.div>
+
           </motion.div>
 
+
+          {/* RIGHT IMAGE */}
+
           <motion.div
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative"
-          >
-            <div className="absolute -left-5 -top-5 h-28 w-28 rounded-tl-xl border-l-4 border-t-4 border-[#FFD600]" />
-
-            <img
-              src="/images/services/third/supply.jpg"
-              alt="Modern warehouse storage and third-party logistics operations"
-              className="relative z-10 h-[360px] w-full rounded-xl object-cover object-center shadow-xl sm:h-[480px]"
-            />
-
-            <div className="absolute -bottom-5 -right-5 z-0 h-28 w-28 rounded-xl bg-[#17B1E7]" />
-
-            <div className="absolute bottom-0 left-0 z-20 max-w-[260px] rounded-xl bg-white p-6 shadow-xl sm:-left-8">
-              <p className="text-3xl font-bold text-[#17B1E7]">3PL</p>
-              <p className="mt-2 text-sm leading-6 text-gray-600">
-                Warehousing, fulfilment and logistics coordination in one
-                connected solution.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-[#F4F7FA] px-6 py-24 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <motion.div
+            variants={fadeRight}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-            className="mb-14 max-w-3xl"
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative px-3 pb-5"
           >
-            <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              
-              Our 3PL capabilities
+
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute -bottom-1 -left-2 h-40 w-40 rounded-2xl bg-[#FFD600]"
+            />
+
+            <div className="relative h-[420px] overflow-hidden rounded-2xl shadow-xl sm:h-[500px]">
+
+              <Image
+                src="/images/services/third/supply.jpg"
+                alt="Modern warehouse storage and logistics operations"
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/30 to-transparent" />
+
+            </div>
+
+            {/* Floating information card */}
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute -right-2 top-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:-right-6 sm:p-6"
+            >
+
+              <div className="flex items-center gap-3">
+
+                <div className="rounded-xl bg-[#17B1E7]/10 p-3 text-[#17B1E7]">
+                  <Warehouse size={28} />
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold text-gray-500">
+                    Complete Logistics
+                  </p>
+
+                  <p className="text-lg font-bold text-[#101820]">
+                    3PL Solutions
+                  </p>
+                </div>
+
+              </div>
+
+            </motion.div>
+
+            {/* Bottom floating badge */}
+
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{
+                duration: 4.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute -bottom-4 left-5 flex items-center gap-3 rounded-xl border border-gray-100 bg-white px-5 py-4 shadow-xl sm:left-10"
+            >
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFD600]/20 text-[#101820]">
+                <Boxes size={21} />
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-500">
+                  Smarter logistics
+                </p>
+
+                <p className="text-sm font-bold text-[#101820]">
+                  Connected Solutions
+                </p>
+              </div>
+
+            </motion.div>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          WHAT WE OFFER
+      ===================================================== */}
+
+      <section className="relative overflow-hidden bg-white pt-12 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+
+        <div className="pointer-events-none absolute right-0 top-20 h-64 w-64 rounded-full bg-[#17B1E7]/[0.04] blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="mb-12 max-w-3xl"
+          >
+
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              What We Offer
             </span>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#101827] sm:text-5xl">
-              Complete logistics support
-              <span className="block">for your business.</span>
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl">
+              Complete Logistics Support
+
+              <span className="block text-[#17B1E7]">
+                For Your Business.
+              </span>
             </h2>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-gray-600">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-gray-600">
               Bring your key logistics activities together with services
               designed to support the movement and management of your goods.
             </p>
+
           </motion.div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
+
+          {/* SERVICE CARDS */}
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+
+            {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <motion.div
                   key={service.number}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
                   variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.07 }}
-                  className="group relative min-h-[280px] overflow-hidden rounded-xl border border-gray-200 bg-white p-8 transition duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
+                  className="group relative min-h-[280px] overflow-hidden rounded-xl border border-gray-200 bg-white p-8 transition-all duration-500 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
                 >
-                  <div className="absolute right-7 top-7 rounded-xl text-5xl font-bold text-gray-100 transition group-hover:text-[#17B1E7]/10">
-                    {service.number}
-                  </div>
 
-                  <div className="relative flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7] transition group-hover:bg-[#17B1E7] group-hover:text-white">
+                  <span className="absolute right-7 top-5 text-5xl font-bold text-gray-100 transition-colors duration-300 group-hover:text-[#17B1E7]/10">
+                    {service.number}
+                  </span>
+
+                  <div className="relative flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
                     <Icon size={27} strokeWidth={1.8} />
                   </div>
 
@@ -385,168 +622,160 @@ export default function ThirdPartyLogisticsPage() {
                     {service.description}
                   </p>
 
-                  <div className="absolute bottom-0 left-0 h-1 w-0 rounded-tr-xl bg-[#FFD600] transition-all duration-300 group-hover:w-full" />
+                  <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#FFD600] transition-all duration-500 group-hover:w-full" />
+
+                  <ArrowUpRight
+                    size={20}
+                    className="absolute bottom-7 right-7 text-gray-300 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#17B1E7]"
+                  />
+
                 </motion.div>
               );
             })}
-          </div>
-        </div>
-      </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="bg-[#080D14] px-6 py-24 text-white lg:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.9fr_1.1fr]">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              
-              The PAT Express difference
-            </span>
-
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              More than storage.
-              <span className="block text-[#17B1E7]">
-                A smarter way to move.
-              </span>
-            </h2>
-
-            <p className="mt-7 text-base leading-8 text-white/60">
-              Your logistics partner should make business operations easier.
-              PAT Express brings together practical logistics experience,
-              flexible services and technology to help support your supply
-              chain.
-            </p>
-
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#101827] transition hover:bg-white"
-            >
-              Work With PAT Express
-              <ArrowUpRight size={18} />
-            </Link>
           </motion.div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            {benefits.map((benefit, index) => {
-              const Icon = benefit.icon;
-
-              return (
-                <motion.div
-                  key={benefit.title}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-7 transition duration-300 hover:border-[#17B1E7] hover:bg-white/[0.07]"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7]">
-                    <Icon size={24} />
-                  </div>
-
-                  <h3 className="mt-6 text-xl font-bold">
-                    {benefit.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-white/60">
-                    {benefit.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
+
       </section>
 
-      {/* PROCESS */}
-      <section className="px-6 py-24 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <span className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              
-              How we work
-              
-            </span>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#101827] sm:text-5xl">
-              A more connected
-              <span className="block">logistics process.</span>
-            </h2>
+   
+{/* WHY CHOOSE US - PAT EXPRESS APPROACH */}
 
-            <p className="mt-5 text-base leading-8 text-gray-600">
-              We take a practical approach to understanding your business and
-              coordinating the logistics services you need.
-            </p>
-          </div>
+<section className="relative overflow-hidden bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative rounded-xl border border-gray-100 bg-white p-7 pt-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#17B1E7] hover:shadow-lg"
-              >
-                <div className="mb-6 flex items-center justify-between">
-                  <span className="text-5xl font-bold tracking-tight text-[#17B1E7]/20">
-                    {step.number}
-                  </span>
+  {/* Animated Background Glow */}
+  <motion.div
+    animate={{
+      scale: [1, 1.15, 1],
+      opacity: [0.4, 0.7, 0.4],
+    }}
+    transition={{
+      duration: 8,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.07] blur-[100px]"
+  />
 
-                  {index !== steps.length - 1 && (
-                    <ArrowRight
-                      size={22}
-                      className="hidden text-[#FFD600] lg:block"
-                    />
-                  )}
-                </div>
+  <div className="relative mx-auto max-w-7xl">
 
-                <h3 className="text-xl font-bold text-[#101827]">
-                  {step.title}
-                </h3>
+    <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
 
-                <p className="mt-4 text-sm leading-7 text-gray-600">
-                  {step.description}
-                </p>
+      {/* LEFT CONTENT */}
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        <span className="mb-6 block text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
+          The PAT Express Approach
+        </span>
 
-                <div className="mt-7 h-1 w-12 rounded-full bg-[#17B1E7] transition-all duration-300 hover:w-full" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+        <h2 className="max-w-xl text-4xl font-bold leading-[1.18] tracking-tight sm:text-5xl">
+          Logistics solutions
+          <span className="text-[#17B1E7]">
+            {" "}built around your business.
+          </span>
+        </h2>
 
-      {/* LOCATION SECTION */}
-      <section className="relative overflow-hidden bg-[#080D14] px-6 py-24 text-white lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+        <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
+          Managing logistics involves more than storing and moving
+          products. It requires coordination, communication and an
+          understanding of your business needs.
+        </p>
+
+        <Link
+          href="/about"
+          className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#080E15] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+        >
+          More About PAT Express
+
+          <ArrowUpRight
+            size={19}
+            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </Link>
+      </motion.div>
+
+      {/* RIGHT BENEFIT CARDS */}
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        className="grid gap-0 sm:grid-cols-2"
+      >
+        {benefits.map((benefit) => {
+          const Icon = benefit.icon;
+
+          return (
+            <motion.div
+              key={benefit.title}
+              variants={fadeUp}
+              className="group min-h-[245px] rounded-xl border border-white/10 bg-[#141820] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/40 hover:bg-[#171D27] sm:p-7"
+            >
+              <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                <Icon size={24} />
+              </div>
+
+              <h3 className="text-lg font-bold text-white">
+                {benefit.title}
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-white/55">
+                {benefit.description}
+              </p>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+
+    </div>
+  </div>
+</section>
+
+
+
+      {/* =====================================================
+          HOW WE WORK
+      ===================================================== */}
+
+   <Howwework />
+
+
+      {/* =====================================================
+          SERVICE LOCATIONS
+      ===================================================== */}
+
+      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
 
           {/* LEFT CONTENT */}
+
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            variants={fadeLeft}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <span className="mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              
+
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
               Our Service Locations
             </span>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Connecting businesses
+            <h2 className="mt-5 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl">
+              Connecting Businesses
+
               <span className="block text-[#17B1E7]">
-                through smarter logistics.
+                Through Smarter Logistics.
               </span>
             </h2>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/65">
+            <p className="mt-7 max-w-xl text-base leading-8 text-gray-600">
               PAT Express supports businesses in Sydney and Brisbane with
               practical third-party logistics solutions. From warehousing and
               inventory management to order fulfilment and distribution, we
@@ -554,90 +783,163 @@ export default function ThirdPartyLogisticsPage() {
             </p>
 
             {/* LOCATIONS */}
+
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              <div className="group rounded-xl border border-white/15 bg-white/[0.04] p-6 transition duration-300 hover:border-[#17B1E7] hover:bg-white/[0.07]">
+
+              <motion.div
+                whileHover={{ y: -5 }}
+                className="group rounded-xl border border-gray-200 bg-[#F5F8FA] p-6 transition-all duration-300 hover:border-[#17B1E7] hover:shadow-lg"
+              >
+
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">
+
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-gray-400">
                     Location 01
                   </span>
-                  <Warehouse size={22} className="text-[#17B1E7]" />
+
+                  <Warehouse size={23} className="text-[#17B1E7]" />
+
                 </div>
 
-                <h3 className="mt-5 text-2xl font-bold">Sydney</h3>
+                <h3 className="mt-5 text-2xl font-bold text-[#101820]">
+                  Sydney
+                </h3>
 
-                <p className="mt-2 text-sm leading-6 text-white/55">
+                <p className="mt-2 text-sm leading-6 text-gray-600">
                   Warehousing and logistics support for businesses.
                 </p>
 
                 <div className="mt-5 h-[2px] w-10 rounded-full bg-[#17B1E7] transition-all duration-300 group-hover:w-full" />
-              </div>
 
-              <div className="group rounded-xl border border-white/15 bg-white/[0.04] p-6 transition duration-300 hover:border-[#FFD600] hover:bg-white/[0.07]">
+              </motion.div>
+
+
+              <motion.div
+                whileHover={{ y: -5 }}
+                className="group rounded-xl border border-gray-200 bg-[#F5F8FA] p-6 transition-all duration-300 hover:border-[#FFD600] hover:shadow-lg"
+              >
+
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">
+
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-gray-400">
                     Location 02
                   </span>
-                  <Globe2 size={22} className="text-[#FFD600]" />
+
+                  <Globe2 size={23} className="text-[#FFD600]" />
+
                 </div>
 
-                <h3 className="mt-5 text-2xl font-bold">Brisbane</h3>
+                <h3 className="mt-5 text-2xl font-bold text-[#101820]">
+                  Brisbane
+                </h3>
 
-                <p className="mt-2 text-sm leading-6 text-white/55">
+                <p className="mt-2 text-sm leading-6 text-gray-600">
                   Flexible logistics solutions for growing operations.
                 </p>
 
                 <div className="mt-5 h-[2px] w-10 rounded-full bg-[#FFD600] transition-all duration-300 group-hover:w-full" />
-              </div>
+
+              </motion.div>
+
             </div>
 
             <Link
               href="/contact"
-              className="group mt-9 inline-flex items-center gap-3 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7] hover:text-black"
+              className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#101820]"
             >
-              Discuss Your Logistics Requirements
-              <ArrowRight
-                size={18}
-                className="transition-transform group-hover:translate-x-2"
+              Discuss Your Requirements
+
+              <ArrowUpRight
+                size={19}
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </Link>
+
           </motion.div>
 
-          {/* RIGHT IMAGE */}
-          <motion.div
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="relative"
-          >
-            <div className="absolute -right-4 -top-4 h-32 w-32 rounded-tr-xl border-r-2 border-t-2 border-[#17B1E7]" />
 
-            <div className="relative overflow-hidden rounded-xl shadow-xl">
-              <img
+          {/* RIGHT IMAGE */}
+
+          <motion.div
+            variants={fadeRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="relative px-3 pb-5"
+          >
+
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute -right-2 -top-2 h-32 w-32 rounded-2xl bg-[#17B1E7]"
+            />
+
+            <div className="relative h-[420px] overflow-hidden rounded-2xl shadow-xl sm:h-[540px]">
+
+              <Image
                 src="/images/services/third/connecting.jpg"
                 alt="PAT Express logistics operations"
-                className="h-[420px] w-full object-cover sm:h-[540px]"
+                fill
+                unoptimized
+                className="object-cover transition-transform duration-700 hover:scale-105"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#080D14]/75 via-transparent to-transparent" />
 
               <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-9">
+
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600]">
                   PAT Express
                 </span>
 
-                <h3 className="mt-3 max-w-md text-3xl font-bold leading-tight sm:text-4xl">
-                  Logistics that keep your business moving.
+                <h3 className="mt-3 max-w-md text-3xl font-bold leading-tight text-white sm:text-4xl">
+                  Logistics That Keep Your Business Moving.
                 </h3>
+
               </div>
+
             </div>
 
-            <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-bl-xl border-b-2 border-l-2 border-[#FFD600]" />
+            {/* Floating badge */}
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute -bottom-4 -left-2 flex items-center gap-3 rounded-xl bg-white p-4 shadow-xl sm:-left-6 sm:p-5"
+            >
+
+              <div className="rounded-xl bg-[#FFD600]/20 p-3 text-[#101820]">
+                <MapPin size={23} />
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-500">
+                  Supporting Businesses
+                </p>
+
+                <p className="font-bold text-[#101820]">
+                  Sydney & Brisbane
+                </p>
+              </div>
+
+            </motion.div>
+
           </motion.div>
+
         </div>
+
       </section>
 
-    
+
+
 
     </main>
   );
