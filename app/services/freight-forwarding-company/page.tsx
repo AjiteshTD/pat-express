@@ -13,13 +13,12 @@ import {
   Globe2,
   CheckCircle2,
   MapPin,
-  Phone,
   Truck,
   Package,
   Ship,
   Plane,
   Boxes,
-  MoveUpRight,
+  Warehouse,
 } from "lucide-react";
 
 import Service from "@/app/component/service";
@@ -52,220 +51,250 @@ const benefits = [
   },
 ];
 
-/* =====================================================
-   ANIMATIONS
-===================================================== */
-
 const fadeUp = {
-  hidden: {
-    opacity: 0,
-    y: 35,
-  },
+  hidden: { opacity: 0, y: 35 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.7,
-      ease: "easeOut" as const,
-    },
+    transition: { duration: 0.7, ease: "easeOut" as const },
   },
 };
 
 const fadeLeft = {
-  hidden: {
-    opacity: 0,
-    x: -40,
-  },
+  hidden: { opacity: 0, x: -40 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut" as const,
-    },
+    transition: { duration: 0.8, ease: "easeOut" as const },
   },
 };
 
 const fadeRight = {
-  hidden: {
-    opacity: 0,
-    x: 40,
-  },
+  hidden: { opacity: 0, x: 40 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut" as const,
-    },
+    transition: { duration: 0.8, ease: "easeOut" as const },
   },
 };
 
 const stagger = {
   hidden: {},
   visible: {
-    transition: {
-      staggerChildren: 0.15,
-    },
+    transition: { staggerChildren: 0.15 },
   },
 };
 
-/* =====================================================
-   PAGE
-===================================================== */
+const viewport = { once: true, amount: 0.2 };
 
 export default function FreightForwardingPage() {
   return (
     <main className="service-detail-page overflow-hidden bg-white">
 
-      {/* =====================================================
-          HERO SECTION
-      ===================================================== */}
+      {/* HERO SECTION */}
 
-      <section className="service-page-hero relative flex items-center overflow-hidden">
+    
+{/* HERO SECTION */}
 
-        <Image
-          src="/images/services/Freight/banner.webp"
-          alt="Freight forwarding and logistics"
-          fill
-          priority
-          unoptimized
-          className="object-cover opacity-50"
-        />
+<section className="relative flex min-h-[1200px] items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/35" />
+  {/* Background Image */}
 
-        {/* Decorative shapes */}
+  <Image
+    src="/images/services/Freight/banner.webp"
+    alt="Freight forwarding and logistics"
+    fill
+    priority
+    unoptimized
+    className="object-cover opacity-80"
+  />
 
-        <motion.div
-          animate={{ y: [0, -25, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -right-32 top-20 h-[450px] w-[450px] rounded-full border border-[#17B1E7]/20"
-        />
+  {/* Dark Overlay */}
 
-        <motion.div
-          animate={{ y: [0, 20, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[15%] top-32 h-28 w-28 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5"
-        />
+  <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/95 to-[#05070C]/65" />
 
-        <div className="absolute -right-40 top-0 h-full w-[48%] skew-x-[-18deg] bg-[#17B1E7]/15" />
+  {/* Background Decorations */}
 
-        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+  <motion.div
+    animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
+    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+    className="absolute -right-32 top-10 h-[400px] w-[400px] rounded-full border border-[#17B1E7]/20"
+  />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 lg:px-10">
+  <motion.div
+    animate={{ y: [0, 15, 0] }}
+    transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+    className="absolute right-[15%] top-24 h-24 w-24 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5"
+  />
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl"
-          >
+  <div className="absolute -right-40 top-0 h-full w-[48%] skew-x-[-18deg] bg-[#17B1E7]/15" />
 
-            <motion.div
-              variants={fadeUp}
-              className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2.5"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+  <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
 
-              <span className="text-sm font-semibold tracking-wide text-white">
-                FREIGHT FORWARDING SOLUTIONS
-              </span>
-            </motion.div>
+  {/* Hero Content */}
 
-            <motion.h1
-              variants={fadeUp}
-              className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-7xl"
-            >
-              Moving Your Business
+  <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:px-10 lg:py-20">
 
-              <span className="block text-[#17B1E7]">
-                Forward, Worldwide.
-              </span>
-            </motion.h1>
+    {/* LEFT CONTENT */}
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg"
-            >
-              Reliable freight forwarding solutions designed to keep your
-              business connected. From international shipping to local
-              distribution, PAT Express helps move your cargo with confidence.
-            </motion.p>
+    <motion.div
+      variants={stagger}
+      initial="hidden"
+      animate="visible"
+      className="max-w-4xl"
+    >
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-10 flex flex-wrap gap-4"
-            >
+      {/* Label */}
 
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-              >
-                Get a Quote
+      <motion.div
+        variants={fadeUp}
+        className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
+      >
+        <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
 
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
+        <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
+          FREIGHT FORWARDING SOLUTIONS
+        </span>
+      </motion.div>
 
-              <Link
-                href="#freight-introduction"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-7 py-4 font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10"
-              >
-                Explore Solutions
-                <ArrowRight size={18} />
-              </Link>
+      {/* Heading */}
 
-            </motion.div>
+      <motion.h1
+        variants={fadeUp}
+        className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px] xl:text-[66px]"
+      >
+        <span className="block whitespace-nowrap">
+          Moving Your Business
+        </span>
 
-          </motion.div>
+        <span className="block whitespace-nowrap text-[#17B1E7]">
+          Forward, Worldwide.
+        </span>
+      </motion.h1>
 
-        </div>
+      {/* Description */}
 
-        {/* Floating logistics icons */}
+      <motion.p
+        variants={fadeUp}
+        className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
+      >
+        Reliable freight forwarding solutions designed to keep your
+        business connected. From international shipping to local
+        distribution, PAT Express helps move your cargo with confidence.
+      </motion.p>
 
-        <motion.div
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-20 right-[12%] hidden rounded-2xl border border-white/10 bg-[#101820]/80 p-5 text-[#17B1E7] shadow-2xl backdrop-blur-md lg:block"
-        >
-          <Ship size={32} />
-        </motion.div>
+      {/* Buttons */}
 
-        <motion.div
-          animate={{ y: [0, 14, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[5%] top-36 hidden rounded-2xl border border-white/10 bg-[#101820]/80 p-5 text-[#FFD600] shadow-2xl backdrop-blur-md lg:block"
-        >
-          <Package size={30} />
-        </motion.div>
-
-      </section>
-
-
-      {/* =====================================================
-          FREIGHT INTRODUCTION
-      ===================================================== */}
-
-      <section id="freight-introduction"
-        className="relative overflow-hidden bg-[#F5F8FA] pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-16"
+      <motion.div
+        variants={fadeUp}
+        className="mt-8 flex flex-wrap gap-4"
       >
 
+        <Link
+          href="/contact"
+          className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 text-sm font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:px-7 sm:py-4 sm:text-base"
+        >
+          Get a Quote
+
+          <ArrowUpRight
+            size={19}
+            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </Link>
+
+        <Link
+          href="#freight-introduction"
+          className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:px-7 sm:py-4 sm:text-base"
+        >
+          Explore Solutions
+
+          <ArrowRight size={18} />
+        </Link>
+
+      </motion.div>
+
+    </motion.div>
+
+    {/* RIGHT SIDE - FLOATING ICONS ONLY */}
+
+    <div className="relative hidden h-[340px] items-center justify-center lg:flex">
+
+      {/* Main Truck Icon */}
+
+      <motion.div
+        animate={{ y: [0, -12, 0], rotate: [0, -3, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 flex h-36 w-36 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)]"
+      >
+        <Truck size={85} strokeWidth={1.2} />
+      </motion.div>
+
+      {/* Package Icon */}
+
+      <motion.div
+        animate={{ y: [0, -12, 0], rotate: [0, 8, 0] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute right-10 top-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/10 text-[#FFD600]"
+      >
+        <Package size={32} strokeWidth={1.5} />
+      </motion.div>
+
+      {/* Ship Icon */}
+
+      <motion.div
+        animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-8 left-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7]"
+      >
+        <Ship size={32} strokeWidth={1.5} />
+      </motion.div>
+
+      {/* Plane Icon */}
+
+      <motion.div
+        animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-2 right-12 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white"
+      >
+        <Plane size={27} strokeWidth={1.5} />
+      </motion.div>
+
+      {/* Decorative Dots */}
+
+      <span className="absolute left-16 top-12 h-3 w-3 rounded-full bg-[#FFD600]" />
+
+      <span className="absolute right-0 top-40 h-2 w-2 rounded-full bg-[#17B1E7]" />
+
+      <span className="absolute bottom-20 right-28 h-2.5 w-2.5 rounded-full bg-[#FFD600]" />
+
+      {/* Orbit Circles */}
+
+      <div className="absolute h-[260px] w-[260px] rounded-full border border-dashed border-white/10" />
+
+      <div className="absolute h-[330px] w-[330px] rounded-full border border-white/5" />
+
+    </div>
+
+  </div>
+</section>
+
+
+      {/* FREIGHT INTRODUCTION */}
+
+      <section
+        id="freight-introduction"
+        className="relative overflow-hidden bg-[#F5F8FA] py-20 sm:py-24 lg:py-28"
+      >
         <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#17B1E7]/5 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
-
-          {/* LEFT CONTENT */}
 
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={viewport}
           >
-
             <motion.span
               variants={fadeUp}
               className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
@@ -278,7 +307,6 @@ export default function FreightForwardingPage() {
               className="mt-5 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl"
             >
               Connecting Your Cargo
-
               <span className="text-[#17B1E7]">
                 {" "}To Every Destination.
               </span>
@@ -305,46 +333,35 @@ export default function FreightForwardingPage() {
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9">
-
               <Link
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#101820]"
               >
                 Discuss Your Freight Needs
-
                 <ArrowUpRight
                   size={19}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
-
             </motion.div>
-
           </motion.div>
 
-
-          {/* RIGHT IMAGE WITH FLOATING ELEMENTS */}
+          {/* INTRO IMAGE */}
 
           <motion.div
             variants={fadeRight}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={viewport}
             className="relative px-3 pb-5"
           >
-
-            {/* Yellow background shape */}
-
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -bottom-1 -left-2 h-40 w-40 rounded-2xl bg-[#FFD600]"
             />
 
-            {/* Main image */}
-
             <div className="relative h-[420px] overflow-hidden rounded-2xl shadow-xl sm:h-[500px]">
-
               <Image
                 src="/images/services/Freight/soluction.webp"
                 alt="Freight forwarding logistics solutions"
@@ -352,51 +369,37 @@ export default function FreightForwardingPage() {
                 unoptimized
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
-
               <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/25 to-transparent" />
-
             </div>
-
-            {/* Floating information card */}
 
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -right-2 top-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:-right-6 sm:p-6"
             >
-
               <div className="flex items-center gap-3">
-
                 <div className="rounded-xl bg-[#17B1E7]/10 p-3 text-[#17B1E7]">
                   <Truck size={28} />
                 </div>
-
                 <div>
                   <p className="text-xs font-semibold text-gray-500">
                     Your Logistics Partner
                   </p>
-
                   <p className="text-lg font-bold text-[#101820]">
                     PAT Express
                   </p>
                 </div>
-
               </div>
-
             </motion.div>
-
-            {/* Floating bottom badge */}
 
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -bottom-4 left-5 flex items-center gap-3 rounded-xl border border-gray-100 bg-white px-5 py-4 shadow-xl sm:left-10"
             >
-
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFD600]/20 text-[#101820]">
                 <Package size={21} />
               </div>
-
               <div>
                 <p className="text-xs text-gray-500">
                   Freight made simpler
@@ -405,179 +408,123 @@ export default function FreightForwardingPage() {
                   End-to-end support
                 </p>
               </div>
-
             </motion.div>
-
           </motion.div>
-
         </div>
-
       </section>
 
+      {/* SERVICES */}
 
-      {/* =====================================================
-          WHAT WE OFFER / SERVICES
-      ===================================================== */}
+      <Service />
 
+      {/* WHY PAT EXPRESS */}
 
-        <Service />
+      <section className="relative overflow-hidden bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.05] blur-[100px]" />
 
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
 
-      {/* =====================================================
-          WHY PAT EXPRESS
-      ===================================================== */}
-
-
-{/* WHY PAT EXPRESS SECTION */}
-
-<section className="relative overflow-hidden bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
-
-  {/* Background Decoration */}
-  <div className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.05] blur-[100px]" />
-
-  <div className="relative mx-auto max-w-7xl">
-
-    <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-
-      {/* LEFT CONTENT */}
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7 }}
-      >
-
-        <span className="mb-6 block text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
-          The PAT Express Difference
-        </span>
-
-        <h2 className="max-w-xl text-4xl font-bold leading-[1.18] tracking-tight sm:text-5xl">
-          More than storage.
-          <span className="mt-2 block text-[#17B1E7]">
-            A smarter way to move.
-          </span>
-        </h2>
-
-        <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
-          Your logistics partner should make business operations easier.
-          PAT Express brings together practical logistics experience,
-          flexible services and technology to help support your supply chain.
-        </p>
-
-        <Link
-          href="/about"
-          className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#080E15] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-        >
-          Work With PAT Express
-
-          <ArrowUpRight
-            size={19}
-            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-          />
-        </Link>
-
-      </motion.div>
-
-
-      {/* RIGHT BENEFIT CARDS */}
-
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
-        variants={{
-          hidden: {},
-          visible: {
-            transition: {
-              staggerChildren: 0.12,
-            },
-          },
-        }}
-        className="grid gap-5 sm:grid-cols-2"
-      >
-
-        {benefits.map((benefit) => {
-          const Icon = benefit.icon;
-
-          return (
             <motion.div
-              key={benefit.title}
-              variants={{
-                hidden: {
-                  opacity: 0,
-                  y: 25,
-                },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: {
-                    duration: 0.55,
-                    ease: "easeOut",
-                  },
-                },
-              }}
-              className="group min-h-[245px] rounded-xl border border-white/10 bg-[#141820] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/40 hover:bg-[#171D27] sm:p-7"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewport}
+              transition={{ duration: 0.7 }}
             >
+              <span className="mb-6 block text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
+                The PAT Express Difference
+              </span>
 
-              {/* ICON */}
+              <h2 className="max-w-xl text-4xl font-bold leading-[1.18] tracking-tight sm:text-5xl">
+                More than storage.
+                <span className="mt-2 block text-[#17B1E7]">
+                  A smarter way to move.
+                </span>
+              </h2>
 
-              <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
-                <Icon size={23} strokeWidth={2} />
-              </div>
-
-              {/* TITLE */}
-
-              <h3 className="text-lg font-bold tracking-tight text-white">
-                {benefit.title}
-              </h3>
-
-              {/* DESCRIPTION */}
-
-              <p className="mt-3 text-sm leading-7 text-white/65">
-                {benefit.description}
+              <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
+                Your logistics partner should make business operations easier.
+                PAT Express brings together practical logistics experience,
+                flexible services and technology to help support your supply chain.
               </p>
 
+              <Link
+                href="/about"
+                className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#080E15] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+              >
+                Work With PAT Express
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
             </motion.div>
-          );
-        })}
 
-      </motion.div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: 0.12 },
+                },
+              }}
+              className="grid gap-5 sm:grid-cols-2"
+            >
+              {benefits.map((benefit) => {
+                const Icon = benefit.icon;
 
-    </div>
+                return (
+                  <motion.div
+                    key={benefit.title}
+                    variants={{
+                      hidden: { opacity: 0, y: 25 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: { duration: 0.55, ease: "easeOut" },
+                      },
+                    }}
+                    className="group min-h-[245px] rounded-2xl border border-white/10 bg-[#141820] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/40 hover:bg-[#171D27]"
+                  >
+                    <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                      <Icon size={23} strokeWidth={2} />
+                    </div>
 
-  </div>
-</section>
+                    <h3 className="text-lg font-bold tracking-tight text-white">
+                      {benefit.title}
+                    </h3>
 
+                    <p className="mt-3 text-sm leading-7 text-white/65">
+                      {benefit.description}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
+      {/* HOW WE WORK */}
 
-      {/* =====================================================
-          HOW WE WORK
-      ===================================================== */}
+      <HowWeWork />
 
-        <HowWeWork />
-
-  
-
-
-      {/* =====================================================
-          AUSTRALIA - VIETNAM TRADE LANE
-      ===================================================== */}
+      {/* AUSTRALIA - VIETNAM TRADE LANE */}
 
       <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
-
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
 
-          {/* LEFT IMAGE */}
+          {/* IMAGE */}
 
           <motion.div
             variants={fadeLeft}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={viewport}
             className="relative px-3 pb-5"
           >
-
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -585,7 +532,6 @@ export default function FreightForwardingPage() {
             />
 
             <div className="relative h-[380px] overflow-hidden rounded-2xl shadow-xl sm:h-[460px]">
-
               <Image
                 src="/images/services/Freight/International.jpg"
                 alt="International freight transportation"
@@ -593,49 +539,32 @@ export default function FreightForwardingPage() {
                 unoptimized
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
-
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-
             </div>
-
-            {/* Floating location card */}
 
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -bottom-3 -right-2 rounded-xl bg-[#FFD600] p-5 shadow-xl sm:-right-6 sm:p-7"
             >
-
               <div className="flex items-center gap-3 text-[#101820]">
-
                 <MapPin size={26} />
-
                 <div>
-                  <p className="text-sm font-semibold">
-                    Connecting
-                  </p>
-
-                  <p className="font-bold">
-                    Australia & Vietnam
-                  </p>
+                  <p className="text-sm font-semibold">Connecting</p>
+                  <p className="font-bold">Australia & Vietnam</p>
                 </div>
-
               </div>
-
             </motion.div>
-
           </motion.div>
 
-
-          {/* RIGHT CONTENT */}
+          {/* CONTENT */}
 
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={viewport}
           >
-
             <motion.span
               variants={fadeUp}
               className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
@@ -648,7 +577,6 @@ export default function FreightForwardingPage() {
               className="mt-5 text-3xl font-bold leading-tight text-[#101820] sm:text-4xl lg:text-5xl"
             >
               Connecting
-
               <span className="text-[#17B1E7]">
                 {" "}Australia & Vietnam.
               </span>
@@ -676,50 +604,38 @@ export default function FreightForwardingPage() {
               variants={fadeUp}
               className="mt-8 flex flex-col gap-4"
             >
-
               {[
                 "International freight coordination",
                 "Shipment planning and communication",
                 "Reliable logistics support",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-
                   <CheckCircle2
                     size={21}
                     className="shrink-0 text-[#17B1E7]"
                   />
-
                   <span className="font-medium text-[#101820]">
                     {item}
                   </span>
-
                 </div>
               ))}
-
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-10">
-
               <Link
                 href="/contact"
                 className="group inline-flex items-center gap-3 rounded-xl bg-[#17B1E7] px-7 py-4 font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#101820]"
               >
                 Talk to Our Team
-
                 <ArrowUpRight
                   size={19}
                   className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
-
             </motion.div>
-
           </motion.div>
-
         </div>
-
       </section>
-
 
     </main>
   );

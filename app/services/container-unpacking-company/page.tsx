@@ -4,6 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Service from "@/app/component/service"
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,6 +21,8 @@ import {
   Phone,
   Package,
   ClipboardCheck,
+  Ship,
+  Plane,
 } from "lucide-react";
 
 import HowWeWork from "@/app/component/howwework";
@@ -171,191 +174,196 @@ function SectionHeading({
 export default function ContainerUnpackingPage() {
   return (
     <main className="service-detail-page overflow-hidden bg-white">
+
       {/* HERO SECTION */}
-      <section className="service-page-hero relative flex items-center overflow-hidden bg-[#05070C] px-5 text-white sm:px-8 lg:px-10">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/services/container/banner.jpg"
-            alt="Professional container unpacking services"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
+    
+<section
+  id="container-introduction"
+  className="relative flex min-h-[500px] items-center overflow-hidden bg-[#05070C] px-5 py-16 text-white sm:px-8 lg:min-h-[540px] lg:px-10 lg:py-20"
+>
+  {/* Background image */}
+  <div className="absolute inset-0">
+    <Image
+      src="/images/services/container/banner.jpg"
+      alt="Professional container unpacking services"
+      fill
+      priority
+      sizes="100vw"
+      className="object-cover opacity-25"
+    />
+
+    <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 via-transparent to-[#05070C]/20" />
+  </div>
+
+  {/* Background decoration */}
+  <div className="absolute -right-32 top-0 h-[600px] w-[420px] -skew-x-12 bg-[#17B1E7]/15 blur-3xl" />
+  <div className="absolute bottom-0 left-0 h-1.5 w-full bg-[#FFD600]" />
+
+  <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+
+    {/* Hero content */}
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={staggerContainer}
+    >
+      <motion.div variants={fadeUp}>
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFD600] backdrop-blur-md">
+          <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+          Container Unpacking Solutions
+        </span>
+      </motion.div>
+
+      <motion.h1
+        variants={fadeUp}
+        className="mt-7 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px] xl:text-[66px]"
+      >
+        <span className="block whitespace-nowrap">
+          Unpacking Made
+        </span>
+        <span className="block whitespace-nowrap text-[#17B1E7]">
+          Simple & Efficient.
+        </span>
+      </motion.h1>
+
+      <motion.p
+        variants={fadeUp}
+        className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
+      >
+        Simplify your supply chain with professional container unpacking
+        services across Sydney and Brisbane. From unloading and sorting
+        to storage and distribution, PAT Express helps keep your goods
+        moving.
+      </motion.p>
+
+      <motion.div
+        variants={fadeUp}
+        className="mt-9 flex flex-wrap gap-4"
+      >
+        <Link
+          href="/contact"
+          className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#080E15] transition hover:bg-white"
+        >
+          Get a Quote
+          <ArrowUpRight
+            size={19}
+            className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 via-transparent to-[#05070C]/20" />
+        </Link>
+
+        <a
+          href="#container-benefits"
+          className="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur-md transition hover:border-[#17B1E7] hover:bg-[#17B1E7]/15"
+        >
+          Explore Solutions
+          <ArrowRight size={18} className="text-[#17B1E7]" />
+        </a>
+      </motion.div>
+    </motion.div>
+
+    {/* Floating logistics icons */}
+    <div className="relative mx-auto hidden h-[430px] w-full max-w-[480px] lg:flex lg:items-center lg:justify-center">
+
+      {/* Orbit circles */}
+      <div className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#17B1E7]/20" />
+      <div className="absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFD600]/20" />
+
+      {/* Decorative dots */}
+      <div className="absolute left-[17%] top-[25%] h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_20px_#FFD600]" />
+      <div className="absolute right-[16%] top-[35%] h-2.5 w-2.5 rounded-full bg-[#17B1E7] shadow-[0_0_20px_#17B1E7]" />
+      <div className="absolute bottom-[22%] left-[30%] h-2 w-2 rounded-full bg-white/80" />
+      <div className="absolute bottom-[25%] right-[24%] h-3 w-3 rounded-full bg-[#FFD600]" />
+
+      {/* Main icon */}
+      <motion.div
+        animate={{ y: [0, -12, 0], rotate: [0, 2, 0] }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="relative z-10 flex h-48 w-48 items-center justify-center rounded-[36px] border border-[#17B1E7]/30 bg-[#17B1E7]/10 shadow-[0_0_80px_rgba(23,177,231,0.2)] backdrop-blur-xl"
+      >
+        <div className="flex h-28 w-28 items-center justify-center rounded-[30px] bg-[#17B1E7] text-white shadow-lg shadow-[#17B1E7]/30">
+          <Package size={62} strokeWidth={1.5} />
         </div>
+      </motion.div>
 
-        <div className="absolute -right-32 top-0 h-[600px] w-[420px] -skew-x-12 bg-[#17B1E7]/15 blur-3xl" />
+      {/* Warehouse icon */}
+      <motion.div
+        animate={{ y: [0, -12, 0] }}
+        transition={{
+          duration: 4.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute left-2 top-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-[#111923]/90 text-[#FFD600] shadow-2xl backdrop-blur-xl"
+      >
+        <Warehouse size={30} />
+      </motion.div>
 
-        <div className="absolute bottom-0 left-0 h-1.5 w-full bg-[#FFD600]" />
+      {/* Truck icon */}
+      <motion.div
+        animate={{ y: [0, 12, 0] }}
+        transition={{
+          duration: 5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute right-2 top-20 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-[#111923]/90 text-[#17B1E7] shadow-2xl backdrop-blur-xl"
+      >
+        <Truck size={30} />
+      </motion.div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            <motion.div variants={fadeUp}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFD600] backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
-                Container Unpacking Solutions
-              </span>
-            </motion.div>
+      {/* Boxes icon */}
+      <motion.div
+        animate={{ y: [0, -10, 0] }}
+        transition={{
+          duration: 4.8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-8 left-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-[#111923]/90 text-white shadow-2xl backdrop-blur-xl"
+      >
+        <Boxes size={30} />
+      </motion.div>
 
-            <motion.h1
-              variants={fadeUp}
-              className="mt-7 max-w-3xl text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-6xl xl:text-7xl"
-            >
-              Professional Container{" "}
-              <span className="text-[#17B1E7]">Unpacking</span> Services.
-            </motion.h1>
+      {/* Ship icon */}
+      <motion.div
+        animate={{ y: [0, 10, 0] }}
+        transition={{
+          duration: 5.2,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-4 right-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-[#111923]/90 text-[#FFD600] shadow-2xl backdrop-blur-xl"
+      >
+        <Ship size={30} />
+      </motion.div>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
-            >
-              Simplify your supply chain with professional container unpacking
-              services across Sydney and Brisbane. From unloading and sorting
-              to storage and distribution, PAT Express helps keep your goods
-              moving.
-            </motion.p>
+      {/* Plane icon */}
+      <motion.div
+        animate={{ y: [0, -8, 0], rotate: [0, 5, 0] }}
+        transition={{
+          duration: 5.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute right-[22%] top-0 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-[#111923]/90 text-white shadow-xl backdrop-blur-xl"
+      >
+        <Plane size={24} />
+      </motion.div>
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-9 flex flex-wrap gap-4"
-            >
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#080E15] transition hover:bg-white"
-              >
-                Request a Quote
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
+    </div>
+  </div>
+</section>
 
-              <a
-                href="tel:1300492798"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur-md transition hover:border-[#17B1E7] hover:bg-[#17B1E7]/15"
-              >
-                <Phone size={19} className="text-[#17B1E7]" />
-                1300 492 798
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* HERO FLOATING ICON CARDS */}
-          <div className="relative mx-auto hidden h-[430px] w-full max-w-[480px] lg:block">
-            <div className="absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#17B1E7]/20" />
-            <div className="absolute left-1/2 top-1/2 h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFD600]/20" />
-
-            <motion.div
-              animate={{ y: [0, -12, 0], rotate: [0, 2, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute left-1/2 top-1/2 flex h-48 w-48 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[36px] border border-[#17B1E7]/30 bg-[#17B1E7]/10 shadow-[0_0_80px_rgba(23,177,231,0.2)] backdrop-blur-xl"
-            >
-              <div className="flex flex-col items-center gap-4">
-                <div className="flex h-24 w-24 items-center justify-center rounded-[28px] bg-[#17B1E7] text-white shadow-lg shadow-[#17B1E7]/30">
-                  <Package size={54} strokeWidth={1.5} />
-                </div>
-                <span className="text-sm font-bold tracking-wide text-white">
-                  Container Unpacking
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 4.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute left-0 top-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD600] text-[#080E15]">
-                <Warehouse size={25} strokeWidth={2} />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-white">Safe Storage</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Organised solutions
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{
-                duration: 5.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute right-0 top-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7] text-white">
-                <Truck size={25} strokeWidth={2} />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-white">Reliable Delivery</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Smooth distribution
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 4.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-8 left-4 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#17B1E7]">
-                <Boxes size={25} strokeWidth={2} />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-white">Careful Handling</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Every shipment matters
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{
-                duration: 5.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-4 right-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD600] text-[#080E15]">
-                <ShieldCheck size={25} strokeWidth={2} />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-white">Trusted Service</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Professional team
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
       {/* INTRO SECTION */}
       <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -364,6 +372,7 @@ export default function ContainerUnpackingPage() {
             className="relative"
           >
             <div className="absolute -bottom-5 -right-5 h-40 w-40 rounded-3xl bg-[#FFD600]" />
+
             <div className="relative h-[380px] overflow-hidden rounded-3xl sm:h-[480px]">
               <Image
                 src="/images/services/container/what.jpg"
@@ -373,6 +382,7 @@ export default function ContainerUnpackingPage() {
                 className="object-cover transition duration-700 hover:scale-105"
               />
             </div>
+
             <div className="absolute -left-5 top-10 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#17B1E7] text-white shadow-xl">
               <Boxes size={38} />
             </div>
@@ -423,6 +433,7 @@ export default function ContainerUnpackingPage() {
                   <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#17B1E7]/10 text-[#17B1E7]">
                     <CircleCheck size={17} />
                   </span>
+
                   <p className="text-sm leading-7 text-slate-700 sm:text-base">
                     {item}
                   </p>
@@ -447,51 +458,8 @@ export default function ContainerUnpackingPage() {
       </section>
 
       {/* BENEFITS SECTION */}
-      <section className="bg-[#F5F8FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            variants={staggerContainer}
-          >
-            <SectionHeading
-              eyebrow="Why PAT Express"
-              title="Why Choose Us for Container Unpacking?"
-              description="We combine experienced handling, practical storage options and dependable logistics support to make container unpacking simpler."
-            />
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {benefits.map((item, index) => {
-                const Icon = item.icon;
-
-                return (
-                  <motion.div
-                    variants={fadeUp}
-                    key={item.title}
-                    className="group rounded-2xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7]/40 hover:shadow-xl hover:shadow-[#17B1E7]/10"
-                  >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#17B1E7]/10 text-[#17B1E7] transition duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
-                      <Icon size={30} strokeWidth={1.8} />
-                    </div>
-
-                    <h3 className="mt-7 text-xl font-bold text-[#080E15]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-7 text-slate-600">
-                      {item.description}
-                    </p>
-
-                    <div className="mt-7 h-1 w-12 rounded-full bg-[#FFD600] transition-all duration-300 group-hover:w-20" />
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
+     
+<Service />
       {/* PROCESS SECTION */}
       <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
@@ -550,6 +518,7 @@ export default function ContainerUnpackingPage() {
       {/* STORAGE & ADDITIONAL SERVICES */}
       <section className="bg-[#080E15] px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -558,6 +527,7 @@ export default function ContainerUnpackingPage() {
             className="relative"
           >
             <div className="absolute -bottom-5 -left-5 h-40 w-40 rounded-3xl bg-[#17B1E7]" />
+
             <div className="relative h-[380px] overflow-hidden rounded-3xl sm:h-[480px]">
               <Image
                 src="/images/services/container/beyond.jpg"
@@ -669,6 +639,7 @@ export default function ContainerUnpackingPage() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition duration-700 group-hover:scale-105"
                     />
+
                     <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/80 via-transparent to-transparent" />
 
                     <div className="absolute bottom-6 left-7 flex items-center gap-3 text-white">
@@ -696,6 +667,8 @@ export default function ContainerUnpackingPage() {
           </motion.div>
         </div>
       </section>
+
+     
     </main>
   );
 }
