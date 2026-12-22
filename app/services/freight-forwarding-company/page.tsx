@@ -116,16 +116,16 @@ const stagger = {
 
 export default function FreightForwardingPage() {
   return (
-    <main className="overflow-hidden bg-white">
+    <main className="service-detail-page overflow-hidden bg-white">
 
       {/* =====================================================
           HERO SECTION
       ===================================================== */}
 
-      <section className="relative flex min-h-[680px] items-center overflow-hidden ">
+      <section className="service-page-hero relative flex items-center overflow-hidden">
 
         <Image
-          src="/images/services/project/banner.webp"
+          src="/images/services/Freight/banner.webp"
           alt="Freight forwarding and logistics"
           fill
           priority

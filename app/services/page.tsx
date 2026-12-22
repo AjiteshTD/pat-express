@@ -117,10 +117,10 @@ const fadeUp = {
 
 export default function ServicesPage() {
   return (
-    <main className="overflow-hidden bg-white text-[#080D14]">
+    <main className="service-detail-page overflow-hidden bg-white text-[#080D14]">
 
       {/* HERO */}
-      <section className="relative flex min-h-[620px] items-center overflow-hidden bg-[#080D14] px-5 pb-20 pt-32 text-white md:min-h-[700px]">
+      <section className="service-page-hero relative flex items-center overflow-hidden bg-[#080D14] px-5 text-white">
 
         <div className="absolute inset-0">
           <img

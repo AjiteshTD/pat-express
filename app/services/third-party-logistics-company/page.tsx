@@ -201,13 +201,13 @@ const stagger = {
 
 export default function ThirdPartyLogisticsPage() {
   return (
-    <main className="overflow-hidden bg-white text-[#101820]">
+    <main className="service-detail-page overflow-hidden bg-white text-[#101820]">
 
       {/* =====================================================
           HERO SECTION
       ===================================================== */}
 
-      <section className="relative flex min-h-[620px] items-center overflow-hidden bg-[#05070C] lg:min-h-[680px]">
+      <section className="service-page-hero relative flex items-center overflow-hidden bg-[#05070C]">
 
         <Image
           src="/images/services/third/banner.jpg"

@@ -232,13 +232,13 @@ export default function ProjectLogisticsPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   return (
-    <main className="overflow-hidden bg-white text-[#101820]">
+    <main className="service-detail-page overflow-hidden bg-white text-[#101820]">
 
       {/* =====================================================
           HERO SECTION
       ===================================================== */}
 
-      <section className="relative flex min-h-[680px] items-center overflow-hidden bg-[#05070C]">
+      <section className="service-page-hero relative flex items-center overflow-hidden bg-[#05070C]">
 
         <Image
           src="/images/services/project/banner.webp"

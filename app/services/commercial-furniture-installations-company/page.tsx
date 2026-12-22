@@ -192,10 +192,10 @@ const locations = [
 
 export default function CommercialFurniturePage() {
   return (
-    <main className="overflow-hidden bg-white text-[#080E15]">
+    <main className="service-detail-page overflow-hidden bg-white text-[#080E15]">
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-[680px] items-center overflow-hidden bg-[#05070C] px-5 py-24 text-white sm:px-8 lg:px-10">
+      <section className="service-page-hero relative flex items-center overflow-hidden bg-[#05070C] px-5 text-white sm:px-8 lg:px-10">
 
         {/* Background Image */}
         <div className="absolute inset-0">
