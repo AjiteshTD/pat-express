@@ -282,15 +282,7 @@ export default function ThirdPartyLogisticsPage() {
               variants={fadeUp}
               className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65"
             >
-              <Link href="/" className="transition hover:text-[#17B1E7]">
-                Home
-              </Link>
-
-              <span className="text-[#FFD600]">/</span>
-
-              <span className="text-[#17B1E7]">
-                Third-Party Logistics
-              </span>
+              
             </motion.div>
 
             {/* Label */}

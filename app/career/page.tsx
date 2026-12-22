@@ -1,9 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   Phone,
   Users,
@@ -14,6 +14,10 @@ import {
   Clock,
   CheckCircle2,
   ChevronRight,
+  BriefcaseBusiness,
+  UserRoundCheck,
+  Package,
+  Route,
 } from "lucide-react";
 
 const opportunities = [
@@ -61,14 +65,24 @@ const requirements = [
   "Load restraint experience",
 ];
 
-const careerPaths = ["Site Supervision", "Project Coordination", "Warehousing"];
+const careerPaths = [
+  "Site Supervision",
+  "Project Coordination",
+  "Warehousing",
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
+};
 
 export default function CareerPage() {
   return (
     <main className="overflow-hidden bg-white">
-      {/* HERO SECTION */}
 
-      <section className="relative flex min-h-[570px] items-center overflow-hidden bg-[#05070C]">
+      {/* HERO SECTION */}
+      <section className="relative flex min-h-[620px] items-center overflow-hidden bg-[#05070C] lg:min-h-[700px]">
+
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -77,39 +91,40 @@ export default function CareerPage() {
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/95 to-[#05070C]/55" />
 
-        <div className="absolute -right-24 top-0 h-full w-[35%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.05]" />
+        <div className="absolute -right-28 top-0 hidden h-full w-[38%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.07] lg:block" />
 
         <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
 
+        <div className="absolute bottom-0 right-0 h-1 w-1/3 bg-[#17B1E7]" />
+
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
+
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
             transition={{ duration: 0.7 }}
             className="max-w-3xl"
           >
-            {/* BREADCRUMB */}
-
-            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
-              <Link href="/" className="transition hover:text-[#17B1E7]">
-                Home
-              </Link>
-
-              <span className="text-[#FFD600]">/</span>
-
-              <span className="text-[#17B1E7]">Careers</span>
+            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/60">
+             
             </div>
 
-            {/* MAIN HEADING */}
+            <span className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              <BriefcaseBusiness size={15} />
+              Build Your Future With Us
+            </span>
 
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
               Your Next Career
-              <span className="block text-[#17B1E7]">Starts With PAT.</span>
+              <span className="mt-2 block text-[#17B1E7]">
+                Starts With PAT.
+              </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/70 md:text-lg">
               Be part of a growing logistics team where your contribution
               matters. Discover opportunities to develop your skills, grow your
               career and make a difference with PAT Express.
@@ -118,7 +133,7 @@ export default function CareerPage() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="#open-positions"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition duration-300 hover:bg-[#17B1E7]"
               >
                 Explore Opportunities
                 <ArrowUpRight
@@ -129,35 +144,101 @@ export default function CareerPage() {
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-8 py-4 font-semibold text-white transition hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex items-center gap-3 rounded-xl border border-white/30 px-8 py-4 font-semibold text-white transition duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]"
               >
                 <Phone size={18} />
                 1300 492 798
               </a>
             </div>
           </motion.div>
+
+          {/* HERO FLOATING ICON CARDS */}
+          <div className="pointer-events-none absolute right-8 top-1/2 hidden w-[310px] -translate-y-1/2 lg:block xl:right-16">
+
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute right-4 top-[-145px] flex w-[245px] items-center gap-4 rounded-2xl border border-white/15 bg-[#101923]/90 p-5 shadow-2xl backdrop-blur-xl"
+            >
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/15">
+                <Users size={28} className="text-[#17B1E7]" />
+              </div>
+              <div>
+                <p className="font-bold text-white">People First</p>
+                <p className="mt-1 text-xs text-white/50">
+                  A supportive team
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, 12, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute right-0 top-[-15px] flex w-[265px] items-center gap-4 rounded-2xl border border-[#17B1E7]/30 bg-[#101923]/95 p-5 shadow-2xl backdrop-blur-xl"
+            >
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#FFD600]/15">
+                <Truck size={28} className="text-[#FFD600]" />
+              </div>
+              <div>
+                <p className="font-bold text-white">Drive Forward</p>
+                <p className="mt-1 text-xs text-white/50">
+                  Grow your career
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{
+                duration: 4.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute right-10 top-[115px] flex w-[245px] items-center gap-4 rounded-2xl border border-white/15 bg-[#101923]/90 p-5 shadow-2xl backdrop-blur-xl"
+            >
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/15">
+                <TrendingUp size={28} className="text-[#17B1E7]" />
+              </div>
+              <div>
+                <p className="font-bold text-white">Career Growth</p>
+                <p className="mt-1 text-xs text-white/50">
+                  Opportunities to progress
+                </p>
+              </div>
+            </motion.div>
+
+          </div>
         </div>
       </section>
 
       {/* INTRODUCTION SECTION */}
-
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
+
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="mb-5">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                Life at PAT Express
-              </span>
-            </div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              Life at PAT Express
+            </span>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
               Great people
-              <span className="block text-[#17B1E7]">drive great success.</span>
+              <span className="block text-[#17B1E7]">
+                drive great success.
+              </span>
             </h2>
 
             <p className="mt-7 text-base leading-8 text-gray-600">
@@ -176,18 +257,20 @@ export default function CareerPage() {
 
             <Link
               href="#open-positions"
-              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+              className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
             >
               Find Your Opportunity
-              <ArrowUpRight size={19} />
+              <ArrowUpRight
+                size={19}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </Link>
           </motion.div>
 
-          {/* RIGHT IMAGE */}
-
           <motion.div
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="relative"
@@ -201,16 +284,27 @@ export default function CareerPage() {
                 className="h-full w-full object-cover"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/80 via-transparent to-transparent" />
 
-              <div className="absolute bottom-7 left-7">
+              <div className="absolute bottom-7 left-7 right-7">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600]">
                   People First
                 </p>
-
                 <h3 className="mt-2 max-w-sm text-2xl font-bold text-white sm:text-3xl">
                   Growing Together. Moving Forward.
                 </h3>
+              </div>
+            </div>
+
+            <div className="absolute -bottom-6 -left-5 hidden items-center gap-3 rounded-xl border border-gray-100 bg-white p-4 shadow-xl sm:flex">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#17B1E7]/10">
+                <UserRoundCheck size={25} className="text-[#17B1E7]" />
+              </div>
+              <div>
+                <p className="font-bold text-[#05070C]">People Matter</p>
+                <p className="text-xs text-gray-500">
+                  Growing together
+                </p>
               </div>
             </div>
           </motion.div>
@@ -218,17 +312,15 @@ export default function CareerPage() {
       </section>
 
       {/* EMPLOYEE DEVELOPMENT */}
-
       <section className="bg-[#F4F7FA] py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <div className="mb-5">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                Employee Development
-              </span>
-            </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              Employee Development
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
               More than just
               <span className="text-[#17B1E7]"> a workplace.</span>
             </h2>
@@ -246,8 +338,9 @@ export default function CareerPage() {
               return (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.12 }}
                   className="group rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
@@ -276,19 +369,23 @@ export default function CareerPage() {
       </section>
 
       {/* CAREER GROWTH SECTION */}
-
       <section className="relative overflow-hidden bg-[#05070C] py-24 md:py-28">
         <div className="absolute -right-40 top-0 h-full w-[40%] -skew-x-12 border-l border-[#17B1E7]/15 bg-[#17B1E7]/[0.04]" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
-          <div>
-            <div className="mb-5">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                Your Career Journey
-              </span>
-            </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              Your Career Journey
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
               Your potential.
               <span className="block text-[#17B1E7]">
                 Your next opportunity.
@@ -300,9 +397,20 @@ export default function CareerPage() {
               approach. We encourage our people to build experience and explore
               opportunities to progress within the business.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 sm:p-10">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 sm:p-10"
+          >
+            <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7]/15">
+              <TrendingUp size={28} className="text-[#17B1E7]" />
+            </div>
+
             <h3 className="text-xl font-bold text-white">
               Potential Career Pathways
             </h3>
@@ -327,25 +435,23 @@ export default function CareerPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* OPEN POSITIONS */}
-
       <section
         id="open-positions"
         className="scroll-mt-24 bg-white py-24 md:py-28"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
-          <div className="mb-14 max-w-3xl">
-            <div className="mb-5">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                Join Our Team
-              </span>
-            </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+          <div className="mb-14 max-w-3xl">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              Join Our Team
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
               Explore current
               <span className="text-[#17B1E7]"> opportunities.</span>
             </h2>
@@ -363,13 +469,15 @@ export default function CareerPage() {
               return (
                 <motion.div
                   key={job.title}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   className="group rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:border-[#17B1E7] hover:shadow-xl"
                 >
                   <div className="grid gap-8 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+
                     <div>
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="rounded-lg bg-[#17B1E7]/10 px-3 py-1.5 text-[11px] font-extrabold tracking-[0.15em] text-[#17B1E7]">
@@ -422,6 +530,7 @@ export default function CareerPage() {
                         />
                       </Link>
                     </div>
+
                   </div>
                 </motion.div>
               );
@@ -431,17 +540,21 @@ export default function CareerPage() {
       </section>
 
       {/* DRIVER REQUIREMENTS */}
-
       <section className="bg-[#F4F7FA] py-24 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
-          <div>
-            <div className="mb-5">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-                Driver Opportunities
-              </span>
-            </div>
 
-            <h2 className="text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              Driver Opportunities
+            </span>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
               Are you ready
               <span className="block text-[#17B1E7]">
                 to get behind the wheel?
@@ -461,7 +574,6 @@ export default function CareerPage() {
                     size={19}
                     className="mt-0.5 shrink-0 text-[#17B1E7]"
                   />
-
                   <span className="text-sm leading-6 text-gray-700">
                     {item}
                   </span>
@@ -476,28 +588,36 @@ export default function CareerPage() {
 
             <Link
               href="/careers-details/"
-              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+              className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
             >
               Apply for This Position
-              <ArrowUpRight size={19} />
+              <ArrowUpRight
+                size={19}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </Link>
-          </div>
+          </motion.div>
 
-          {/* RIGHT IMAGE */}
-
-          <div className="relative">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="relative"
+          >
             <div className="absolute -right-4 -top-4 h-full w-full rounded-2xl border-2 border-[#17B1E7]/30" />
 
-            <div className="relative h-[420px] overflow-hidden rounded-2xl">
+            <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[460px]">
               <img
                 src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=85"
                 alt="Professional freight transport truck"
                 className="h-full w-full object-cover"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/80 via-transparent to-transparent" />
 
-              <div className="absolute bottom-7 left-7">
+              <div className="absolute bottom-7 left-7 right-7">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600]">
                   PAT Express Careers
                 </span>
@@ -507,9 +627,25 @@ export default function CareerPage() {
                 </h3>
               </div>
             </div>
-          </div>
+
+            <div className="absolute -bottom-6 -left-5 hidden items-center gap-3 rounded-xl border border-gray-100 bg-white p-4 shadow-xl sm:flex">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#17B1E7]/10">
+                <Route size={25} className="text-[#17B1E7]" />
+              </div>
+              <div>
+                <p className="font-bold text-[#05070C]">Move Forward</p>
+                <p className="text-xs text-gray-500">
+                  Build your future
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
         </div>
       </section>
+
+     
+
     </main>
   );
 }
