@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -32,7 +32,7 @@ import HowWeWork from "@/app/component/howwework";
    ANIMATION SETTINGS
 ========================================================= */
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: {
     opacity: 0,
     y: 35,
@@ -47,7 +47,7 @@ const fadeUp = {
   },
 };
 
-const fadeLeft = {
+const fadeLeft: Variants = {
   hidden: {
     opacity: 0,
     x: -45,
@@ -62,7 +62,7 @@ const fadeLeft = {
   },
 };
 
-const fadeRight = {
+const fadeRight: Variants = {
   hidden: {
     opacity: 0,
     x: 45,
@@ -77,7 +77,7 @@ const fadeRight = {
   },
 };
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -85,6 +85,42 @@ const staggerContainer = {
     },
   },
 };
+
+const benefitCardVariants = (index: number): Variants => ({
+  hidden: {
+    opacity: 0,
+    y: 45,
+    scale: 0.96,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.7,
+      delay: index * 0.04,
+      ease: "easeOut",
+    },
+  },
+});
+
+const galleryCardVariants = (index: number): Variants => ({
+  hidden: {
+    opacity: 0,
+    y: 45,
+    scale: 0.96,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.7,
+      delay: index * 0.08,
+      ease: "easeOut",
+    },
+  },
+});
 
 const viewportSettings = {
   once: true,
@@ -810,23 +846,7 @@ export default function CommercialFurniturePage() {
               return (
                 <motion.div
                   key={item.title}
-                  variants={{
-                    hidden: {
-                      opacity: 0,
-                      y: 45,
-                      scale: 0.96,
-                    },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                      transition: {
-                        duration: 0.7,
-                        delay: index * 0.04,
-                        ease: "easeOut",
-                      },
-                    },
-                  }}
+                  variants={benefitCardVariants(index)}
                   whileHover={{
                     y: -9,
                     transition: { duration: 0.3 },
@@ -994,23 +1014,7 @@ export default function CommercialFurniturePage() {
             {gallery.map((item, index) => (
               <motion.div
                 key={item.title}
-                variants={{
-                  hidden: {
-                    opacity: 0,
-                    y: 45,
-                    scale: 0.96,
-                  },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: {
-                      duration: 0.7,
-                      delay: index * 0.08,
-                      ease: "easeOut",
-                    },
-                  },
-                }}
+                variants={galleryCardVariants(index)}
                 whileHover={{
                   y: -7,
                   transition: { duration: 0.3 },
