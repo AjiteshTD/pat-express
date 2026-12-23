@@ -96,7 +96,7 @@ export default function FreightForwardingPage() {
     
 {/* HERO SECTION */}
 
-<section className="relative flex min-h-[1200px] items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
+<section className="relative flex min-h-[10px] items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
 
   {/* Background Image */}
 

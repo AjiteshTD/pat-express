@@ -179,7 +179,7 @@ export default function ContainerUnpackingPage() {
     
 <section
   id="container-introduction"
-  className="relative flex min-h-[500px] items-center overflow-hidden bg-[#05070C] px-5 py-16 text-white sm:px-8 lg:min-h-[540px] lg:px-10 lg:py-20"
+  className="relative flex min-h-[200px] items-center overflow-hidden bg-[#05070C] px-5 py-16 text-white sm:px-8 lg:min-h-[540px] lg:px-10 lg:py-20"
 >
   {/* Background image */}
   <div className="absolute inset-0">
