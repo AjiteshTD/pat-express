@@ -226,15 +226,16 @@ export default function CommercialFurniturePage() {
           >
         
             <motion.div variants={fadeUp}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600] backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
-                Commercial Installation Solutions
-              </span>
+              <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2">
+          <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+          Commercial Installation Solutions
+
+        </span>
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="mt-7 max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
+              className="text-[30px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl sm:leading-[1.2] lg:text-[58px] xl:text-[56px]"
             >
               Professional
               <span className="block text-[#17B1E7]">

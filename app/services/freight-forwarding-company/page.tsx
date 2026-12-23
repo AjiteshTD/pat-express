@@ -96,7 +96,7 @@ export default function FreightForwardingPage() {
     
 {/* HERO SECTION */}
 
-<section className="relative flex min-h-[10px] items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
+<section className="relative flex items-center overflow-hidden bg-[#05070C] lg:min-h-[640px]">
 
   {/* Background Image */}
 
@@ -148,20 +148,22 @@ export default function FreightForwardingPage() {
 
       <motion.div
         variants={fadeUp}
-        className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
-      >
-        <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+        className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
+            >
 
-        <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
-          FREIGHT FORWARDING SOLUTIONS
-        </span>
+              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+
+              <span className="text-xs  tracking-[0.12em] text-white ">
+                FREIGHT FORWARDING SOLUTIONS
+
+              </span>
       </motion.div>
 
       {/* Heading */}
 
       <motion.h1
         variants={fadeUp}
-        className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px] xl:text-[66px]"
+        className="text-[30px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl sm:leading-[1.2] lg:text-[58px] xl:text-[56px]"
       >
         <span className="block whitespace-nowrap">
           Moving Your Business

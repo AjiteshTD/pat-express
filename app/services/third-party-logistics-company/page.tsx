@@ -193,7 +193,7 @@ export default function ContainerUnpackingPage() {
           HERO SECTION
       ===================================================== */}
 
-      <section className="relative flex min-h-[1200px] items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
+      <section className="relative flex  items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
 
         <Image
           src="/images/services/container/banner.jpg"
@@ -324,29 +324,30 @@ export default function ContainerUnpackingPage() {
 
             <motion.div
               variants={fadeUp}
-              className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2.5"
+             className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
             >
+
               <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
 
-              <span className="text-xs font-bold tracking-[0.12em] text-white sm:text-sm">
-                CONTAINER UNPACKING SOLUTIONS
+              <span className="text-xs  tracking-[0.12em] text-white ">
+                Third Party Logistics
               </span>
             </motion.div>
 
             {/* Heading */}
 
             <motion.h1
-              variants={fadeUp}
-              className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[58px] xl:text-[66px]"
-            >
-              <span className="block whitespace-nowrap">
-                Unpacking Made
-              </span>
+  variants={fadeUp}
+  className="text-[30px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl sm:leading-[1.2] lg:text-[58px] xl:text-[56px]"
+>
+  <span className="block">
+    Third Party Logistics (3PL)
+  </span>
 
-              <span className="block whitespace-nowrap text-[#17B1E7]">
-                Simple & Efficient.
-              </span>
-            </motion.h1>
+  <span className="mt-1 block text-[#17B1E7]">
+    Services in Sydney & Brisbane
+  </span>
+</motion.h1>
 
             {/* Description */}
 
@@ -354,10 +355,7 @@ export default function ContainerUnpackingPage() {
               variants={fadeUp}
               className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
             >
-              Simplify your supply chain with professional container unpacking
-              services across Sydney and Brisbane. From unloading and sorting
-              to storage and distribution, PAT Express helps keep your goods
-              moving.
+              Streamline your supply chain with reliable third-party logistics (3PL) services in Sydney and Brisbane. We provide flexible warehousing, inventory management, order fulfilment and distribution solutions tailored to your business needs.
             </motion.p>
 
             {/* Buttons */}

@@ -52,7 +52,7 @@ export default function HowWeWork() {
 
   const { scrollYProgress } = useScroll({
     target: journeyRef,
-    offset: ["start 65%", "end 55%"],
+    offset: ["start 55%", "end 55%"],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -61,11 +61,11 @@ export default function HowWeWork() {
     mass: 0.5,
   });
 
-  const truckPosition = useTransform(
-    smoothProgress,
-    [0, 1],
-    ["2%", "94%"]
-  );
+const truckPosition = useTransform(
+  smoothProgress,
+  [0, 1],
+  ["2%", "100%"]
+);
 
   return (
     <section className="relative overflow-hidden bg-white px-5 py-24 text-[#101820] sm:px-8 lg:px-12 lg:py-32">
@@ -123,7 +123,7 @@ export default function HowWeWork() {
             <Image
               src="/images/trucks.png"
               alt="PAT Express logistics truck"
-              width={225}
+              width={325}
               height={65}
               priority
               className="h-[65px] w-[225px] object-contain drop-shadow-[0_8px_8px_rgba(0,0,0,0.15)]"

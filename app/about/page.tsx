@@ -246,7 +246,7 @@ export default function AboutPage() {
       {/* =========================================
           HERO SECTION
       ========================================= */}
-      <section className="relative flex min-h-[500px] items-center overflow-hidden bg-[#071923] lg:min-h-[650px]">
+      <section className="relative flex min-h-[500px] items-center overflow-hidden bg-[#071923] lg:min-h-[740px]">
 
         <Image
           src="/images/about/aboutbanner.webp"
@@ -321,13 +321,16 @@ export default function AboutPage() {
             animate="visible"
             variants={fadeUp}
           >
-            <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
-              <Link href="/" className="transition-colors hover:text-[#FDD003]">
-                Home
-              </Link>
-              <span className="text-[#17B1E7]">/</span>
-              <span className="text-[#FDD003]">About Us</span>
-            </div>
+           <motion.div
+                   variants={fadeUp}
+                   className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
+                 >
+                   <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
+           
+                   <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
+                    ABOUT PAT EXPRESS
+                   </span>
+                 </motion.div>
 
             
 
@@ -348,16 +351,12 @@ export default function AboutPage() {
               <PrimaryButton href="/contact">
                 Get in touch
               </PrimaryButton>
-
-              <span className="text-sm text-white/60">
-                Supporting businesses since 2006
-              </span>
             </div>
           </motion.div>
         </div>
 
-        <div className="absolute bottom-0 left-0 h-2 w-full bg-[#17B1E7]" />
-        <div className="absolute bottom-0 left-0 h-2 w-[28%] bg-[#FDD003]" />
+        
+        <div className="absolute bottom-0 left-0 h-1.5 w-40 bg-[#FFD600]" />
       </section>
 
       {/* =========================================
