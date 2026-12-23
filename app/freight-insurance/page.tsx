@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  Phone,
   ShieldCheck,
   Package,
   Truck,
@@ -15,7 +14,6 @@ import {
   Warehouse,
   Globe2,
   CheckCircle2,
-  CircleCheck,
   FileCheck,
   ShieldAlert,
 } from "lucide-react";
@@ -90,8 +88,18 @@ const process = [
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: { opacity: 1, y: 0 },
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
 };
 
 const staggerContainer = {
@@ -148,221 +156,203 @@ export default function FreightInsurancePage() {
   return (
     <main className="overflow-hidden bg-white text-[#080E15]">
 
-      {/* HERO SECTION */}
-      <section className="relative flex min-h-[680px] items-center overflow-hidden bg-[#05070C] px-5 py-24 text-white sm:px-8 lg:px-10">
+      {/* ================= FREIGHT INSURANCE HERO ================= */}
+
+      <section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#05070C] sm:min-h-[540px] lg:min-h-[750px]">
 
         {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/insurance/banner.avif"
-            alt="Freight insurance and logistics"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+        <Image
+          src="/images/insurance/banner.avif"
+          alt="Freight insurance and cargo protection"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-85"
+        />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 via-transparent to-[#05070C]/20" />
-        </div>
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
 
-        {/* Decorative Background */}
-        <div className="absolute -right-32 top-0 h-[600px] w-[420px] -skew-x-12 bg-[#17B1E7]/15 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-1.5 w-full bg-[#FFD600]" />
+        {/* Background Decorations */}
+        <div className="absolute -right-40 top-0 hidden h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10 lg:block" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <motion.div
+          animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -right-32 top-10 hidden h-[400px] w-[400px] rounded-full border border-[#17B1E7]/20 lg:block"
+        />
 
-          {/* Hero Content */}
+        <motion.div
+          animate={{ y: [0, 15, 0] }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[15%] top-24 hidden h-24 w-24 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5 lg:block"
+        />
+
+        {/* Bottom Accent */}
+        <div className="absolute bottom-0 left-0 h-1.5 w-40 bg-[#FFD600]" />
+
+        {/* Hero Content */}
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.2fr_0.8fr] lg:px-10 lg:py-16">
+
+          {/* LEFT CONTENT */}
           <motion.div
+            variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            variants={staggerContainer}
+            className="max-w-4xl"
           >
-            <motion.div variants={fadeUp}>
-              <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/65">
-                <Link href="/" className="transition hover:text-[#17B1E7]">
-                  Home
-                </Link>
 
-                <span className="text-[#FFD600]">/</span>
+            {/* Label */}
+            <motion.div
+              variants={fadeUp}
+              className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-4 py-2 sm:mb-6 sm:px-5"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
 
-                <span className="text-[#17B1E7]">Freight Insurance</span>
-              </div>
-            </motion.div>
-
-            <motion.div variants={fadeUp}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600] backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
-                Freight Protection Solutions
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.2em]">
+                Freight Insurance Solutions
               </span>
             </motion.div>
 
+            {/* Heading */}
             <motion.h1
               variants={fadeUp}
-              className="mt-7 max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
+              className="text-[32px] font-bold leading-[1.13] tracking-tight text-white sm:text-[42px] sm:leading-[1.15] md:text-[48px] lg:text-[54px] xl:text-[56px]"
             >
-              Protect Your Freight.
+              <span className="block">
+                Protect Your Cargo,
+              </span>
+
               <span className="block text-[#17B1E7]">
-                Move with Confidence.
+                Secure Every Journey.
               </span>
             </motion.h1>
 
+            {/* Description */}
             <motion.p
               variants={fadeUp}
-              className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
+              className="mt-4 max-w-2xl text-sm leading-6 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
             >
-              Freight insurance is an important consideration when
-              transporting valuable goods. Explore insurance options
-              that help you manage the risks involved in moving your
-              freight across Australia and beyond.
+              Keep your goods protected while they are on the move. PAT Express
+              helps you explore freight insurance options designed to manage
+              transportation risks and give your business greater confidence
+              throughout the shipping journey.
             </motion.p>
 
+            {/* Buttons */}
             <motion.div
               variants={fadeUp}
-              className="mt-9 flex flex-wrap gap-4"
+              className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
             >
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#080E15] transition hover:bg-white"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 text-sm font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:w-auto sm:px-7 sm:py-4 sm:text-base"
               >
-                Request a Quote
+                Get a Quote
+
                 <ArrowUpRight
                   size={19}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
 
-              <a
-                href="tel:1300492798"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur-md transition hover:border-[#17B1E7] hover:bg-[#17B1E7]/15"
+              <Link
+                href="#insurance-introduction"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:w-auto sm:px-7 sm:py-4 sm:text-base"
               >
-                <Phone size={19} className="text-[#17B1E7]" />
-                1300 492 798
-              </a>
+                Explore Protection
+
+                <ArrowRight size={18} />
+              </Link>
             </motion.div>
           </motion.div>
 
-          {/* HERO FLOATING ICONS */}
-          <div className="relative mx-auto hidden h-[440px] w-full max-w-[480px] lg:block">
+          {/* RIGHT SIDE - FLOATING INSURANCE ICONS */}
+          <div className="relative hidden h-[340px] items-center justify-center lg:flex">
 
-            <div className="absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#17B1E7]/20" />
-
-            <div className="absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFD600]/20" />
-
-            {/* Main Icon */}
+            {/* Main Shield Icon */}
             <motion.div
-              animate={{ y: [0, -12, 0], rotate: [0, 2, 0] }}
+              animate={{ y: [0, -12, 0], rotate: [0, -3, 0] }}
               transition={{
-                duration: 5,
+                duration: 4,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute left-1/2 top-1/2 flex h-48 w-48 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[36px] border border-[#17B1E7]/30 bg-[#17B1E7]/10 shadow-[0_0_80px_rgba(23,177,231,0.2)] backdrop-blur-xl"
+              className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)] xl:h-36 xl:w-36"
             >
-              <div className="flex flex-col items-center gap-4">
-                <div className="flex h-24 w-24 items-center justify-center rounded-[28px] bg-[#17B1E7] text-white shadow-lg shadow-[#17B1E7]/30">
-                  <ShieldCheck size={54} strokeWidth={1.5} />
-                </div>
-
-                <span className="text-sm font-bold tracking-wide text-white">
-                  Freight Protection
-                </span>
-              </div>
+              <ShieldCheck
+                size={65}
+                strokeWidth={1.2}
+                className="xl:h-[85px] xl:w-[85px]"
+              />
             </motion.div>
 
-            {/* Floating Card 1 */}
+            {/* Package Icon */}
             <motion.div
-              animate={{ y: [0, -10, 0] }}
+              animate={{ y: [0, -12, 0], rotate: [0, 8, 0] }}
               transition={{
                 duration: 4.5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute left-0 top-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
+              className="absolute right-10 top-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/10 text-[#FFD600]"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD600] text-[#080E15]">
-                <Package size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Goods in Transit</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Shipment protection
-                </p>
-              </div>
+              <Package size={32} strokeWidth={1.5} />
             </motion.div>
 
-            {/* Floating Card 2 */}
+            {/* Truck Icon */}
             <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{
-                duration: 5.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute right-0 top-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7] text-white">
-                <Truck size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Freight Movement</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Domestic transport
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 3 */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 4.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-8 left-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#17B1E7]">
-                <Globe2 size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Global Freight</p>
-                <p className="mt-1 text-xs text-white/50">
-                  International shipments
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 4 */}
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
+              animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
               transition={{
                 duration: 5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute bottom-4 right-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
+              className="absolute bottom-8 left-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7]"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD600] text-[#080E15]">
-                <ClipboardCheck size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Informed Decisions</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Review your options
-                </p>
-              </div>
+              <Truck size={32} strokeWidth={1.5} />
             </motion.div>
+
+            {/* Clipboard Icon */}
+            <motion.div
+              animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute bottom-2 right-12 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white"
+            >
+              <ClipboardCheck size={27} strokeWidth={1.5} />
+            </motion.div>
+
+            {/* Decorative Dots */}
+            <span className="absolute left-16 top-12 h-3 w-3 rounded-full bg-[#FFD600]" />
+            <span className="absolute right-0 top-40 h-2 w-2 rounded-full bg-[#17B1E7]" />
+            <span className="absolute bottom-20 right-28 h-2.5 w-2.5 rounded-full bg-[#FFD600]" />
+
+            {/* Orbit Circles */}
+            <div className="absolute h-[260px] w-[260px] rounded-full border border-dashed border-white/10" />
+            <div className="absolute h-[330px] w-[330px] rounded-full border border-white/5" />
+
           </div>
         </div>
       </section>
 
-      {/* INTRODUCTION SECTION */}
-      <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+      {/* ================= INTRODUCTION SECTION ================= */}
+
+      <section
+        id="insurance-introduction"
+        className="scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10 lg:py-28"
+      >
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
           {/* Image */}
@@ -390,6 +380,7 @@ export default function FreightInsurancePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD600]">
                   PAT EXPRESS
                 </p>
+
                 <h3 className="mt-2 max-w-sm text-2xl font-bold text-white sm:text-3xl">
                   Moving Goods. Managing Risk.
                 </h3>
@@ -398,10 +389,12 @@ export default function FreightInsurancePage() {
 
             <div className="absolute -bottom-6 -left-5 flex items-center gap-4 rounded-xl bg-[#05070C] p-5 shadow-xl sm:-left-8">
               <ShieldCheck size={35} className="text-[#17B1E7]" />
+
               <div>
                 <p className="text-sm font-bold text-white">
                   Freight Protection
                 </p>
+
                 <p className="mt-1 text-xs text-white/55">
                   Make informed decisions
                 </p>
@@ -453,7 +446,10 @@ export default function FreightInsurancePage() {
               requirements.
             </motion.p>
 
-            <motion.div variants={staggerContainer} className="mt-8 space-y-4">
+            <motion.div
+              variants={staggerContainer}
+              className="mt-8 space-y-4"
+            >
               {[
                 "Understand potential freight and transit risks.",
                 "Explore domestic and international freight considerations.",
@@ -469,7 +465,10 @@ export default function FreightInsurancePage() {
                     size={21}
                     className="mt-1 shrink-0 text-[#17B1E7]"
                   />
-                  <span className="leading-7 text-gray-700">{item}</span>
+
+                  <span className="leading-7 text-gray-700">
+                    {item}
+                  </span>
                 </motion.div>
               ))}
             </motion.div>
@@ -480,6 +479,7 @@ export default function FreightInsurancePage() {
                 className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
               >
                 Talk to Our Team
+
                 <ArrowUpRight
                   size={19}
                   className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -490,7 +490,8 @@ export default function FreightInsurancePage() {
         </div>
       </section>
 
-      {/* INSURANCE OPTIONS */}
+      {/* ================= INSURANCE OPTIONS ================= */}
+
       <section className="bg-[#F4F8FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
 
@@ -541,7 +542,8 @@ export default function FreightInsurancePage() {
         </div>
       </section>
 
-      {/* WHY CONSIDER FREIGHT INSURANCE */}
+      {/* ================= WHY CONSIDER FREIGHT INSURANCE ================= */}
+
       <section className="relative overflow-hidden bg-[#080E15] px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-28">
 
         <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl" />
@@ -588,6 +590,7 @@ export default function FreightInsurancePage() {
                 className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#080E15] transition hover:bg-white"
               >
                 Discuss Your Requirements
+
                 <ArrowUpRight
                   size={19}
                   className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -633,7 +636,8 @@ export default function FreightInsurancePage() {
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
+      {/* ================= HOW IT WORKS ================= */}
+
       <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
 
@@ -686,9 +690,11 @@ export default function FreightInsurancePage() {
         </div>
       </section>
 
-      {/* INSURANCE DISCLAIMER */}
+      {/* ================= INSURANCE DISCLAIMER ================= */}
+
       <section className="bg-[#F4F8FA] px-5 py-8 sm:px-8 lg:px-10">
         <div className="mx-auto flex max-w-7xl items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6">
+
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7]">
             <ShieldAlert size={23} />
           </div>

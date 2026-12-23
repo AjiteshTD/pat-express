@@ -1,10 +1,12 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  ArrowRight,
   Phone,
   Users,
   TrendingUp,
@@ -16,7 +18,6 @@ import {
   ChevronRight,
   BriefcaseBusiness,
   UserRoundCheck,
-  Package,
   Route,
 } from "lucide-react";
 
@@ -76,212 +77,230 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
 export default function CareerPage() {
   return (
-    <main className="overflow-hidden bg-white">
+    <main className="overflow-hidden bg-white text-[#080E15]">
 
-      {/* HERO SECTION */}
-      <section className="relative flex min-h-[620px] items-center overflow-hidden bg-[#05070C] lg:min-h-[700px]">
+      {/* ================= CAREER HERO SECTION ================= */}
 
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85')",
-          }}
+      <section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#05070C] sm:min-h-[540px] lg:min-h-[750px]">
+
+        {/* Background Image */}
+        <Image
+          src="/images/career.png"
+          alt="PAT Express transport team and career opportunities"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-85"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/95 to-[#05070C]/55" />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
 
-        <div className="absolute -right-28 top-0 hidden h-full w-[38%] skew-x-[-15deg] border-l border-[#17B1E7]/20 bg-[#17B1E7]/[0.07] lg:block" />
+        {/* Background Decorations */}
+        <div className="absolute -right-40 top-0 hidden h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10 lg:block" />
 
-        <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+        <motion.div
+          animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -right-32 top-10 hidden h-[400px] w-[400px] rounded-full border border-[#17B1E7]/20 lg:block"
+        />
 
-        <div className="absolute bottom-0 right-0 h-1 w-1/3 bg-[#17B1E7]" />
+        <motion.div
+          animate={{ y: [0, 15, 0] }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[15%] top-24 hidden h-24 w-24 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5 lg:block"
+        />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 md:px-10 lg:px-8">
+        {/* Bottom Accent */}
+        <div className="absolute bottom-0 left-0 h-1.5 w-40 bg-[#FFD600]" />
 
+        {/* Hero Content */}
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.2fr_0.8fr] lg:px-10 lg:py-16">
+
+          {/* LEFT CONTENT */}
           <motion.div
-            variants={fadeUp}
+            variants={stagger}
             initial="hidden"
             animate="visible"
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
+            className="max-w-4xl"
           >
-            <div className="mb-7 flex flex-wrap items-center gap-3 text-sm font-semibold text-white/60">
-             
-            </div>
 
-            <span className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              <BriefcaseBusiness size={15} />
-              Build Your Future With Us
-            </span>
+            {/* Label */}
+            <motion.div
+              variants={fadeUp}
+              className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-4 py-2 sm:mb-6 sm:px-5"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
 
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              Your Next Career
-              <span className="mt-2 block text-[#17B1E7]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.2em]">
+                Build Your Future With Us
+              </span>
+            </motion.div>
+
+            {/* Heading */}
+            <motion.h1
+              variants={fadeUp}
+              className="text-[32px] font-bold leading-[1.13] tracking-tight text-white sm:text-[42px] sm:leading-[1.15] md:text-[48px] lg:text-[54px] xl:text-[56px]"
+            >
+              <span className="block">
+                Your Next Career
+              </span>
+
+              <span className="block text-[#17B1E7]">
                 Starts With PAT.
               </span>
-            </h1>
+            </motion.h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-8 text-white/70 md:text-lg">
+            {/* Description */}
+            <motion.p
+              variants={fadeUp}
+              className="mt-4 max-w-2xl text-sm leading-6 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
+            >
               Be part of a growing logistics team where your contribution
-              matters. Discover opportunities to develop your skills, grow your
-              career and make a difference with PAT Express.
-            </p>
+              matters. Discover opportunities to develop your skills, grow
+              your career and make a difference with PAT Express.
+            </motion.p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            {/* Buttons */}
+            <motion.div
+              variants={fadeUp}
+              className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
+            >
               <Link
                 href="#open-positions"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition duration-300 hover:bg-[#17B1E7]"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 text-sm font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:w-auto sm:px-7 sm:py-4 sm:text-base"
               >
                 Explore Opportunities
+
                 <ArrowUpRight
                   size={19}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/30 px-8 py-4 font-semibold text-white transition duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:w-auto sm:px-7 sm:py-4 sm:text-base"
               >
                 <Phone size={18} />
                 1300 492 798
               </a>
-            </div>
+            </motion.div>
           </motion.div>
 
-          {/* HERO FLOATING ICON CARDS */}
-          <div className="pointer-events-none absolute right-8 top-1/2 hidden w-[310px] -translate-y-1/2 lg:block xl:right-16">
+          {/* RIGHT SIDE - FLOATING CAREER ICONS */}
+          <div className="relative hidden h-[340px] items-center justify-center lg:flex">
 
+            {/* Main Team Icon */}
             <motion.div
-              animate={{ y: [0, -12, 0] }}
+              animate={{ y: [0, -12, 0], rotate: [0, -3, 0] }}
               transition={{
                 duration: 4,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute right-4 top-[-145px] flex w-[245px] items-center gap-4 rounded-2xl border border-white/15 bg-[#101923]/90 p-5 shadow-2xl backdrop-blur-xl"
+              className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)] xl:h-36 xl:w-36"
             >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/15">
-                <Users size={28} className="text-[#17B1E7]" />
-              </div>
-              <div>
-                <p className="font-bold text-white">People First</p>
-                <p className="mt-1 text-xs text-white/50">
-                  A supportive team
-                </p>
-              </div>
+              <Users
+                size={65}
+                strokeWidth={1.2}
+                className="xl:h-[85px] xl:w-[85px]"
+              />
             </motion.div>
 
+            {/* Career Growth Icon */}
             <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute right-0 top-[-15px] flex w-[265px] items-center gap-4 rounded-2xl border border-[#17B1E7]/30 bg-[#101923]/95 p-5 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#FFD600]/15">
-                <Truck size={28} className="text-[#FFD600]" />
-              </div>
-              <div>
-                <p className="font-bold text-white">Drive Forward</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Grow your career
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
+              animate={{ y: [0, -12, 0], rotate: [0, 8, 0] }}
               transition={{
                 duration: 4.5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute right-10 top-[115px] flex w-[245px] items-center gap-4 rounded-2xl border border-white/15 bg-[#101923]/90 p-5 shadow-2xl backdrop-blur-xl"
+              className="absolute right-10 top-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/10 text-[#FFD600]"
             >
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#17B1E7]/15">
-                <TrendingUp size={28} className="text-[#17B1E7]" />
-              </div>
-              <div>
-                <p className="font-bold text-white">Career Growth</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Opportunities to progress
-                </p>
-              </div>
+              <TrendingUp size={32} strokeWidth={1.5} />
             </motion.div>
 
+            {/* Truck Icon */}
+            <motion.div
+              animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute bottom-8 left-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7]"
+            >
+              <Truck size={32} strokeWidth={1.5} />
+            </motion.div>
+
+            {/* Award Icon */}
+            <motion.div
+              animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+              transition={{
+                duration: 5.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute bottom-2 right-12 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-white"
+            >
+              <Award size={27} strokeWidth={1.5} />
+            </motion.div>
+
+            {/* Decorative Dots */}
+            <span className="absolute left-16 top-12 h-3 w-3 rounded-full bg-[#FFD600]" />
+            <span className="absolute right-0 top-40 h-2 w-2 rounded-full bg-[#17B1E7]" />
+            <span className="absolute bottom-20 right-28 h-2.5 w-2.5 rounded-full bg-[#FFD600]" />
+
+            {/* Orbit Circles */}
+            <div className="absolute h-[260px] w-[260px] rounded-full border border-dashed border-white/10" />
+            <div className="absolute h-[330px] w-[330px] rounded-full border border-white/5" />
           </div>
         </div>
       </section>
 
-      {/* INTRODUCTION SECTION */}
-      <section className="bg-white py-24 md:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
+      {/* ================= INTRODUCTION SECTION ================= */}
 
+      <section className="bg-white px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
+          {/* Image */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              Life at PAT Express
-            </span>
-
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
-              Great people
-              <span className="block text-[#17B1E7]">
-                drive great success.
-              </span>
-            </h2>
-
-            <p className="mt-7 text-base leading-8 text-gray-600">
-              At PAT Express, we believe our people are the key to our success.
-              We are always looking for talented individuals who are passionate
-              about what they do and ready to contribute to our growing national
-              team.
-            </p>
-
-            <p className="mt-5 text-base leading-8 text-gray-600">
-              We value employee development and take pride in supporting our
-              team members as they work towards their personal career goals.
-              Your achievements matter, and your success deserves to be
-              recognised.
-            </p>
-
-            <Link
-              href="#open-positions"
-              className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
-            >
-              Find Your Opportunity
-              <ArrowUpRight
-                size={19}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
             className="relative"
           >
             <div className="absolute -right-4 -top-4 h-full w-full rounded-2xl border-2 border-[#17B1E7]/30" />
 
             <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[440px]">
-              <img
+              <Image
                 src="/images/career.png"
                 alt="Professional team working together"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition duration-700 hover:scale-105"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/80 via-transparent to-transparent" />
@@ -302,101 +321,171 @@ export default function CareerPage() {
               </div>
               <div>
                 <p className="font-bold text-[#05070C]">People Matter</p>
-                <p className="text-xs text-gray-500">
-                  Growing together
-                </p>
+                <p className="text-xs text-gray-500">Growing together</p>
               </div>
+            </div>
+          </motion.div>
+
+          {/* Content */}
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.span
+              variants={fadeUp}
+              className="text-sm font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
+              Life at PAT Express
+            </motion.span>
+
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl lg:text-5xl"
+            >
+              Great people
+              <span className="block text-[#17B1E7]">
+                drive great success.
+              </span>
+            </motion.h2>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 text-base leading-8 text-gray-600"
+            >
+              At PAT Express, we believe our people are the key to our success.
+              We are always looking for talented individuals who are passionate
+              about what they do and ready to contribute to our growing national
+              team.
+            </motion.p>
+
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 text-base leading-8 text-gray-600"
+            >
+              We value employee development and take pride in supporting our
+              team members as they work towards their personal career goals.
+              Your achievements matter, and your success deserves to be
+              recognised.
+            </motion.p>
+
+            <motion.div variants={fadeUp}>
+              <Link
+                href="#open-positions"
+                className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+              >
+                Find Your Opportunity
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ================= EMPLOYEE DEVELOPMENT ================= */}
+
+      <section className="bg-[#F4F7FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            <motion.div variants={fadeUp} className="mx-auto mb-16 max-w-3xl text-center">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+                Employee Development
+              </span>
+
+              <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+                More than just
+                <span className="text-[#17B1E7]"> a workplace.</span>
+              </h2>
+
+              <p className="mt-6 text-base leading-8 text-gray-600">
+                We believe a successful business starts with people who feel
+                valued, supported and encouraged to grow.
+              </p>
+            </motion.div>
+
+            <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+              {benefits.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <motion.div
+                    key={item.title}
+                    variants={fadeUp}
+                    className="group rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
+                  >
+                    <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-xl bg-[#17B1E7]/10 transition group-hover:bg-[#17B1E7]">
+                      <Icon
+                        size={30}
+                        className="text-[#17B1E7] transition group-hover:text-white"
+                      />
+                    </div>
+
+                    <h3 className="text-xl font-bold text-[#05070C]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-4 text-sm leading-7 text-gray-600">
+                      {item.description}
+                    </p>
+
+                    <div className="mt-8 h-1 w-12 bg-[#FFD600] transition-all duration-300 group-hover:w-24" />
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* EMPLOYEE DEVELOPMENT */}
-      <section className="bg-[#F4F7FA] py-24 md:py-28">
-        <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
+      {/* ================= CAREER GROWTH SECTION ================= */}
 
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              Employee Development
-            </span>
+      <section className="relative overflow-hidden bg-[#05070C] px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-28">
 
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
-              More than just
-              <span className="text-[#17B1E7]"> a workplace.</span>
-            </h2>
-
-            <p className="mt-6 text-base leading-8 text-gray-600">
-              We believe a successful business starts with people who feel
-              valued, supported and encouraged to grow.
-            </p>
-          </div>
-
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <motion.div
-                  key={item.title}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className="group rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:shadow-xl"
-                >
-                  <div className="mb-8 flex h-16 w-16 items-center justify-center rounded-xl bg-[#17B1E7]/10 transition group-hover:bg-[#17B1E7]">
-                    <Icon
-                      size={30}
-                      className="text-[#17B1E7] transition group-hover:text-white"
-                    />
-                  </div>
-
-                  <h3 className="text-xl font-bold text-[#05070C]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-gray-600">
-                    {item.description}
-                  </p>
-
-                  <div className="mt-8 h-1 w-12 bg-[#FFD600] transition-all duration-300 group-hover:w-24" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CAREER GROWTH SECTION */}
-      <section className="relative overflow-hidden bg-[#05070C] py-24 md:py-28">
         <div className="absolute -right-40 top-0 h-full w-[40%] -skew-x-12 border-l border-[#17B1E7]/15 bg-[#17B1E7]/[0.04]" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
           <motion.div
-            variants={fadeUp}
+            variants={stagger}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+            <motion.span
+              variants={fadeUp}
+              className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
               Your Career Journey
-            </span>
+            </motion.span>
 
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl md:text-5xl">
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl"
+            >
               Your potential.
               <span className="block text-[#17B1E7]">
                 Your next opportunity.
               </span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-7 max-w-lg text-base leading-8 text-white/60">
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 max-w-lg text-base leading-8 text-white/60"
+            >
               At PAT Express, career development is an important part of our
               approach. We encourage our people to build experience and explore
               opportunities to progress within the business.
-            </p>
+            </motion.p>
           </motion.div>
 
           <motion.div
@@ -439,28 +528,44 @@ export default function CareerPage() {
         </div>
       </section>
 
-      {/* OPEN POSITIONS */}
+      {/* ================= OPEN POSITIONS ================= */}
+
       <section
         id="open-positions"
-        className="scroll-mt-24 bg-white py-24 md:py-28"
+        className="scroll-mt-24 bg-white px-5 py-24 sm:px-8 lg:px-10 lg:py-28"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-8">
+        <div className="mx-auto max-w-7xl">
 
-          <div className="mb-14 max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mb-14 max-w-3xl"
+          >
+            <motion.span
+              variants={fadeUp}
+              className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
               Join Our Team
-            </span>
+            </motion.span>
 
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl"
+            >
               Explore current
               <span className="text-[#17B1E7]"> opportunities.</span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-gray-600">
+            <motion.p
+              variants={fadeUp}
+              className="mt-5 max-w-2xl text-base leading-8 text-gray-600"
+            >
               Take the next step in your career. Explore our current vacancies
               and find an opportunity to become part of PAT Express.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           <div className="space-y-7">
             {opportunities.map((job, index) => {
@@ -530,7 +635,6 @@ export default function CareerPage() {
                         />
                       </Link>
                     </div>
-
                   </div>
                 </motion.div>
               );
@@ -539,37 +643,51 @@ export default function CareerPage() {
         </div>
       </section>
 
-      {/* DRIVER REQUIREMENTS */}
-      <section className="bg-[#F4F7FA] py-24 md:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-2 lg:px-8">
+      {/* ================= DRIVER REQUIREMENTS ================= */}
 
+      <section className="bg-[#F4F7FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
+          {/* Left Content */}
           <motion.div
-            variants={fadeUp}
+            variants={stagger}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
           >
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+            <motion.span
+              variants={fadeUp}
+              className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+            >
               Driver Opportunities
-            </span>
+            </motion.span>
 
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl md:text-5xl">
+            <motion.h2
+              variants={fadeUp}
+              className="mt-5 text-3xl font-extrabold leading-tight text-[#05070C] sm:text-4xl lg:text-5xl"
+            >
               Are you ready
               <span className="block text-[#17B1E7]">
                 to get behind the wheel?
               </span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-6 text-base leading-8 text-gray-600">
-              We are looking for skilled MR / HR drivers who take pride in their
-              work, understand the importance of customer service and are ready
-              to join our transport team.
-            </p>
+            <motion.p
+              variants={fadeUp}
+              className="mt-6 text-base leading-8 text-gray-600"
+            >
+              We are looking for skilled MR / HR drivers who take pride in
+              their work, understand the importance of customer service and are
+              ready to join our transport team.
+            </motion.p>
 
-            <div className="mt-8 space-y-4">
+            <motion.div variants={stagger} className="mt-8 space-y-4">
               {requirements.map((item) => (
-                <div key={item} className="flex items-start gap-3">
+                <motion.div
+                  key={item}
+                  variants={fadeUp}
+                  className="flex items-start gap-3"
+                >
                   <CheckCircle2
                     size={19}
                     className="mt-0.5 shrink-0 text-[#17B1E7]"
@@ -577,27 +695,33 @@ export default function CareerPage() {
                   <span className="text-sm leading-6 text-gray-700">
                     {item}
                   </span>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
-            <p className="mt-7 text-sm leading-7 text-gray-500">
+            <motion.p
+              variants={fadeUp}
+              className="mt-7 text-sm leading-7 text-gray-500"
+            >
               A forklift licence and furniture removal experience are preferred
               but not essential.
-            </p>
+            </motion.p>
 
-            <Link
-              href="/careers-details/"
-              className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
-            >
-              Apply for This Position
-              <ArrowUpRight
-                size={19}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
+            <motion.div variants={fadeUp}>
+              <Link
+                href="/careers-details/"
+                className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 text-sm font-bold text-black transition hover:bg-[#17B1E7]"
+              >
+                Apply for This Position
+                <ArrowUpRight
+                  size={19}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </Link>
+            </motion.div>
           </motion.div>
 
+          {/* Right Image */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -609,10 +733,12 @@ export default function CareerPage() {
             <div className="absolute -right-4 -top-4 h-full w-full rounded-2xl border-2 border-[#17B1E7]/30" />
 
             <div className="relative h-[350px] overflow-hidden rounded-2xl sm:h-[460px]">
-              <img
-                src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=85"
+              <Image
+                src="/images/career.png"
                 alt="Professional freight transport truck"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/80 via-transparent to-transparent" />
@@ -634,17 +760,46 @@ export default function CareerPage() {
               </div>
               <div>
                 <p className="font-bold text-[#05070C]">Move Forward</p>
-                <p className="text-xs text-gray-500">
-                  Build your future
-                </p>
+                <p className="text-xs text-gray-500">Build your future</p>
               </div>
             </div>
           </motion.div>
-
         </div>
       </section>
 
-     
+      {/* ================= FINAL CTA ================= */}
+
+      <section className="relative overflow-hidden bg-[#05070C] px-5 py-20 text-white sm:px-8 lg:px-10">
+        <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#17B1E7]/10 blur-3xl" />
+
+        <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
+              Take the Next Step
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+              Ready to move forward with PAT?
+            </h2>
+
+            <p className="mt-4 max-w-2xl leading-7 text-white/60">
+              Explore our current opportunities and discover where a career
+              with PAT Express could take you.
+            </p>
+          </div>
+
+          <Link
+            href="#open-positions"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#05070C] transition hover:bg-white"
+          >
+            View Open Positions
+            <ArrowRight
+              size={19}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+      </section>
 
     </main>
   );

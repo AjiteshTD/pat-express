@@ -230,206 +230,197 @@ export default function ProjectLogisticsPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   return (
-    <main className="overflow-hidden bg-white text-[#101820]">
+    <main className="bg-white text-[#101820]">
 
       {/* =====================================================
           HERO SECTION
       ===================================================== */}
 
-      <section className="relative flex min-h-[500px] items-center overflow-hidden bg-[#05070C] lg:min-h-[740px]">
+      
+<section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#05070C] sm:min-h-[540px] lg:min-h-[750px]">
 
-        <Image
-          src="/images/services/project/banner.webp"
-          alt="Project logistics management and freight transportation"
-          fill
-          priority
-          unoptimized
-          className="object-cover opacity-85"
-        />
+  {/* Background Image */}
+  <Image
+    src="/images/services/project/banner.webp"
+    alt="Project logistics management and freight transportation"
+    fill
+    priority
+    sizes="100vw"
+    className="object-cover object-center opacity-85"
+  />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
+  {/* Dark Gradient */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
 
-        {/* Decorative Blue Shape */}
+  {/* Blue Decorative Shape */}
+  <div className="absolute -right-40 top-0 hidden h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10 lg:block" />
 
-        <div className="absolute -right-40 top-0 hidden h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10 lg:block" />
+  {/* Rotating Orbit */}
+  <motion.div
+    animate={{ rotate: 360 }}
+    transition={{
+      duration: 45,
+      repeat: Infinity,
+      ease: "linear",
+    }}
+    className="absolute right-[9%] top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full border border-[#17B1E7]/20 xl:block"
+  />
 
-        {/* Orbit Circles */}
+  <div className="absolute right-[13%] top-1/2 hidden h-[260px] w-[260px] -translate-y-1/2 rounded-full border border-white/10 xl:block" />
 
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{
-            duration: 45,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute right-[9%] top-1/2 hidden h-[370px] w-[370px] -translate-y-1/2 rounded-full border border-[#17B1E7]/20 lg:block"
-        />
+  {/* Main Floating Truck Icon */}
+  <motion.div
+    animate={{
+      y: [0, -14, 0],
+      rotate: [0, 3, 0],
+    }}
+    transition={{
+      duration: 5,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="absolute right-[19%] top-[30%] hidden h-28 w-28 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)] backdrop-blur-md lg:flex"
+  >
+    <Truck size={58} strokeWidth={1.2} />
+  </motion.div>
 
-        <div className="absolute right-[13%] top-1/2 hidden h-[280px] w-[280px] -translate-y-1/2 rounded-full border border-white/10 lg:block" />
+  {/* Warehouse Icon */}
+  <motion.div
+    animate={{ y: [0, -12, 0] }}
+    transition={{
+      duration: 4.5,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="absolute right-[9%] top-[20%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#FFD600] backdrop-blur-md lg:block"
+  >
+    <Warehouse size={27} />
+  </motion.div>
 
-        {/* Main Floating Icon */}
+  {/* Package Icon */}
+  <motion.div
+    animate={{ y: [0, 12, 0] }}
+    transition={{
+      duration: 5,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="absolute bottom-[20%] right-[12%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#17B1E7] backdrop-blur-md lg:block"
+  >
+    <Boxes size={27} />
+  </motion.div>
 
-        <motion.div
-          animate={{
-            y: [0, -14, 0],
-            rotate: [0, 3, 0],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute right-[19%] top-[30%] hidden h-32 w-32 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)] backdrop-blur-md lg:flex"
+  {/* Ship Icon */}
+  <motion.div
+    animate={{ y: [0, -10, 0] }}
+    transition={{
+      duration: 4,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="absolute bottom-[18%] right-[34%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-white backdrop-blur-md lg:block"
+  >
+    <Ship size={25} />
+  </motion.div>
+
+  {/* Plane Icon */}
+  <motion.div
+    animate={{ x: [0, 10, 0], y: [0, -8, 0] }}
+    transition={{
+      duration: 6,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="absolute right-[5%] top-[55%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#FFD600] backdrop-blur-md lg:block"
+  >
+    <Plane size={24} />
+  </motion.div>
+
+  {/* Decorative Dots */}
+  <div className="absolute right-[30%] top-[20%] hidden h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_20px_#FFD600] lg:block" />
+
+  <div className="absolute bottom-[25%] right-[27%] hidden h-2 w-2 rounded-full bg-[#17B1E7] shadow-[0_0_20px_#17B1E7] lg:block" />
+
+  {/* Bottom Yellow Line */}
+  <div className="absolute bottom-0 left-0 h-1.5 w-40 bg-[#FFD600]" />
+
+  {/* Hero Content */}
+  <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+
+    <motion.div
+      variants={stagger}
+      initial="hidden"
+      animate="visible"
+      className="max-w-3xl"
+    >
+
+      {/* Label */}
+      <motion.div
+        variants={fadeUp}
+        className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-4 py-2 sm:mb-6 sm:px-5"
+      >
+        <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFD600]" />
+
+        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.15em]">
+          Project Logistics Solutions
+        </span>
+      </motion.div>
+
+      {/* Responsive Heading */}
+      <motion.h1
+        variants={fadeUp}
+        className="max-w-3xl text-[32px] font-bold leading-[1.13] tracking-tight text-white sm:text-[42px] sm:leading-[1.15] md:text-[48px] lg:text-[54px] xl:text-[56px]"
+      >
+        Project Logistics
+
+        <span className="block text-[#17B1E7]">
+          Management.
+        </span>
+      </motion.h1>
+
+      {/* Description */}
+      <motion.p
+        variants={fadeUp}
+        className="mt-4 max-w-2xl text-sm leading-6 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
+      >
+        From transportation and warehousing to resource planning and
+        delivery coordination, PAT Express brings your project logistics
+        together with a smarter, more organised approach.
+      </motion.p>
+
+      {/* Buttons */}
+      <motion.div
+        variants={fadeUp}
+        className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
+      >
+        <Link
+          href="/contact"
+          className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:w-auto sm:px-7 sm:py-4"
         >
-          <Truck size={65} strokeWidth={1.2} />
-        </motion.div>
+          Get a Quote
 
-        {/* Warehouse Icon */}
+          <ArrowUpRight
+            size={19}
+            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </Link>
 
-        <motion.div
-          animate={{ y: [0, -12, 0] }}
-          transition={{
-            duration: 4.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute right-[9%] top-[22%] hidden rounded-2xl border border-white/10 bg-white/5 p-5 text-[#FFD600] backdrop-blur-md lg:block"
+        <a
+          href="#project-introduction"
+          className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:w-auto sm:px-7 sm:py-4"
         >
-          <Warehouse size={29} />
-        </motion.div>
+          Explore Solutions
 
-        {/* Package Icon */}
+          <ArrowUpRight size={18} />
+        </a>
+      </motion.div>
 
-        <motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute bottom-[22%] right-[12%] hidden rounded-2xl border border-white/10 bg-white/5 p-5 text-[#17B1E7] backdrop-blur-md lg:block"
-        >
-          <Boxes size={29} />
-        </motion.div>
+    </motion.div>
 
-        {/* Ship Icon */}
+  </div>
 
-        <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute bottom-[20%] right-[34%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-white backdrop-blur-md lg:block"
-        >
-          <Ship size={26} />
-        </motion.div>
+</section>
 
-        {/* Plane Icon */}
-
-        <motion.div
-          animate={{ x: [0, 10, 0], y: [0, -8, 0] }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute right-[5%] top-[55%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#FFD600] backdrop-blur-md lg:block"
-        >
-          <Plane size={25} />
-        </motion.div>
-
-        {/* Decorative Dots */}
-
-        <div className="absolute right-[30%] top-[20%] hidden h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_20px_#FFD600] lg:block" />
-
-        <div className="absolute bottom-[25%] right-[27%] hidden h-2 w-2 rounded-full bg-[#17B1E7] shadow-[0_0_20px_#17B1E7] lg:block" />
-
-        {/* Bottom Yellow Line */}
-
-        <div className="absolute bottom-0 left-0 h-1.5 w-40 bg-[#FFD600]" />
-
-        {/* Hero Content */}
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl"
-          >
-
-            <motion.div
-              variants={fadeUp}
-              className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
-            >
-
-              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
-
-              <span className="text-xs  tracking-[0.12em] text-white ">
-                Project LOGISTICS SOLUTIONS
-              </span>
-
-            </motion.div>
-
-
-            <motion.h1
-              variants={fadeUp}
-              className="text-[30px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl sm:leading-[1.2] lg:text-[58px] xl:text-[56px]"
-            >
-              <span className="block whitespace-nowrap">
-                Project Logistics
-              </span>
-
-              <span className="block whitespace-nowrap text-[#17B1E7]">
-                Management.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={fadeUp}
-              className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
-            >
-              From transportation and warehousing to resource planning and
-              delivery coordination, PAT Express brings your project logistics
-              together with a smarter, more organised approach.
-            </motion.p>
-
-            <motion.div
-              variants={fadeUp}
-              className="mt-9 flex flex-wrap gap-4"
-            >
-
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-              >
-                Get a Quote
-
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
-
-              <a
-                href="#project-introduction"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-7 py-4 font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10"
-              >
-                Explore Solutions
-
-                <ArrowUpRight size={18} />
-              </a>
-
-            </motion.div>
-
-          </motion.div>
-
-        </div>
-
-      </section>
 
 
       {/* =====================================================
@@ -717,119 +708,137 @@ export default function ProjectLogisticsPage() {
           WHY CHOOSE PAT EXPRESS
       ===================================================== */}
 
-      <section className="relative overflow-hidden bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
+{/* =====================================================
+    WHY CHOOSE PAT EXPRESS
+===================================================== */}
+
+<section className="relative bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
+
+  {/* Background Glow */}
+  <motion.div
+    animate={{
+      scale: [1, 1.15, 1],
+      opacity: [0.4, 0.7, 0.4],
+    }}
+    transition={{
+      duration: 8,
+      repeat: Infinity,
+      ease: "easeInOut",
+    }}
+    className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.07] blur-[100px]"
+  />
+
+  <div className="relative mx-auto max-w-7xl">
+
+    <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+
+      {/* LEFT SIDE - STICKY */}
+
+      <div className="relative lg:sticky lg:top-28 lg:self-start">
 
         <motion.div
-          animate={{
-            scale: [1, 1.15, 1],
-            opacity: [0.4, 0.7, 0.4],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#17B1E7]/[0.07] blur-[100px]"
-        />
+          variants={fadeLeft}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
 
-        <div className="relative mx-auto max-w-7xl">
+          <span className="mb-6 block text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
+            The PAT Express Approach
+          </span>
 
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+          <h2 className="max-w-xl text-4xl font-bold leading-[1.18] tracking-tight sm:text-5xl">
+            Logistics Solutions
 
-            {/* LEFT CONTENT */}
+            <span className="block text-[#17B1E7]">
+              Built Around Your Project.
+            </span>
+          </h2>
 
-            <motion.div
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewport}
-              className="lg:sticky lg:top-28"
-            >
+          <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
+            Every project comes with unique challenges. We bring together
+            planning, coordination and logistics expertise to keep your
+            operations moving with confidence.
+          </p>
 
-              <span className="mb-6 block text-xs font-bold uppercase tracking-[0.25em] text-[#17B1E7]">
-                The PAT Express Approach
-              </span>
+          <Link
+            href="/about"
+            className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#080E15] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+          >
+            More About PAT Express
 
-              <h2 className="max-w-xl text-4xl font-bold leading-[1.18] tracking-tight sm:text-5xl">
-                Logistics Solutions
+            <ArrowUpRight
+              size={19}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </Link>
 
-                <span className="block text-[#17B1E7]">
-                  Built Around Your Project.
-                </span>
-              </h2>
+        </motion.div>
 
-              <p className="mt-7 max-w-xl text-sm leading-8 text-white/65 sm:text-base">
-                Every project comes with unique challenges. We bring together
-                planning, coordination and logistics expertise to keep your
-                operations moving with confidence.
-              </p>
+      </div>
 
-              <Link
-                href="/about"
-                className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 text-sm font-bold text-[#080E15] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+
+      {/* RIGHT SIDE - SCROLLING CARDS */}
+
+      <div className="relative">
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.05 }}
+          className="grid gap-4 sm:grid-cols-2"
+        >
+
+          {benefits.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <motion.div
+                key={item.number}
+                variants={fadeUp}
+                className="group min-h-[245px] rounded-xl border border-white/10 bg-[#141820] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/40 hover:bg-[#171D27]"
               >
-                More About PAT Express
 
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
+                {/* Icon */}
 
-            </motion.div>
+                <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                  <Icon size={24} />
+                </div>
 
+                {/* Title */}
 
-            {/* RIGHT BENEFIT CARDS */}
+                <div className="flex items-start justify-between gap-3">
 
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
-              className="grid gap-4 sm:grid-cols-2"
-            >
+                  <h3 className="text-lg font-bold text-white">
+                    {item.title}
+                  </h3>
 
-              {benefits.map((item) => {
-                const Icon = item.icon;
+                  <span className="text-xs font-bold text-white/25">
+                    {item.number}
+                  </span>
 
-                return (
-                  <motion.div
-                    key={item.number}
-                    variants={fadeUp}
-                    className="group min-h-[245px] rounded-xl border border-white/10 bg-[#141820] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#17B1E7]/40 hover:bg-[#171D27]"
-                  >
+                </div>
 
-                    <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7]/15 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
-                      <Icon size={24} />
-                    </div>
+                {/* Description */}
 
-                    <div className="flex items-start justify-between gap-3">
+                <p className="mt-3 text-sm leading-7 text-white/55">
+                  {item.description}
+                </p>
 
-                      <h3 className="text-lg font-bold text-white">
-                        {item.title}
-                      </h3>
+              </motion.div>
+            );
+          })}
 
-                      <span className="text-xs font-bold text-white/25">
-                        {item.number}
-                      </span>
+        </motion.div>
 
-                    </div>
+      </div>
 
-                    <p className="mt-3 text-sm leading-7 text-white/55">
-                      {item.description}
-                    </p>
+    </div>
 
-                  </motion.div>
-                );
-              })}
+  </div>
 
-            </motion.div>
-
-          </div>
-
-        </div>
-
-      </section>
+</section>
 
 
       {/* =====================================================

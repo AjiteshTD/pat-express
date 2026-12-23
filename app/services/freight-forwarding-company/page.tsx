@@ -96,47 +96,43 @@ export default function FreightForwardingPage() {
     
 {/* HERO SECTION */}
 
-<section className="relative flex items-center overflow-hidden bg-[#05070C] lg:min-h-[640px]">
+<section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#05070C] sm:min-h-[540px] lg:min-h-[750px]">
 
   {/* Background Image */}
-
   <Image
     src="/images/services/Freight/banner.webp"
     alt="Freight forwarding and logistics"
     fill
     priority
-    unoptimized
-    className="object-cover opacity-80"
+    sizes="100vw"
+    className="object-cover object-center opacity-85"
   />
 
   {/* Dark Overlay */}
-
-  <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/95 to-[#05070C]/65" />
+  <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
 
   {/* Background Decorations */}
+  <div className="absolute -right-40 top-0 hidden h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10 lg:block" />
 
   <motion.div
     animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
     transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-    className="absolute -right-32 top-10 h-[400px] w-[400px] rounded-full border border-[#17B1E7]/20"
+    className="absolute -right-32 top-10 hidden h-[400px] w-[400px] rounded-full border border-[#17B1E7]/20 lg:block"
   />
 
   <motion.div
     animate={{ y: [0, 15, 0] }}
     transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-    className="absolute right-[15%] top-24 h-24 w-24 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5"
+    className="absolute right-[15%] top-24 hidden h-24 w-24 rounded-2xl border border-[#FFD600]/30 bg-[#FFD600]/5 lg:block"
   />
 
-  <div className="absolute -right-40 top-0 h-full w-[48%] skew-x-[-18deg] bg-[#17B1E7]/15" />
-
-  <div className="absolute bottom-0 left-0 h-2 w-40 bg-[#FFD600]" />
+  {/* Bottom Accent */}
+  <div className="absolute bottom-0 left-0 h-1.5 w-40 bg-[#FFD600]" />
 
   {/* Hero Content */}
-
-  <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:px-10 lg:py-20">
+  <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.2fr_0.8fr] lg:px-10 lg:py-16">
 
     {/* LEFT CONTENT */}
-
     <motion.div
       variants={stagger}
       initial="hidden"
@@ -145,40 +141,35 @@ export default function FreightForwardingPage() {
     >
 
       {/* Label */}
-
       <motion.div
         variants={fadeUp}
-        className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2"
-            >
+        className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-4 py-2 sm:mb-6 sm:px-5"
+      >
+        <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
 
-              <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
-
-              <span className="text-xs  tracking-[0.12em] text-white ">
-                FREIGHT FORWARDING SOLUTIONS
-
-              </span>
+        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.2em]">
+          Freight Forwarding Solutions
+        </span>
       </motion.div>
 
       {/* Heading */}
-
       <motion.h1
         variants={fadeUp}
-        className="text-[30px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl sm:leading-[1.2] lg:text-[58px] xl:text-[56px]"
+        className="text-[32px] font-bold leading-[1.13] tracking-tight text-white sm:text-[42px] sm:leading-[1.15] md:text-[48px] lg:text-[54px] xl:text-[56px]"
       >
-        <span className="block whitespace-nowrap">
+        <span className="block">
           Moving Your Business
         </span>
 
-        <span className="block whitespace-nowrap text-[#17B1E7]">
+        <span className="block text-[#17B1E7]">
           Forward, Worldwide.
         </span>
       </motion.h1>
 
       {/* Description */}
-
       <motion.p
         variants={fadeUp}
-        className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
+        className="mt-4 max-w-2xl text-sm leading-6 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
       >
         Reliable freight forwarding solutions designed to keep your
         business connected. From international shipping to local
@@ -186,15 +177,13 @@ export default function FreightForwardingPage() {
       </motion.p>
 
       {/* Buttons */}
-
       <motion.div
         variants={fadeUp}
-        className="mt-8 flex flex-wrap gap-4"
+        className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
       >
-
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 text-sm font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:px-7 sm:py-4 sm:text-base"
+          className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 text-sm font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
           Get a Quote
 
@@ -206,33 +195,28 @@ export default function FreightForwardingPage() {
 
         <Link
           href="#freight-introduction"
-          className="inline-flex items-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:px-7 sm:py-4 sm:text-base"
+          className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:w-auto sm:px-7 sm:py-4 sm:text-base"
         >
           Explore Solutions
 
           <ArrowRight size={18} />
         </Link>
-
       </motion.div>
-
     </motion.div>
 
-    {/* RIGHT SIDE - FLOATING ICONS ONLY */}
-
+    {/* RIGHT SIDE - FLOATING ICONS */}
     <div className="relative hidden h-[340px] items-center justify-center lg:flex">
 
       {/* Main Truck Icon */}
-
       <motion.div
         animate={{ y: [0, -12, 0], rotate: [0, -3, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 flex h-36 w-36 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)]"
+        className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)] xl:h-36 xl:w-36"
       >
-        <Truck size={85} strokeWidth={1.2} />
+        <Truck size={65} strokeWidth={1.2} className="xl:h-[85px] xl:w-[85px]" />
       </motion.div>
 
       {/* Package Icon */}
-
       <motion.div
         animate={{ y: [0, -12, 0], rotate: [0, 8, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
@@ -242,7 +226,6 @@ export default function FreightForwardingPage() {
       </motion.div>
 
       {/* Ship Icon */}
-
       <motion.div
         animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -252,7 +235,6 @@ export default function FreightForwardingPage() {
       </motion.div>
 
       {/* Plane Icon */}
-
       <motion.div
         animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
@@ -262,21 +244,15 @@ export default function FreightForwardingPage() {
       </motion.div>
 
       {/* Decorative Dots */}
-
       <span className="absolute left-16 top-12 h-3 w-3 rounded-full bg-[#FFD600]" />
-
       <span className="absolute right-0 top-40 h-2 w-2 rounded-full bg-[#17B1E7]" />
-
       <span className="absolute bottom-20 right-28 h-2.5 w-2.5 rounded-full bg-[#FFD600]" />
 
       {/* Orbit Circles */}
-
       <div className="absolute h-[260px] w-[260px] rounded-full border border-dashed border-white/10" />
-
       <div className="absolute h-[330px] w-[330px] rounded-full border border-white/5" />
 
     </div>
-
   </div>
 </section>
 

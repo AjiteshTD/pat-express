@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -29,9 +28,53 @@ import {
 import Service from "@/app/component/service";
 import HowWeWork from "@/app/component/howwework";
 
+/* =========================================================
+   ANIMATION SETTINGS
+========================================================= */
+
 const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
-  visible: { opacity: 1, y: 0 },
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: "easeOut",
+    },
+  },
+};
+
+const fadeLeft = {
+  hidden: {
+    opacity: 0,
+    x: -45,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.85,
+      ease: "easeOut",
+    },
+  },
+};
+
+const fadeRight = {
+  hidden: {
+    opacity: 0,
+    x: 45,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.85,
+      ease: "easeOut",
+    },
+  },
 };
 
 const staggerContainer = {
@@ -42,6 +85,15 @@ const staggerContainer = {
     },
   },
 };
+
+const viewportSettings = {
+  once: true,
+  amount: 0.15,
+};
+
+/* =========================================================
+   SERVICES
+========================================================= */
 
 const services = [
   {
@@ -82,6 +134,10 @@ const services = [
   },
 ];
 
+/* =========================================================
+   BENEFITS
+========================================================= */
+
 const benefits = [
   {
     icon: Users,
@@ -121,6 +177,10 @@ const benefits = [
   },
 ];
 
+/* =========================================================
+   PROCESS STEPS
+========================================================= */
+
 const steps = [
   {
     number: "01",
@@ -152,6 +212,10 @@ const steps = [
   },
 ];
 
+/* =========================================================
+   GALLERY
+========================================================= */
+
 const gallery = [
   {
     image: "/images/services/commercial/banner.jpg",
@@ -175,6 +239,10 @@ const gallery = [
   },
 ];
 
+/* =========================================================
+   LOCATIONS
+========================================================= */
+
 const locations = [
   {
     city: "Sydney",
@@ -190,224 +258,320 @@ const locations = [
   },
 ];
 
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  light = false,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  light?: boolean;
+}) {
+  return (
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportSettings}
+      className="mx-auto mb-14 max-w-3xl text-center"
+    >
+      <motion.span
+        variants={fadeUp}
+        className="mb-4 inline-flex rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+      >
+        {eyebrow}
+      </motion.span>
+
+      <motion.h2
+        variants={fadeUp}
+        className={`text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl ${
+          light ? "text-white" : "text-[#080E15]"
+        }`}
+      >
+        {title}
+      </motion.h2>
+
+      {description && (
+        <motion.p
+          variants={fadeUp}
+          className={`mx-auto mt-5 max-w-2xl text-base leading-8 ${
+            light ? "text-white/65" : "text-slate-600"
+          }`}
+        >
+          {description}
+        </motion.p>
+      )}
+    </motion.div>
+  );
+}
+
+/* =========================================================
+   MAIN PAGE
+========================================================= */
+
 export default function CommercialFurniturePage() {
   return (
     <main className="service-detail-page overflow-hidden bg-white text-[#080E15]">
 
-      {/* HERO SECTION */}
-      <section className="service-page-hero relative flex items-center overflow-hidden bg-[#05070C] px-5 text-white sm:px-8 lg:px-10">
+      {/* =====================================================
+          HERO SECTION
+      ===================================================== */}
+
+      <section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#05070C] sm:min-h-[540px] lg:min-h-[650px]">
 
         {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/services/commercial/banner.jpg"
-            alt="Commercial furniture installation"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05070C]/70 via-transparent to-[#05070C]/20" />
-        </div>
+        <Image
+          src="/images/services/commercial/banner.jpg"
+          alt="Professional commercial furniture installation services"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-85"
+        />
 
-        {/* Decorative Shapes */}
-        <div className="absolute -right-32 top-0 h-[600px] w-[420px] -skew-x-12 bg-[#17B1E7]/15 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-1.5 w-full bg-[#FFD600]" />
+        {/* Dark Gradient */}
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070C] via-[#05070C]/90 to-[#05070C]/55" />
 
-          {/* Hero Content */}
+        {/* Decorative Blue Shape */}
+
+        <div className="absolute -right-40 top-0 hidden h-full w-[45%] skew-x-[-18deg] bg-[#17B1E7]/10 lg:block" />
+
+        {/* Rotating Outer Orbit */}
+
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{
+            duration: 45,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="absolute right-[9%] top-1/2 hidden h-[340px] w-[340px] -translate-y-1/2 rounded-full border border-[#17B1E7]/20 xl:block"
+        />
+
+        {/* Inner Orbit */}
+
+        <div className="absolute right-[13%] top-1/2 hidden h-[260px] w-[260px] -translate-y-1/2 rounded-full border border-white/10 xl:block" />
+
+        {/* Main Floating Furniture Icon */}
+
+        <motion.div
+          animate={{
+            y: [0, -14, 0],
+            rotate: [0, 3, 0],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[19%] top-[30%] hidden h-28 w-28 items-center justify-center rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 text-[#17B1E7] shadow-[0_0_70px_rgba(23,177,231,0.15)] backdrop-blur-md lg:flex"
+        >
+          <Armchair size={58} strokeWidth={1.2} />
+        </motion.div>
+
+        {/* Office Furniture Icon */}
+
+        <motion.div
+          animate={{ y: [0, -12, 0] }}
+          transition={{
+            duration: 4.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[9%] top-[20%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#FFD600] backdrop-blur-md lg:block"
+        >
+          <BriefcaseBusiness size={27} />
+        </motion.div>
+
+        {/* Workstation Icon */}
+
+        <motion.div
+          animate={{ y: [0, 12, 0] }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute bottom-[20%] right-[12%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#17B1E7] backdrop-blur-md lg:block"
+        >
+          <LayoutGrid size={27} />
+        </motion.div>
+
+        {/* Installation Icon */}
+
+        <motion.div
+          animate={{ y: [0, -10, 0] }}
+          transition={{
+            duration: 4.8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute bottom-[18%] right-[34%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-white backdrop-blur-md lg:block"
+        >
+          <Wrench size={25} />
+        </motion.div>
+
+        {/* Quality Icon */}
+
+        <motion.div
+          animate={{
+            x: [0, 10, 0],
+            y: [0, -8, 0],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute right-[5%] top-[55%] hidden rounded-2xl border border-white/10 bg-white/5 p-4 text-[#FFD600] backdrop-blur-md lg:block"
+        >
+          <ShieldCheck size={24} />
+        </motion.div>
+
+        {/* Decorative Dots */}
+
+        <motion.div
+          animate={{
+            scale: [1, 1.5, 1],
+            opacity: [0.5, 1, 0.5],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+          }}
+          className="absolute right-[30%] top-[20%] hidden h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_20px_#FFD600] lg:block"
+        />
+
+        <motion.div
+          animate={{
+            scale: [1, 1.7, 1],
+            opacity: [0.5, 1, 0.5],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+          }}
+          className="absolute bottom-[25%] right-[27%] hidden h-2 w-2 rounded-full bg-[#17B1E7] shadow-[0_0_20px_#17B1E7] lg:block"
+        />
+
+        {/* Bottom Yellow Line */}
+
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: 160 }}
+          transition={{ duration: 1.2, delay: 0.5 }}
+          className="absolute bottom-0 left-0 h-1.5 bg-[#FFD600]"
+        />
+
+        {/* Hero Content */}
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+
           <motion.div
+            variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            variants={staggerContainer}
+            className="max-w-3xl"
           >
-        
-            <motion.div variants={fadeUp}>
-              <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-5 py-2">
-          <span className="h-2 w-2 rounded-full bg-[#FFD600]" />
-          Commercial Installation Solutions
 
-        </span>
+            {/* Label */}
+
+            <motion.div
+              variants={fadeUp}
+              className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#17B1E7]/40 bg-[#17B1E7]/10 px-4 py-2 sm:mb-6 sm:px-5"
+            >
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFD600]" />
+
+              <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.15em]">
+                Commercial Installation Solutions
+              </span>
             </motion.div>
+
+            {/* Heading */}
 
             <motion.h1
               variants={fadeUp}
-              className="text-[30px] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl sm:leading-[1.2] lg:text-[58px] xl:text-[56px]"
+              className="max-w-3xl text-[32px] font-bold leading-[1.13] tracking-tight text-white sm:text-[42px] sm:leading-[1.15] md:text-[48px] lg:text-[54px] xl:text-[56px]"
             >
               Professional
+
               <span className="block text-[#17B1E7]">
                 Commercial Furniture
               </span>
-              Installation Services
+
+              <span className="block">
+                Installation Services
+              </span>
             </motion.h1>
+
+            {/* Description */}
 
             <motion.p
               variants={fadeUp}
-              className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg"
+              className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
             >
               Transform your workspace with reliable commercial furniture
               installation, workstation assembly and office setup services
               in Sydney and Brisbane.
             </motion.p>
 
+            {/* Buttons */}
+
             <motion.div
               variants={fadeUp}
-              className="mt-9 flex flex-wrap gap-4"
+              className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
             >
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-7 py-4 font-bold text-[#080E15] transition hover:bg-white"
+                className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#FFD600] px-6 py-3.5 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:w-auto sm:px-7 sm:py-4"
               >
                 Get a Quote
+
                 <ArrowUpRight
                   size={19}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
 
               <a
                 href="tel:1300492798"
-                className="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-7 py-4 font-semibold text-white backdrop-blur-md transition hover:border-[#17B1E7] hover:bg-[#17B1E7]/15"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-white/40 px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10 sm:w-auto sm:px-7 sm:py-4"
               >
                 <Phone size={19} className="text-[#17B1E7]" />
+
                 1300 492 798
+
+                <ArrowUpRight size={18} />
               </a>
             </motion.div>
+
           </motion.div>
-
-          {/* HERO FLOATING ICONS */}
-          <div className="relative mx-auto hidden h-[440px] w-full max-w-[480px] lg:block">
-
-            <div className="absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#17B1E7]/20" />
-
-            <div className="absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFD600]/20" />
-
-            {/* Main Icon */}
-            <motion.div
-              animate={{ y: [0, -12, 0], rotate: [0, 2, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute left-1/2 top-1/2 flex h-48 w-48 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[36px] border border-[#17B1E7]/30 bg-[#17B1E7]/10 shadow-[0_0_80px_rgba(23,177,231,0.2)] backdrop-blur-xl"
-            >
-              <div className="flex flex-col items-center gap-4">
-                <div className="flex h-24 w-24 items-center justify-center rounded-[28px] bg-[#17B1E7] text-white shadow-lg shadow-[#17B1E7]/30">
-                  <Armchair size={52} strokeWidth={1.5} />
-                </div>
-
-                <span className="text-sm font-bold tracking-wide text-white">
-                  Furniture Installation
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 1 */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 4.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute left-0 top-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD600] text-[#080E15]">
-                <BriefcaseBusiness size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Office Furniture</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Professional setup
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 2 */}
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{
-                duration: 5.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute right-0 top-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#17B1E7] text-white">
-                <LayoutGrid size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Workstations</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Organised spaces
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 3 */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{
-                duration: 4.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-8 left-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#17B1E7]">
-                <Wrench size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Expert Assembly</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Careful installation
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 4 */}
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-4 right-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#111923]/90 p-4 shadow-2xl backdrop-blur-xl"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD600] text-[#080E15]">
-                <ShieldCheck size={25} />
-              </div>
-
-              <div>
-                <p className="text-sm font-bold text-white">Trusted Service</p>
-                <p className="mt-1 text-xs text-white/50">
-                  Reliable team
-                </p>
-              </div>
-            </motion.div>
-
-          </div>
         </div>
       </section>
 
-      {/* INTRODUCTION */}
+      {/* =====================================================
+          INTRODUCTION SECTION
+      ===================================================== */}
+
       <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
 
           {/* Image */}
+
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeUp}
+            viewport={viewportSettings}
+            variants={fadeLeft}
             className="relative"
           >
             <div className="absolute -right-5 -top-5 h-32 w-32 rounded-2xl bg-[#FFD600]" />
@@ -418,25 +582,38 @@ export default function CommercialFurniturePage() {
                 alt="Modern commercial office furniture and workstations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition duration-700 hover:scale-105"
+                className="object-cover transition duration-1000 hover:scale-105"
               />
             </div>
 
-            <div className="absolute -bottom-6 -left-5 z-20 rounded-xl bg-[#17B1E7] p-7 text-white shadow-xl md:-left-8 md:p-9">
-              <p className="text-2xl font-extrabold">PAT EXPRESS</p>
+            {/* Floating Information Box */}
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportSettings}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="absolute -bottom-6 -left-5 z-20 rounded-xl bg-[#17B1E7] p-7 text-white shadow-xl md:-left-8 md:p-9"
+            >
+              <p className="text-2xl font-extrabold">
+                PAT EXPRESS
+              </p>
+
               <p className="mt-2 text-sm font-semibold">
                 Commercial Installation Solutions
               </p>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Content */}
+
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={viewportSettings}
             variants={staggerContainer}
           >
+
             <motion.p
               variants={fadeUp}
               className="mb-5 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]"
@@ -449,6 +626,7 @@ export default function CommercialFurniturePage() {
               className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
             >
               Creating Workspaces
+
               <span className="text-[#17B1E7]">
                 {" "}That Work Better.
               </span>
@@ -483,7 +661,12 @@ export default function CommercialFurniturePage() {
               organised installation and a professional finish.
             </motion.p>
 
-            <motion.div variants={staggerContainer} className="mt-8 space-y-4">
+            {/* Features */}
+
+            <motion.div
+              variants={staggerContainer}
+              className="mt-8 space-y-4"
+            >
               {[
                 "Office desks and workstation installation",
                 "Commercial furniture assembly",
@@ -493,12 +676,12 @@ export default function CommercialFurniturePage() {
                 <motion.div
                   variants={fadeUp}
                   key={item}
-                  className="flex items-center gap-3"
+                  className="group flex items-center gap-3"
                 >
-                  <CheckCircle2
-                    size={21}
-                    className="shrink-0 text-[#17B1E7]"
-                  />
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#17B1E7]/10 text-[#17B1E7] transition-colors duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                    <CheckCircle2 size={19} />
+                  </span>
+
                   <span className="font-semibold text-gray-800">
                     {item}
                   </span>
@@ -506,61 +689,103 @@ export default function CommercialFurniturePage() {
               ))}
             </motion.div>
 
+            {/* CTA */}
+
             <motion.div variants={fadeUp} className="mt-9">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
+                className="group inline-flex items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:bg-[#17B1E7]"
               >
                 Discuss Your Project
+
                 <ArrowRight
                   size={19}
                   className="transition-transform group-hover:translate-x-2"
                 />
               </Link>
             </motion.div>
+
           </motion.div>
         </div>
       </section>
 
-      {/* REUSABLE SERVICES COMPONENT */}
+      {/* =====================================================
+          REUSABLE SERVICES COMPONENT
+      ===================================================== */}
+
       <section className="relative">
         <Service />
       </section>
 
-      {/* WHY CHOOSE PAT EXPRESS */}
+      {/* =====================================================
+          WHY CHOOSE PAT EXPRESS
+      ===================================================== */}
+
       <section className="relative overflow-hidden bg-[#080E15] px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-28">
 
-        {/* Background Glows */}
-        <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#FFD600]/5 blur-3xl" />
+        {/* Background Decorations */}
+
+        <motion.div
+          animate={{
+            scale: [1, 1.15, 1],
+            opacity: [0.5, 0.8, 0.5],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#17B1E7]/10 blur-3xl"
+        />
+
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-[#FFD600]/5 blur-3xl"
+        />
 
         <div className="relative mx-auto max-w-7xl">
 
           {/* Heading */}
+
           <div className="mb-16 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
 
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
+              viewport={viewportSettings}
+              variants={staggerContainer}
             >
-              <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+              <motion.p
+                variants={fadeUp}
+                className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]"
+              >
                 THE PAT EXPRESS ADVANTAGE
-              </p>
+              </motion.p>
 
-              <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[44px]">
+              <motion.h2
+                variants={fadeUp}
+                className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[44px]"
+              >
                 Why Choose PAT Express
+
                 <span className="block text-[#17B1E7]">
                   for Furniture Installation?
                 </span>
-              </h2>
+              </motion.h2>
             </motion.div>
 
             <motion.p
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={viewportSettings}
               variants={fadeUp}
               className="max-w-xl leading-8 text-white/65 lg:justify-self-end"
             >
@@ -571,25 +796,53 @@ export default function CommercialFurniturePage() {
           </div>
 
           {/* Benefit Cards */}
+
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={viewportSettings}
             variants={staggerContainer}
             className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {benefits.map((item) => {
+            {benefits.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <motion.div
                   key={item.title}
-                  variants={fadeUp}
-                  className="group rounded-2xl border border-white/15 bg-white/[0.04] p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[#17B1E7] hover:bg-white/[0.08]"
+                  variants={{
+                    hidden: {
+                      opacity: 0,
+                      y: 45,
+                      scale: 0.96,
+                    },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: {
+                        duration: 0.7,
+                        delay: index * 0.04,
+                        ease: "easeOut",
+                      },
+                    },
+                  }}
+                  whileHover={{
+                    y: -9,
+                    transition: { duration: 0.3 },
+                  }}
+                  className="group rounded-2xl border border-white/15 bg-white/[0.04] p-8 transition-all duration-300 hover:border-[#17B1E7] hover:bg-white/[0.08] hover:shadow-[0_15px_45px_rgba(23,177,231,0.08)]"
                 >
-                  <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white transition-all duration-300 group-hover:bg-[#FFD600] group-hover:text-black">
+                  <motion.div
+                    whileHover={{
+                      rotate: [0, -10, 10, 0],
+                      scale: 1.08,
+                    }}
+                    transition={{ duration: 0.4 }}
+                    className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7] text-white transition-colors duration-300 group-hover:bg-[#FFD600] group-hover:text-black"
+                  >
                     <Icon size={27} strokeWidth={1.8} />
-                  </div>
+                  </motion.div>
 
                   <h3 className="text-xl font-extrabold">
                     {item.title}
@@ -607,55 +860,161 @@ export default function CommercialFurniturePage() {
         </div>
       </section>
 
-      {/* SHARED HOW WE WORK COMPONENT */}
-      <HowWeWork />
+      {/* =====================================================
+          PROCESS SECTION
+      ===================================================== */}
 
-      {/* FURNITURE GALLERY */}
-      <section className="bg-[#F4F8FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+      <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+
         <div className="mx-auto max-w-7xl">
 
-          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="OUR PROCESS"
+            title="A Simple Process for Better Workspaces"
+            description="From initial planning through to final installation, we coordinate each stage to help make your commercial furniture project straightforward."
+          />
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportSettings}
+            variants={staggerContainer}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+
+              return (
+                <motion.div
+                  key={step.number}
+                  variants={fadeUp}
+                  whileHover={{
+                    y: -8,
+                    transition: { duration: 0.3 },
+                  }}
+                  className="group relative rounded-2xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:border-[#17B1E7]/50 hover:shadow-xl"
+                >
+                  <div className="flex items-center justify-between">
+
+                    <span className="text-4xl font-black text-slate-100 transition-colors duration-300 group-hover:text-[#17B1E7]/20">
+                      {step.number}
+                    </span>
+
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#17B1E7]/10 text-[#17B1E7] transition-all duration-300 group-hover:bg-[#17B1E7] group-hover:text-white">
+                      <Icon size={27} />
+                    </div>
+                  </div>
+
+                  <h3 className="mt-8 text-xl font-bold text-[#080E15]">
+                    {step.title}
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                    {step.description}
+                  </p>
+
+                  <div className="mt-7 h-1 w-12 rounded-full bg-[#FFD600] transition-all duration-500 group-hover:w-20" />
+
+                  {index !== steps.length - 1 && (
+                    <div className="absolute -right-4 top-1/2 z-10 hidden h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-[#17B1E7] lg:flex">
+                      <ArrowRight size={16} />
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          SHARED HOW WE WORK COMPONENT
+      ===================================================== */}
+
+      <HowWeWork />
+
+      {/* =====================================================
+          FURNITURE GALLERY
+      ===================================================== */}
+
+      <section className="relative overflow-hidden bg-[#F4F8FA] px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+
+        <div className="mx-auto max-w-7xl">
+
+          {/* Gallery Heading */}
+
+          <div className="mb-14 grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
+              viewport={viewportSettings}
+              variants={staggerContainer}
             >
-              <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
+              <motion.p
+                variants={fadeUp}
+                className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]"
+              >
                 OUR WORKSPACES
-              </p>
+              </motion.p>
 
-              <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+              <motion.h2
+                variants={fadeUp}
+                className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl"
+              >
                 Creating Better
+
                 <span className="block text-[#17B1E7]">
                   Working Environments.
                 </span>
-              </h2>
+              </motion.h2>
             </motion.div>
 
             <motion.p
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={viewportSettings}
               variants={fadeUp}
-              className="max-w-md leading-7 text-gray-600"
+              className="max-w-md leading-7 text-gray-600 md:justify-self-end"
             >
               Explore modern commercial workspace inspiration,
               from collaborative offices to professional meeting spaces.
             </motion.p>
           </div>
 
+          {/* Gallery Cards */}
+
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={viewportSettings}
             variants={staggerContainer}
             className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {gallery.map((item) => (
+            {gallery.map((item, index) => (
               <motion.div
                 key={item.title}
-                variants={fadeUp}
+                variants={{
+                  hidden: {
+                    opacity: 0,
+                    y: 45,
+                    scale: 0.96,
+                  },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: {
+                      duration: 0.7,
+                      delay: index * 0.08,
+                      ease: "easeOut",
+                    },
+                  },
+                }}
+                whileHover={{
+                  y: -7,
+                  transition: { duration: 0.3 },
+                }}
                 className="group relative h-[330px] overflow-hidden rounded-2xl bg-black"
               >
                 <Image
@@ -663,12 +1022,13 @@ export default function CommercialFurniturePage() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-700 group-hover:scale-110"
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent transition-all duration-500 group-hover:from-black/95" />
 
                 <div className="absolute bottom-0 left-0 w-full p-6">
+
                   <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFD600]">
                     {item.category}
                   </p>
@@ -685,39 +1045,28 @@ export default function CommercialFurniturePage() {
         </div>
       </section>
 
-      {/* SERVICE LOCATIONS */}
-      <section className="px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+      {/* =====================================================
+          SERVICE LOCATIONS
+      ===================================================== */}
+
+      <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+
         <div className="mx-auto max-w-7xl">
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mx-auto mb-14 max-w-3xl text-center"
-          >
-            <p className="mb-5 text-sm font-extrabold uppercase tracking-[0.2em] text-[#17B1E7]">
-              OUR SERVICE LOCATIONS
-            </p>
+          {/* Location Heading */}
 
-            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              Supporting Workspaces Across
-              <span className="block text-[#17B1E7]">
-                Australia.
-              </span>
-            </h2>
+          <SectionHeading
+            eyebrow="OUR SERVICE LOCATIONS"
+            title="Supporting Workspaces Across Australia."
+            description="PAT Express provides commercial furniture installation services in Sydney and Brisbane, helping businesses organise and set up their commercial spaces."
+          />
 
-            <p className="mt-6 leading-8 text-gray-600">
-              PAT Express provides commercial furniture installation
-              services in Sydney and Brisbane, helping businesses
-              organise and set up their commercial spaces.
-            </p>
-          </motion.div>
+          {/* Location Cards */}
 
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={viewportSettings}
             variants={staggerContainer}
             className="grid gap-7 md:grid-cols-2"
           >
@@ -725,19 +1074,24 @@ export default function CommercialFurniturePage() {
               <motion.div
                 key={item.city}
                 variants={fadeUp}
-                className="group relative h-[360px] overflow-hidden rounded-2xl bg-black"
+                whileHover={{
+                  y: -8,
+                  transition: { duration: 0.3 },
+                }}
+                className="group relative h-[360px] overflow-hidden rounded-2xl bg-black shadow-sm"
               >
                 <Image
                   src={item.image}
                   alt={`${item.city} commercial furniture installation`}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition duration-700 group-hover:scale-110"
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent transition-opacity duration-500 group-hover:from-black/95" />
 
                 <div className="absolute bottom-0 left-0 w-full p-8 sm:p-9">
+
                   <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#FFD600]">
                     <MapPin size={17} />
                     PAT EXPRESS
@@ -750,6 +1104,15 @@ export default function CommercialFurniturePage() {
                   <p className="mt-3 max-w-md leading-7 text-white/75">
                     {item.description}
                   </p>
+
+                  <Link
+                    href="/contact"
+                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#17B1E7] transition-all duration-300 hover:gap-4"
+                  >
+                    Enquire Now
+                    <ArrowRight size={18} />
+                  </Link>
+
                 </div>
               </motion.div>
             ))}
@@ -757,6 +1120,89 @@ export default function CommercialFurniturePage() {
         </div>
       </section>
 
+      {/* =====================================================
+          FINAL CTA
+      ===================================================== */}
+
+      <section className="relative overflow-hidden bg-[#080E15] px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-24">
+
+        {/* Background Decoration */}
+
+        <motion.div
+          animate={{
+            rotate: 360,
+          }}
+          transition={{
+            duration: 40,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="absolute -right-24 -top-32 h-80 w-80 rounded-full border border-[#17B1E7]/20"
+        />
+
+        <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#17B1E7]/10 blur-3xl" />
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportSettings}
+          variants={staggerContainer}
+          className="relative mx-auto max-w-5xl text-center"
+        >
+          <motion.span
+            variants={fadeUp}
+            className="inline-flex rounded-full border border-[#17B1E7]/30 bg-[#17B1E7]/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]"
+          >
+            LET'S GET STARTED
+          </motion.span>
+
+          <motion.h2
+            variants={fadeUp}
+            className="mt-7 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl"
+          >
+            Ready to Transform Your
+
+            <span className="block text-[#17B1E7]">
+              Commercial Workspace?
+            </span>
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            className="mx-auto mt-6 max-w-2xl leading-8 text-white/65"
+          >
+            Speak with PAT Express about your commercial furniture
+            installation requirements. Our team is ready to help
+            coordinate your next workspace project.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            className="mt-9 flex flex-col justify-center gap-4 sm:flex-row"
+          >
+            <Link
+              href="/contact"
+              className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-[#05070C] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+            >
+              Request a Quote
+
+              <ArrowUpRight
+                size={19}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </Link>
+
+            <a
+              href="tel:1300492798"
+              className="inline-flex items-center justify-center gap-3 rounded-xl border border-white/30 px-8 py-4 font-bold text-white transition-all duration-300 hover:border-[#17B1E7] hover:bg-[#17B1E7]/10"
+            >
+              <Phone size={19} className="text-[#17B1E7]" />
+
+              1300 492 798
+            </a>
+          </motion.div>
+        </motion.div>
+      </section>
 
     </main>
   );
