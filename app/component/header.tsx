@@ -228,7 +228,7 @@ export default function Header() {
                 onClick={closeMobileMenu}
                 className="mt-5 flex items-center rounded-xl justify-center gap-2 bg-[#FFD600] px-6 py-3 font-bold text-black"
               >
-                Request a Quote
+                Request Quote
                 <ArrowUpRight size={17} />
               </Link>
             </nav>
