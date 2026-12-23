@@ -246,7 +246,7 @@ export default function ContactPage() {
             transition={{ duration: 0.7 }}
           >
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
+              
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Get In Touch
               </span>
@@ -507,7 +507,6 @@ export default function ContactPage() {
             transition={{ duration: 0.7 }}
           >
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 When We're Available
               </span>
@@ -593,7 +592,6 @@ export default function ContactPage() {
             className="mb-14 max-w-2xl"
           >
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#FFD600]" />
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
                 Our Service Areas
               </span>
@@ -705,40 +703,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#05070C] px-6 py-20 md:px-10 md:py-24">
-        <div className="absolute -right-20 top-0 h-full w-[35%] -skew-x-12 bg-[#17B1E7]/[0.06]" />
-        <div className="absolute bottom-0 left-0 h-1.5 w-32 bg-[#FFD600]" />
-
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#17B1E7]">
-              Let's Get Moving
-            </span>
-
-            <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
-              Have a logistics requirement?
-            </h2>
-
-            <p className="mt-4 text-base leading-7 text-white/60">
-              Talk to the PAT Express team and find the right solution for
-              your business.
-            </p>
-          </div>
-
-          <a
-            href="tel:1300492798"
-            className="group inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#FFD600] px-8 py-4 font-bold text-black transition hover:bg-[#17B1E7]"
-          >
-            <Phone size={18} />
-            Call Our Team
-            <ArrowUpRight
-              size={19}
-              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </a>
-        </div>
-      </section>
 
     </main>
   );
